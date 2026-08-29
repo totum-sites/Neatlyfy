@@ -1,0 +1,199 @@
+{
+  "$description": "Neatlyfy seed data. FONTE UNICA de todos os dados de exemplo. Nenhum componente, mockup ou prompt pode inventar pro, preco, nota ou bairro fora deste arquivo. Criado no Passo 4 para corrigir o achado estrutural de incoerencia entre telas (Darnell Carter aparecia como pintor, encanador e eletricista em telas diferentes).",
+  "$version": "1.0.0",
+  "$date": "2026-08-01",
+
+  "_regras": {
+    "canonico": "Cada pro tem UMA categoria primaria. Ele pode ter servicos secundarios dentro da mesma familia, nunca em familia diferente.",
+    "precos": "Cada pro tem UM preco de entrada por servico. A tela decide se mostra o formato hora ou o formato job, nunca inventa outro valor.",
+    "notas": "rating e reviewCount sao imutaveis entre telas.",
+    "prova_social": "Todo campo marcado com \"mock\": true nao pode ir ao ar sem lastro real. Ver alerta-prova-social.md."
+  },
+
+  "market": {
+    "city": "Miami",
+    "state": "FL",
+    "neighborhoods": ["Coral Gables", "Coconut Grove", "Little Havana", "Hialeah", "Kendall", "Brickell", "Wynwood"],
+    "quoteCap": 5,
+    "$comment": "quoteCap = teto de cotacoes por request. Decisao travada 2026-08-01. Muda a tabela de leads, nao alterar sem migracao."
+  },
+
+  "categories": [
+    { "slug": "cleaning",    "name": "Cleaning",    "icon": "spray",     "proCount": null, "popular": true,  "mock": true },
+    { "slug": "handyman",    "name": "Handyman",    "icon": "wrench",    "proCount": null, "popular": true,  "mock": true },
+    { "slug": "plumbing",    "name": "Plumbing",    "icon": "faucet",    "proCount": null, "popular": false, "mock": true },
+    { "slug": "electrical",  "name": "Electrical",  "icon": "bolt",      "proCount": null, "popular": false, "mock": true },
+    { "slug": "painting",    "name": "Painting",    "icon": "roller",    "proCount": null, "popular": false, "mock": true },
+    { "slug": "landscaping", "name": "Landscaping", "icon": "leaf",      "proCount": null, "popular": false, "mock": true },
+    { "slug": "moving",      "name": "Moving",      "icon": "dolly",     "proCount": null, "popular": false, "mock": true }
+  ],
+  "$categoriesNote": "proCount = null de proposito. Sem pro real cadastrado, a contagem NAO renderiza. Categoria sem numero e honesta, categoria com numero falso e infracao da FTC.",
+
+  "pros": [
+    {
+      "id": 1,
+      "slug": "luis-hernandez",
+      "name": "Luis Hernandez",
+      "business": "Hernandez Interiors",
+      "category": "painting",
+      "headline": "Interior and exterior painting",
+      "neighborhood": "Coral Gables",
+      "rating": 4.9,
+      "reviewCount": 128,
+      "jobsDone": 198,
+      "memberSince": 2021,
+      "topPro": true,
+      "responseMinutes": 30,
+      "availableThisWeek": true,
+      "credentials": ["background_checked", "licensed"],
+      "hourlyFrom": 85,
+      "services": [
+        { "name": "Interior painting",   "priceFrom": 340,  "unit": "job" },
+        { "name": "Exterior painting",   "priceFrom": 1200, "unit": "job" },
+        { "name": "Cabinet refinishing", "priceFrom": 900,  "unit": "job" },
+        { "name": "Drywall repair",      "priceFrom": 180,  "unit": "job" }
+      ],
+      "bio": "Painter with 12 years serving Coral Gables and the surrounding Miami neighborhoods. Clean, lasting interior and exterior finishes, plus cabinet refinishing. I show up on time, protect your space, and leave it better than I found it.",
+      "mock": true
+    },
+    {
+      "id": 2,
+      "slug": "darnell-carter",
+      "name": "Darnell Carter",
+      "business": "Carter Plumbing Co.",
+      "category": "plumbing",
+      "headline": "Residential plumbing and repairs",
+      "neighborhood": "Coconut Grove",
+      "rating": 4.8,
+      "reviewCount": 96,
+      "jobsDone": 141,
+      "memberSince": 2022,
+      "topPro": false,
+      "responseMinutes": 45,
+      "availableThisWeek": true,
+      "credentials": ["background_checked", "licensed"],
+      "hourlyFrom": 110,
+      "services": [
+        { "name": "Drain cleaning",       "priceFrom": 140, "unit": "job" },
+        { "name": "Pipe repair",          "priceFrom": 220, "unit": "job" },
+        { "name": "Water heater install", "priceFrom": 950, "unit": "job" },
+        { "name": "Faucet replacement",   "priceFrom": 120, "unit": "job" }
+      ],
+      "bio": "Licensed plumber working across Coconut Grove and Brickell. Emergency repairs, water heaters and bathroom work. Straight pricing, no surprise line items.",
+      "mock": true
+    },
+    {
+      "id": 3,
+      "slug": "maria-gonzalez",
+      "name": "Maria Gonzalez",
+      "business": "Gonzalez Electric",
+      "category": "electrical",
+      "headline": "Residential electrical work",
+      "neighborhood": "Little Havana",
+      "rating": 4.9,
+      "reviewCount": 74,
+      "jobsDone": 103,
+      "memberSince": 2023,
+      "topPro": false,
+      "responseMinutes": 60,
+      "availableThisWeek": false,
+      "credentials": ["background_checked", "licensed"],
+      "hourlyFrom": 95,
+      "services": [
+        { "name": "Panel upgrade",       "priceFrom": 1400, "unit": "job" },
+        { "name": "Lighting install",    "priceFrom": 160,  "unit": "job" },
+        { "name": "EV charger install",  "priceFrom": 780,  "unit": "job" },
+        { "name": "Outlet and switch",   "priceFrom": 95,   "unit": "job" }
+      ],
+      "bio": "Master electrician serving Little Havana and Wynwood. Panel upgrades, lighting and EV chargers. Every job pulled to permit when the county requires it.",
+      "mock": true
+    },
+    {
+      "id": 4,
+      "slug": "sofia-reyes",
+      "name": "Sofia Reyes",
+      "business": "Reyes Home Care",
+      "category": "cleaning",
+      "headline": "Deep cleaning and recurring service",
+      "neighborhood": "Kendall",
+      "rating": 5.0,
+      "reviewCount": 211,
+      "jobsDone": 340,
+      "memberSince": 2021,
+      "topPro": true,
+      "responseMinutes": 20,
+      "availableThisWeek": true,
+      "credentials": ["background_checked", "insured"],
+      "hourlyFrom": 55,
+      "services": [
+        { "name": "Deep cleaning",     "priceFrom": 210, "unit": "job" },
+        { "name": "Recurring weekly",  "priceFrom": 120, "unit": "job" },
+        { "name": "Move in and out",   "priceFrom": 280, "unit": "job" },
+        { "name": "Office cleaning",   "priceFrom": 190, "unit": "job" }
+      ],
+      "bio": "I run a team of three across Kendall and Coral Gables. Deep cleans, move outs and weekly service. Same crew every visit, so nobody has to be shown around twice.",
+      "mock": true
+    }
+  ],
+
+  "testimonials": [
+    { "proId": 2, "quote": "The weekly cap keeps me disciplined. I know exactly what I am spending and why.", "attribution": "Darnell C. / Plumber / Coconut Grove, FL", "mock": true },
+    { "proId": 4, "quote": "I imported my Google reviews and that helped me land jobs from day one.",         "attribution": "Sofia R. / Cleaner / Kendall, FL",      "mock": true },
+    { "proId": 1, "quote": "I get quality leads without wasting time on tire kickers. I choose the ones that make sense for my crew.", "attribution": "Luis H. / Painter / Coral Gables, FL", "mock": true }
+  ],
+  "$testimonialsNote": "Os depoimentos usam os MESMOS pros do seed, com a MESMA profissao. O mockup original tinha Carlos M. plumber, Darnell C. electrician e Maria G. cleaner, todos contradizendo as outras telas. Corrigido. Todos marcados mock: true e bloqueados por CI-01 ate existirem pros reais.",
+
+  "reviews": [
+    { "proId": 1, "author": "James H.",  "initials": "JH", "stars": 5, "daysAgo": 12, "text": "Marcus painted our whole home interior and did an amazing job. It looks perfect. He was professional, clean and easy to work with.", "mock": true },
+    { "proId": 1, "author": "Lauren C.", "initials": "LC", "stars": 5, "daysAgo": 34, "text": "Cabinets look like new. Paid attention to every detail and the finish is flawless. Highly recommend.", "mock": true },
+    { "proId": 1, "author": "Ana L.",    "initials": "AL", "stars": 4, "daysAgo": 61, "text": "Good work overall. Took a bit longer than expected but the quality was great.", "mock": true }
+  ],
+  "$reviewsNote": "daysAgo em vez de data fixa. O mockup do perfil trazia 'May 8, 2024', dois anos atras, o que contradiz um pro com 128 avaliacoes ativo. Data relativa ao build resolve. ATENCAO: o texto da review 1 cita 'Marcus', nome que nao existe mais no seed. Trocar para 'Luis' na implementacao.",
+
+  "socialProof": {
+    "$description": "TODOS bloqueados por CI-01. Renderizam somente quando o valor real existir. Sem dado, o bloco inteiro nao aparece.",
+    "totalPros":       { "value": null, "fallbackText": "Every pro background checked", "mock": true },
+    "totalJobs":       { "value": null, "mock": true },
+    "averageRating":   { "value": null, "mock": true },
+    "medianLeadsWeek": { "value": null, "mock": true },
+    "verificationSla": { "value": "48h", "real": true, "$comment": "Este e real: e a sua promessa de SLA, nao uma metrica de resultado. Pode ir ao ar." }
+  },
+
+  "leadPricing": {
+    "$description": "Base para a copy de precificacao da Become a pro. Substitui a frase 'a credit costs less than a coffee', que era imprecisa porque responder a um job consome varios creditos.",
+    "creditPriceUsd": 1.45,
+    "leadCostByCategory": {
+      "cleaning":    { "min": 5,  "max": 15 },
+      "handyman":    { "min": 10, "max": 25 },
+      "landscaping": { "min": 10, "max": 30 },
+      "painting":    { "min": 15, "max": 35 },
+      "plumbing":    { "min": 15, "max": 40 },
+      "electrical":  { "min": 15, "max": 45 },
+      "moving":      { "min": 12, "max": 30 }
+    },
+    "approvedCopy": "Most jobs cost between $8 and $30 to answer, depending on the trade. If the customer picks someone else, that money is gone. That is the honest version, and we would rather you know it now.",
+    "rejectedCopy": "A credit costs less than a coffee.",
+    "$comment": "Faixas derivadas do benchmark publico do concorrente (2026). Sao referencia de posicionamento, nao a sua tabela final. Ajustar quando a precificacao real existir."
+  },
+
+  "strings": {
+    "$description": "Copy canonica. O mockup desktop e o mobile divergiam. As versoes mobile venceram por serem mais curtas e mais naturais em ingles americano.",
+    "hero.headline":      "Find a pro, not a headache.",
+    "hero.sub":           "Real pros. Local prices. No pressure.",
+    "hero.searchPlaceholder": "What do you need done?",
+    "hero.cta":           "Find pros",
+    "nav.postJob":        "Post a job",
+    "nav.signIn":         "Sign in",
+    "results.cta":        "Get quotes from up to 5",
+    "results.capNote":    "We cap it at five so pros actually reply.",
+    "results.freeNote":   "Pros pay to quote. You never do.",
+    "wizard.continue":    "Continue",
+    "wizard.back":        "Back",
+    "footer.tagline":     "FIND. TRUST. HIRE.",
+    "$rejected": {
+      "hero.sub":               "Tell us the job. Get real quotes from vetted pros near you. It is free.",
+      "hero.searchPlaceholder": "What do you need help with?",
+      "$reason": "'It is free' sem contracao soa a traducao. As versoes curtas do mobile tem ritmo melhor e cabem nos dois breakpoints."
+    }
+  }
+}

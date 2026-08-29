@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neatlyfy — Mapa Estratégico</title>
+<style>
+:root{
+  --primary:#da2128; --red-bright:#e3433e; --red-light:#ef9a9a;
+  --secondary:#077ac7; --tertiary:#6b21ef; --purple-bright:#a06ff6;
+  --surface:#0e0918; --card:#1b1728; --elevated:#1f192a; --hover:#272333;
+  --warm-rust:#432d33; --graphite:#191422;
+  --text:#d1cece; --muted:#9ca3af; --white:#ffffff;
+  --error:#d91616; --success:#35a670;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--surface); color:var(--text);
+  font-family:geomanist,"Geomanist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  font-size:16px; font-weight:400; line-height:1.5; letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+}
+strong{font-family:geomanist-book,geomanist,ui-sans-serif,system-ui,sans-serif;font-weight:400;color:var(--white)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.title{letter-spacing:-.02em;font-weight:300;color:var(--white)}
+h1.title{font-size:54px;line-height:1}
+h2.title{font-size:38px;line-height:1.2}
+h3.title{font-size:24px;line-height:1.25}
+h4.title{font-size:19px;line-height:1.3}
+
+/* ---------- HEADER ---------- */
+header{
+  background:var(--card); backdrop-filter:blur(24px);
+  box-shadow:inset 0 -1px 0 0 var(--elevated);
+  position:sticky; top:0; z-index:50;
+}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px;flex-wrap:wrap}
+.hbar img{height:26px;width:auto;display:block}
+.hmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ---------- HERO ---------- */
+.hero{padding:72px 0 48px;background:linear-gradient(180deg,var(--warm-rust) 0%,var(--surface) 62%)}
+.hero p.lead{font-size:20px;font-weight:300;line-height:1.35;color:var(--text);max-width:760px;margin-top:20px}
+.kicker{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+
+/* ---------- BADGES ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.10);color:var(--white);
+  box-shadow:inset 0 0 0 1px var(--elevated);
+  border-radius:9999px;padding:4px 14px;font-size:13px;line-height:1.4;white-space:nowrap;
+}
+.badge.warm{background:var(--red-light);color:var(--surface);box-shadow:none}
+.badge.tbd{background:rgba(217,22,22,.14);color:#ff9b9b;box-shadow:inset 0 0 0 1px rgba(217,22,22,.35)}
+.badge.ok{background:rgba(53,166,112,.14);color:#7fdcb0;box-shadow:inset 0 0 0 1px rgba(53,166,112,.35)}
+.badge.hyp{background:rgba(160,111,246,.14);color:#c9aefb;box-shadow:inset 0 0 0 1px rgba(160,111,246,.35)}
+.badge.blue{background:rgba(7,122,199,.16);color:#7cc4f0;box-shadow:inset 0 0 0 1px rgba(7,122,199,.4)}
+
+/* ---------- SECTIONS ---------- */
+section{padding:56px 0;scroll-margin-top:90px}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.secnum{font-size:14px;color:var(--primary);letter-spacing:.12em}
+.secsub{color:var(--muted);font-size:16px;max-width:820px;margin-bottom:32px}
+
+/* ---------- CARDS ---------- */
+.card{
+  background:var(--card);border-radius:24px;padding:32px;
+  box-shadow:inset 0 0 0 1px hsla(0,0%,100%,.1),inset 0 1px 0 0 hsla(0,0%,100%,.1);
+}
+.card.dark{background:var(--surface);border-radius:16px;box-shadow:inset 0 0 0 1px var(--elevated)}
+.card.brand{
+  background:linear-gradient(180deg,var(--warm-rust) 0%,var(--surface) 100%);
+  box-shadow:inset 0 0 0 1px hsla(0,0%,100%,.1),inset 0 1px 0 0 rgba(218,33,40,.3);
+}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* ---------- LISTS ---------- */
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.clean li{position:relative;padding-left:22px;font-size:15px;line-height:1.55}
+ul.clean li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:9999px;background:var(--primary)}
+ul.clean.neutral li:before{background:var(--muted)}
+ul.clean.good li:before{background:var(--success)}
+ul.clean.risk li:before{background:var(--error)}
+
+/* ---------- TABLE ---------- */
+.tablewrap{overflow-x:auto;border-radius:24px;box-shadow:inset 0 0 0 1px hsla(0,0%,100%,.1);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th,td{padding:16px 20px;text-align:left;font-size:15px;vertical-align:top}
+thead th{
+  font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;
+  box-shadow:inset 0 -1px 0 0 hsla(0,0%,100%,.1);
+}
+tbody tr{box-shadow:inset 0 -1px 0 0 hsla(0,0%,100%,.06)}
+tbody tr:last-child{box-shadow:none}
+tbody tr:hover{background:var(--hover)}
+td.label{color:var(--white)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- METRIC ---------- */
+.metric{display:flex;flex-direction:column;gap:6px}
+.metric .val{font-size:38px;font-weight:300;letter-spacing:-.02em;color:var(--white);line-height:1}
+.metric .val.red{color:var(--red-bright)}
+.metric .val.green{color:var(--success)}
+.metric .cap{font-size:13px;color:var(--muted)}
+
+/* ---------- CALLOUT ---------- */
+.callout{
+  background:var(--surface);border-radius:16px;padding:24px 28px;
+  box-shadow:inset 0 0 0 1px rgba(218,33,40,.35),inset 0 1px 0 0 rgba(218,33,40,.25);
+}
+.callout.blue{box-shadow:inset 0 0 0 1px rgba(7,122,199,.4),inset 0 1px 0 0 rgba(7,122,199,.25)}
+.callout .ctitle{color:var(--white);font-size:19px;font-weight:300;letter-spacing:-.02em;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+
+/* ---------- TIMELINE ---------- */
+.sprint{display:flex;flex-direction:column;gap:16px}
+.sprintno{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:9999px;
+  background:linear-gradient(135deg,var(--red-bright),var(--primary));
+  color:#fff;font-size:17px;
+  box-shadow:0 7px 40px -14px var(--primary);
+}
+.sprint.s2 .sprintno{background:linear-gradient(135deg,var(--secondary),var(--tertiary));box-shadow:0 7px 40px -14px var(--secondary)}
+.sprint.s3 .sprintno{background:linear-gradient(135deg,var(--purple-bright),var(--tertiary));box-shadow:0 7px 40px -14px var(--tertiary)}
+
+/* ---------- BAR ---------- */
+.bar{height:8px;border-radius:9999px;background:var(--elevated);overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;border-radius:9999px;background:linear-gradient(90deg,var(--red-bright),var(--primary))}
+.bar.b2 span{background:linear-gradient(90deg,var(--secondary),var(--tertiary))}
+
+/* ---------- PILL BTN (nav) ---------- */
+.pill{
+  display:inline-block;border-radius:9999px;padding:10px 22px;font-size:14px;
+  color:#fff;text-decoration:none;background:transparent;
+  box-shadow:inset 0 0 0 1px hsla(0,0%,100%,.14);transition:.2s;
+}
+.pill:hover{background:hsla(0,0%,100%,.07)}
+.pill.primary{background:var(--primary);box-shadow:inset 0 1px 1px #fff3,0 1px 2px #08080833}
+.pill.primary:hover{box-shadow:inset 0 1px 1px #fff3,0 7px 80px -12px var(--primary)}
+
+/* ---------- FOOTER ---------- */
+footer{padding:48px 0;box-shadow:inset 0 1px 0 0 var(--elevated);margin-top:32px}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.fbar img{height:22px;opacity:.75}
+.fbar p{font-size:13px;color:var(--muted)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:768px){
+  h1.title{font-size:40px}h2.title{font-size:30px}h3.title{font-size:21px}
+  .hero{padding:48px 0 36px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .card{padding:24px;border-radius:20px}
+  section{padding:40px 0}
+  .hbar{height:auto;padding:16px 0}
+}
+
+/* ---------- PRINT ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  header{position:static}
+  section{break-inside:avoid;padding:22px 0}
+  .card,.callout,.tablewrap{break-inside:avoid;box-shadow:0 0 0 1px #ddd;background:#fff}
+  .title,.metric .val,td.label,strong{color:#111}
+  .hero{background:#fff}
+  .navpills{display:none}
+  .hbar img,.fbar img{filter:invert(1)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <img src="data:image/png;base64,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" alt="Totum">
+    <div class="hmeta">
+      <span class="badge">Neatlyfy</span>
+      <span class="badge warm">Mapa Estratégico v1</span>
+      <span class="badge">01 ago 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Marketplace de serviços domésticos · Califórnia, EUA</div>
+    <h1 class="title">Neatlyfy</h1>
+    <p class="lead">Mapa estratégico para decisão de infraestrutura, alinhamento de escopo do MVP e conversa de captação. Dois cenários de execução avaliados por custo, tempo, risco e o que cada um custa em <strong>retrabalho futuro</strong>.</p>
+    <div class="hmeta navpills" style="margin-top:28px">
+      <a class="pill primary" href="#cenarios">Ir para os cenários</a>
+      <a class="pill" href="#recomendacao">Recomendação</a>
+      <a class="pill" href="#decisoes">O que decidir hoje</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1. AS 3 DECISÕES ============ -->
+<section id="decisoes">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">01</span><h2 class="title">As três decisões desta reunião</h2></div>
+    <p class="secsub">Este documento existe para fechar três coisas. Tudo o mais é contexto de apoio.</p>
+    <div class="grid g3">
+      <div class="card brand">
+        <span class="badge warm">Decisão A</span>
+        <h3 class="title" style="margin:16px 0 10px">Aprovar a infra</h3>
+        <p style="font-size:15px">Base de teste Totum (self-hosted) ou estrutura própria americana desde o Dia 1. A diferença financeira é pequena. A diferença em tempo e em risco de retrabalho não é.</p>
+      </div>
+      <div class="card">
+        <span class="badge blue">Decisão B</span>
+        <h3 class="title" style="margin:16px 0 10px">Escopo e prazo do MVP</h3>
+        <p style="font-size:15px">Confirmar as 6 telas como recorte fechado da v1, definir o que fica explicitamente de fora e cravar uma data de lançamento, hoje ainda TBD.</p>
+      </div>
+      <div class="card">
+        <span class="badge hyp">Decisão C</span>
+        <h3 class="title" style="margin:16px 0 10px">Postura de captação</h3>
+        <p style="font-size:15px">Se a mesa vai buscar sócio ou capital, isso muda a exigência de infra, de compliance e de narrativa. Uma decisão de infra barata pode custar caro na primeira due diligence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ESTADO DO PROJETO ============ -->
+<section id="estado">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">02</span><h2 class="title">Onde o projeto está hoje</h2></div>
+    <p class="secsub">Separação honesta entre o que já está travado e o que segue em aberto. Nada foi assumido no lugar de decisão não tomada.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="badge ok">Travado</span>
+        <h3 class="title" style="margin:16px 0 18px">Já decidido</h3>
+        <ul class="clean good">
+          <li><strong>Nome e domínio:</strong> Neatlyfy, domínio já registrado</li>
+          <li><strong>Mercado:</strong> Estados Unidos, estado da Califórnia</li>
+          <li><strong>Monetização:</strong> pay-per-lead, o profissional paga por contato confirmado, sem assinatura</li>
+          <li><strong>Escopo v1:</strong> 6 telas (Home, Categories, Request Wizard, Pro List, Pro Profile, Become a Pro)</li>
+          <li><strong>Documento base:</strong> PRD v1.1 com análise competitiva do Thumbtack 2026</li>
+          <li><strong>Execução:</strong> solo, com assistência de IA (vibe coding)</li>
+          <li><strong>Piloto:</strong> até 50 profissionais nos primeiros 90 dias</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge tbd">Em aberto</span>
+        <h3 class="title" style="margin:16px 0 18px">TBD, não assumido</h3>
+        <ul class="clean risk">
+          <li><strong>Stack técnica definitiva</strong></li>
+          <li><strong>Data de lançamento</strong></li>
+          <li><strong>Posicionamento:</strong> marketplace geral ou nichado</li>
+          <li><strong>Cidade ou região específica</strong> dentro da Califórnia</li>
+          <li><strong>Logo e cor primária</strong> da marca Neatlyfy</li>
+          <li><strong>Preço do lead por categoria</strong> — é a variável que define toda a receita</li>
+          <li><strong>Estratégia de oferta:</strong> como chegam os primeiros profissionais</li>
+          <li><strong>Entidade jurídica nos EUA</strong> — ver bloco 06, é caminho crítico</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <div class="ctitle">⚠ Divergência a reconciliar antes de qualquer código</div>
+      <p style="font-size:15px">O registro anterior deste projeto trava <strong>Miami, Flórida</strong> como metro piloto, com toggle EN|ES mirando o público hispânico do sul da Flórida. Este briefing diz <strong>Califórnia</strong>. São mercados diferentes em regulação de contratados, densidade de oferta e custo de mídia. A decisão de metro precisa sair desta reunião, porque ela define a regra de licenciamento, o mix de categorias e o CAC. Enquanto não sair, o restante deste documento assume Califórnia, conforme o briefing mais recente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. TESE COMPETITIVA ============ -->
+<section id="tese">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">03</span><h2 class="title">A brecha, e por que ela ainda existe</h2><span class="badge hyp">Hipótese</span></div>
+    <p class="secsub">O Thumbtack de 2026 subiu a régua: busca com IA, posicionamento de sistema operacional da casa, Instant Book e integrações com Alexa e Zillow. Competir de frente com isso é perder. A leitura estratégica é que ao virar plataforma ampla, eles ficaram largos, e largura abre flanco.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="metric"><span class="val red">01</span><span class="cap">Cunha de confiança</span></div>
+        <p style="margin-top:16px;font-size:15px">Verificação real de licença estadual exibida no perfil. Na Califórnia isso não é enfeite, é a diferença entre um serviço legal e um problema. Ver bloco 07.</p>
+      </div>
+      <div class="card">
+        <div class="metric"><span class="val red">02</span><span class="cap">Cunha de idioma</span></div>
+        <p style="margin-top:16px;font-size:15px">Experiência bilíngue EN|ES de verdade, não tradução de rodapé. Uma parcela relevante da oferta de serviços domésticos na Califórnia opera em espanhol.</p>
+      </div>
+      <div class="card">
+        <div class="metric"><span class="val red">03</span><span class="cap">Cunha de densidade</span></div>
+        <p style="margin-top:16px;font-size:15px">Vencer uma cidade em profundidade em vez de cobrir o estado raso. Marketplace se ganha por densidade local, não por área coberta.</p>
+      </div>
+    </div>
+    <div class="callout blue" style="margin-top:24px">
+      <div class="ctitle">Contraponto que a mesa precisa ouvir</div>
+      <p style="font-size:15px">Nenhuma dessas três cunhas foi validada com cliente real. São hipóteses razoáveis, não achados. O piloto de 90 dias existe justamente para matar duas delas e ficar com uma. Apresentar as três como diferencial confirmado é o tipo de coisa que um investidor experiente derruba em dois minutos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. MOTOR DE RECEITA ============ -->
+<section id="receita">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">04</span><h2 class="title">Motor de receita, pay-per-lead</h2><span class="badge hyp">Modelagem, não dado</span></div>
+    <p class="secsub">A conta é simples e tem três alavancas. Todos os números abaixo são modelagem sobre a premissa de piloto enxuto, até 50 profissionais ativos. Nenhum vem de venda realizada.</p>
+
+    <div class="card dark" style="margin-bottom:24px">
+      <p style="font-size:19px;font-weight:300;color:var(--white);letter-spacing:-.02em">Receita mensal = Profissionais ativos × Leads comprados por profissional × Preço do lead</p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Faixa</th><th>Pros ativos</th><th>Leads / pro / mês</th><th>Preço do lead</th><th>Receita mensal</th><th>Receita anualizada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">Pessimista</td><td class="num">50</td><td class="num">4</td><td class="num">US$ 10</td><td class="num label">US$ 2.000</td><td class="num">US$ 24.000</td></tr>
+          <tr><td class="label">Central</td><td class="num">50</td><td class="num">6</td><td class="num">US$ 15</td><td class="num label">US$ 4.500</td><td class="num">US$ 54.000</td></tr>
+          <tr><td class="label">Otimista</td><td class="num">50</td><td class="num">8</td><td class="num">US$ 22</td><td class="num label">US$ 8.800</td><td class="num">US$ 105.600</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card">
+        <div class="metric"><span class="val green">&lt; 2%</span><span class="cap">Peso da infra sobre a receita central</span></div>
+        <p style="margin-top:16px;font-size:15px">Com receita central de US$ 4.500 e infra de até US$ 95, a infraestrutura é ruído contábil. Ela não é um problema de custo. É um problema de tempo e de risco.</p>
+      </div>
+      <div class="card">
+        <div class="metric"><span class="val">2,9% + US$ 0,30</span><span class="cap">Taxa Stripe por transação (padrão EUA)</span></div>
+        <p style="margin-top:16px;font-size:15px">Sem mensalidade. Em compra de crédito de US$ 100, custa cerca de US$ 3,20. Diluído. Não é alavanca de decisão.</p>
+      </div>
+      <div class="card brand">
+        <div class="metric"><span class="val red">O risco real</span><span class="cap">Ovo e galinha</span></div>
+        <p style="margin-top:16px;font-size:15px">Profissional não paga por lead sem demanda. Consumidor não pede orçamento sem oferta. Este é o risco que mata o projeto, e nenhuma escolha de servidor resolve ele.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CENÁRIOS ============ -->
+<section id="cenarios">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">05</span><h2 class="title">Dois cenários de infraestrutura</h2></div>
+    <p class="secsub">Comparação direta. Custos em dólar, referências de preço público de agosto de 2026, dimensionados para o piloto enxuto de até 50 profissionais.</p>
+
+    <div class="grid g2">
+      <!-- C1 -->
+      <div class="card">
+        <span class="badge">Cenário 1</span>
+        <h3 class="title" style="margin:16px 0 6px">Base de teste Totum</h3>
+        <p style="font-size:15px;color:var(--muted);margin-bottom:24px">VPS + Coolify + Supabase self-hosted + Docker/Traefik. Ambiente de validação antes de decidir a infra definitiva.</p>
+
+        <div class="grid g2" style="gap:16px;margin-bottom:24px">
+          <div class="metric"><span class="val">US$ 20&ndash;45</span><span class="cap">por mês (~R$ 110&ndash;250)</span></div>
+          <div class="metric"><span class="val">5&ndash;10</span><span class="cap">dias úteis de setup, solo</span></div>
+        </div>
+        <div class="bar"><span style="width:22%"></span></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px">Custo relativo ao cenário 2</p>
+
+        <h4 class="title" style="margin:28px 0 14px">A favor</h4>
+        <ul class="clean good">
+          <li>Custo marginal quase zero, reaproveita infraestrutura que a Totum já mantém</li>
+          <li>Controle total do ambiente, sem limite de invocação ou banda</li>
+          <li>Bom laboratório para testar carga e experimentos destrutivos</li>
+          <li>Não queima dólar antes de existir receita</li>
+        </ul>
+
+        <h4 class="title" style="margin:28px 0 14px">Contra</h4>
+        <ul class="clean risk">
+          <li><strong>Você vira o SRE.</strong> Em operação solo, cada hora de servidor é uma hora que não foi para o produto</li>
+          <li>Supabase self-hosted não traz backup gerenciado, point-in-time recovery nem atualização automática. Auth, Storage e Realtime exigem configuração manual</li>
+          <li>O VPS precisa estar em região US-West. VPS no Brasil adiciona latência transcontinental em cada requisição do usuário californiano</li>
+          <li>Sem SLA, sem trilha de auditoria. Numa due diligence de investidor, isso aparece</li>
+          <li>Migrar depois é retrabalho garantido, e ele chega exatamente no pior momento, quando existe tração para não perder</li>
+        </ul>
+      </div>
+
+      <!-- C2 -->
+      <div class="card brand">
+        <span class="badge warm">Cenário 2</span>
+        <h3 class="title" style="margin:16px 0 6px">Estrutura própria, Dia 1</h3>
+        <p style="font-size:15px;color:var(--muted);margin-bottom:24px">Vercel + Supabase gerenciado em região americana + Stripe US. Nasce apontado para o mercado americano, sem depender da base Totum.</p>
+
+        <div class="grid g2" style="gap:16px;margin-bottom:24px">
+          <div class="metric"><span class="val">US$ 70&ndash;95</span><span class="cap">por mês (~R$ 390&ndash;530)</span></div>
+          <div class="metric"><span class="val">1&ndash;3</span><span class="cap">dias úteis de setup, solo</span></div>
+        </div>
+        <div class="bar b2"><span style="width:100%"></span></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px">Custo relativo ao cenário 1</p>
+
+        <h4 class="title" style="margin:28px 0 14px">A favor</h4>
+        <ul class="clean good">
+          <li>Setup em dias, não semanas. Você volta para o produto imediatamente</li>
+          <li>Backup gerenciado, restauração por ponto no tempo, atualização automática, uptime terceirizado</li>
+          <li>Latência resolvida por padrão com edge e banco em us-west</li>
+          <li>História limpa para due diligence e para um sócio técnico entrar sem herdar dívida</li>
+          <li>Zero retrabalho de migração. O que sobe no piloto é o que fica</li>
+        </ul>
+
+        <h4 class="title" style="margin:28px 0 14px">Contra</h4>
+        <ul class="clean risk">
+          <li>Custo escala com uso. Invocações de função e banda no Vercel são a fonte clássica de conta inesperada. Exige limite de gasto configurado no dia 1</li>
+          <li>Dependência de fornecedor. Sair depois tem custo</li>
+          <li>Gasto em dólar antes de qualquer validação de mercado</li>
+          <li>Não elimina o gargalo jurídico: Stripe nos EUA exige entidade americana, ver bloco 06</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- composição de custo -->
+    <h3 class="title" style="margin:40px 0 18px">Composição do custo mensal</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Componente</th><th>Cenário 1 — Totum</th><th>Cenário 2 — Próprio US</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Hospedagem / app</td><td class="num">US$ 0&ndash;20<br><span style="color:var(--muted);font-size:13px">VPS compartilhado ou dedicado</span></td><td class="num">US$ 20<br><span style="color:var(--muted);font-size:13px">Vercel Pro, por assento</span></td><td>Preço público de referência, ago/2026</td></tr>
+          <tr><td class="label">Banco / backend</td><td class="num">US$ 0<br><span style="color:var(--muted);font-size:13px">Supabase self-hosted</span></td><td class="num">US$ 25<br><span style="color:var(--muted);font-size:13px">Supabase Pro</span></td><td>Plano gerenciado inclui backup e evita pausa do projeto</td></tr>
+          <tr><td class="label">Orquestração</td><td class="num">US$ 0<br><span style="color:var(--muted);font-size:13px">Coolify, Docker, Traefik</span></td><td class="num">US$ 0<br><span style="color:var(--muted);font-size:13px">gerenciado</span></td><td>No cenário 1 o custo é tempo, não dinheiro</td></tr>
+          <tr><td class="label">E-mail transacional</td><td class="num">US$ 0&ndash;20</td><td class="num">US$ 0&ndash;20</td><td>Notificação de lead é crítica no pay-per-lead</td></tr>
+          <tr><td class="label">Monitoramento / erros</td><td class="num">US$ 0<br><span style="color:var(--muted);font-size:13px">manual</span></td><td class="num">US$ 0&ndash;26</td><td>Sem observabilidade, você descobre a falha pelo cliente</td></tr>
+          <tr><td class="label">CDN, DNS, domínio</td><td class="num">US$ 1&ndash;3</td><td class="num">US$ 1&ndash;3</td><td>Domínio já registrado</td></tr>
+          <tr><td class="label">Pagamentos</td><td class="num">2,9% + US$ 0,30</td><td class="num">2,9% + US$ 0,30</td><td>Idêntico nos dois. Não diferencia a decisão</td></tr>
+          <tr style="background:rgba(218,33,40,.08)"><td class="label"><strong>Total fixo mensal</strong></td><td class="num label"><strong>US$ 20&ndash;45</strong></td><td class="num label"><strong>US$ 70&ndash;95</strong></td><td><strong>Delta ≈ US$ 50/mês</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:14px">Valores de lista públicos consultados em agosto de 2026, dimensionados para piloto de até 50 profissionais. Não incluem mídia, jurídico, contábil nem custo de mão de obra.</p>
+  </div>
+</section>
+
+<!-- ============ 6. RECOMENDAÇÃO ============ -->
+<section id="recomendacao">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">06</span><h2 class="title">Recomendação</h2></div>
+    <p class="secsub">Uma escolha, com a conta que a sustenta e o critério objetivo que a derruba.</p>
+
+    <div class="card brand" style="margin-bottom:24px">
+      <span class="badge warm">Recomendado</span>
+      <h3 class="title" style="margin:18px 0 14px">Cenário 2 para produção, base Totum como ambiente de teste</h3>
+      <p style="font-size:19px;font-weight:300;line-height:1.4;color:var(--white);letter-spacing:-.02em">Não é escolher um e descartar o outro. É dar a cada um o papel em que ele ganha.</p>
+      <p style="margin-top:18px;font-size:15px">O delta entre os cenários é de aproximadamente <strong>US$ 50 por mês</strong>, algo em torno de <strong>R$ 280</strong>. O cenário 1 cobra essa economia em tempo: de 5 a 10 dias de setup contra 1 a 3, mais manutenção recorrente que não some. Numa operação solo com IA, o recurso escasso não é dinheiro, é a sua atenção. Trocar dias de produto por R$ 280 é um mau negócio, e ele piora conforme o projeto avança.</p>
+      <p style="margin-top:14px;font-size:15px">Some a isso o objetivo declarado de conversar com sócio ou investidor. Um ambiente self-hosted que você não domina é a origem mais provável de uma demo quebrada na frente de quem importa, e é um item que aparece em due diligence.</p>
+      <p style="margin-top:14px;font-size:15px">Ao mesmo tempo, jogar fora a base Totum é desperdício. Ela é <strong>excelente como staging, ambiente de preview e laboratório de carga</strong>, onde quebrar é barato e não tem cliente vendo.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="callout">
+        <div class="ctitle">🔴 O caminho crítico não é infra, é jurídico</div>
+        <p style="font-size:15px">Cobrar profissional americano por crédito de lead exige <strong>Stripe nos EUA</strong>, que por sua vez exige entidade americana, EIN e conta bancária local. Constituir uma LLC leva de dias a semanas dependendo do estado e do prestador. Isso atravessa os dois cenários por igual e é a dependência mais longa do projeto.</p>
+        <p style="font-size:15px;margin-top:12px"><strong>Ação:</strong> abrir esse processo esta semana, antes de escrever qualquer linha de código de cobrança. Se ele não começar agora, ele vira o gargalo do lançamento, independente do servidor escolhido.</p>
+      </div>
+      <div class="callout blue">
+        <div class="ctitle">Quando o cenário 1 é a escolha certa</div>
+        <ul class="clean neutral" style="margin-top:6px">
+          <li>Se a decisão da mesa for não gastar nada em dólar até a LLC existir</li>
+          <li>Se a entrega desta fase for demo clicável sem usuário real e sem cobrança</li>
+          <li>Se houver teste de carga ou experimento que o plano gerenciado limitaria</li>
+        </ul>
+        <p style="font-size:15px;margin-top:16px">Nesses casos o cenário 1 ganha, e a migração deixa de ser retrabalho para virar decisão consciente e datada.</p>
+      </div>
+    </div>
+
+    <div class="card dark" style="margin-top:24px">
+      <h4 class="title" style="margin-bottom:14px">Gatilhos objetivos de revisão desta recomendação</h4>
+      <ul class="clean neutral">
+        <li>Conta de Vercel e Supabase somada passar de <strong>US$ 300 por mês</strong> antes de existir a primeira receita, revisar arquitetura ou plano</li>
+        <li>LLC não constituída até o fim do Sprint 1, adiar a assinatura dos serviços pagos e rodar em plano gratuito ou na base Totum até destravar</li>
+        <li>Decisão de metro migrar de Califórnia para Flórida, revisar a seção regulatória inteira, não a infra</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. RISCOS ============ -->
+<section id="riscos">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">07</span><h2 class="title">Riscos regulatórios e de negócio</h2></div>
+    <p class="secsub">Operar marketplace de serviços domésticos nos Estados Unidos tem exigências que não existem no Brasil. Estes itens são de conformidade, não de produto, e precisam estar resolvidos antes do lançamento, não depois.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="badge tbd">Regulatório · Califórnia</span>
+        <h4 class="title" style="margin:16px 0 14px">Licença de contratado (CSLB)</h4>
+        <p style="font-size:15px">Na Califórnia, trabalho de construção ou reparo acima de <strong>US$ 1.000 por projeto</strong>, somando mão de obra e material, exige licença do Contractors State License Board. O limite subiu de US$ 500 para US$ 1.000 pela AB 2622, vigente desde 1º de janeiro de 2025. A isenção abaixo desse valor não vale para trabalho que exija alvará.</p>
+        <p style="font-size:15px;margin-top:12px"><strong>Encanamento e elétrica não têm isenção</strong>, exigem licença específica sempre. Como quatro das categorias do escopo caem aí, verificação de licença deixa de ser diferencial e vira obrigação operacional.</p>
+      </div>
+      <div class="card">
+        <span class="badge tbd">Regulatório · Privacidade</span>
+        <h4 class="title" style="margin:16px 0 14px">CCPA e CPRA</h4>
+        <p style="font-size:15px">Vender ou compartilhar dados de consumidor californiano com terceiros é exatamente o que um modelo pay-per-lead faz. Isso puxa obrigações de aviso de coleta, política de privacidade específica e mecanismo visível de recusa, o famoso <strong>"Do Not Sell or Share My Personal Information"</strong>.</p>
+        <p style="font-size:15px;margin-top:12px">Precisa de revisão de advogado americano antes do lançamento. Não é item de backlog.</p>
+      </div>
+      <div class="card">
+        <span class="badge tbd">Regulatório · Comunicação</span>
+        <h4 class="title" style="margin:16px 0 14px">TCPA e regra de reviews da FTC</h4>
+        <p style="font-size:15px">Ligação e SMS automatizados para consumidor exigem consentimento expresso por escrito sob a TCPA, com penalidade por mensagem. E a regra da FTC de 2024 proíbe depoimento fabricado e métrica inventada.</p>
+        <p style="font-size:15px;margin-top:12px"><strong>Alerta direto:</strong> materiais anteriores do projeto já continham depoimentos e números inventados como placeholder. Nada disso pode chegar em ambiente público, nem em demo aberta.</p>
+      </div>
+      <div class="card">
+        <span class="badge tbd">Negócio</span>
+        <h4 class="title" style="margin:16px 0 14px">Liquidez e qualidade do lead</h4>
+        <ul class="clean risk" style="margin-top:6px">
+          <li><strong>Ovo e galinha:</strong> o risco dominante. Sem demanda o profissional não recompra crédito, e sem oferta o consumidor não volta</li>
+          <li><strong>Qualidade do lead:</strong> no pay-per-lead o profissional paga antes de saber se o negócio fecha. Lead ruim mata a recompra, e recompra é o modelo inteiro</li>
+          <li><strong>Régua do concorrente:</strong> com Instant Book e busca por IA, o Thumbtack elevou a expectativa de experiência do usuário americano</li>
+          <li><strong>Execução solo:</strong> operar produto, oferta, demanda e conformidade sozinho é o limite mais concreto do plano</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:20px">Os pontos regulatórios acima são levantamento de risco a partir de fontes públicas, não parecer jurídico. Antes do lançamento, precisam de validação com advogado licenciado nos Estados Unidos.</p>
+  </div>
+</section>
+
+<!-- ============ 8. ROADMAP ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">08</span><h2 class="title">Caminho crítico, 90 dias</h2></div>
+    <p class="secsub">Sequência proposta. A data de lançamento segue TBD por decisão, então a linha do tempo é relativa ao dia da aprovação, não a uma data de calendário.</p>
+
+    <div class="grid g3">
+      <div class="card sprint">
+        <div class="sprintno">1</div>
+        <div>
+          <span class="badge">Dias 1 a 30</span>
+          <h4 class="title" style="margin:14px 0 6px">Destravar as fundações</h4>
+          <p style="font-size:14px;color:var(--muted)">Nada aqui é código de produto. É tudo dependência longa.</p>
+        </div>
+        <ul class="clean">
+          <li>Abrir LLC, EIN e conta bancária americana, é a fila mais longa</li>
+          <li>Fechar cidade ou região na Califórnia, e reconciliar com a hipótese anterior de Miami</li>
+          <li>Decidir geral contra nichado, isso muda as 6 telas</li>
+          <li>Fechar logo e cor primária do Neatlyfy</li>
+          <li>Subir a infra escolhida com limite de gasto configurado</li>
+          <li>6 telas navegáveis com dados fictícios, sem backend</li>
+        </ul>
+      </div>
+
+      <div class="card sprint s2">
+        <div class="sprintno">2</div>
+        <div>
+          <span class="badge blue">Dias 31 a 60</span>
+          <h4 class="title" style="margin:14px 0 6px">Fazer o motor girar</h4>
+          <p style="font-size:14px;color:var(--muted)">A menor volta completa possível: pedido entra, lead sai, crédito é debitado.</p>
+        </div>
+        <ul class="clean">
+          <li>Autenticação e cadastro de profissional</li>
+          <li>Request Wizard funcional gravando pedido real</li>
+          <li>Distribuição de lead e débito de crédito</li>
+          <li>Compra de crédito via Stripe em modo de teste</li>
+          <li>Verificação de licença CSLB no perfil do profissional</li>
+          <li>Política de privacidade, termos e mecanismo de recusa CCPA</li>
+        </ul>
+      </div>
+
+      <div class="card sprint s3">
+        <div class="sprintno">3</div>
+        <div>
+          <span class="badge">Dias 61 a 90</span>
+          <h4 class="title" style="margin:14px 0 6px">Provar que alguém paga</h4>
+          <p style="font-size:14px;color:var(--muted)">O objetivo do trimestre não é lançar. É produzir evidência.</p>
+        </div>
+        <ul class="clean">
+          <li>Recrutar de 30 a 50 profissionais no metro escolhido</li>
+          <li>Ligar um único canal de demanda e medir custo por pedido</li>
+          <li>Medir taxa de aceite de lead e taxa de recompra de crédito</li>
+          <li>Calibrar preço do lead por categoria com dado real</li>
+          <li>Fechar o material de captação com números do piloto, não com projeção</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <div class="ctitle">A métrica que decide se o projeto continua</div>
+      <p style="font-size:15px"><strong>Taxa de recompra de crédito no dia 90.</strong> Não é número de cadastros, não é tráfego, não é profissional inscrito. É o profissional que comprou crédito, gastou, e comprou de novo. Se essa métrica aparecer, existe negócio. Se não aparecer, o problema é a proposta de valor, e não adianta trocar de servidor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PERGUNTAS ============ -->
+<section id="perguntas">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">09</span><h2 class="title">O que preciso que saia decidido</h2></div>
+    <p class="secsub">Sete pontos. Enquanto eles não fecham, qualquer estimativa de prazo e de custo continua sendo faixa, não número.</p>
+    <div class="grid g2">
+      <div class="card">
+        <ul class="clean">
+          <li><strong>Metro:</strong> Califórnia ou Flórida, e qual cidade. Muda regulação, oferta e mídia</li>
+          <li><strong>Posicionamento:</strong> marketplace geral ou nichado em uma ou duas categorias</li>
+          <li><strong>Infra:</strong> aprovar o cenário 2 para produção com a base Totum como staging</li>
+          <li><strong>Jurídico:</strong> quem abre a LLC e com que orçamento, é o caminho crítico</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="clean">
+          <li><strong>Captação:</strong> a busca por sócio ou capital começa agora ou depois do piloto de 90 dias</li>
+          <li><strong>Marca:</strong> logo e cor primária do Neatlyfy, hoje bloqueando o front</li>
+          <li><strong>Data:</strong> cravar o dia zero, para a linha do tempo virar calendário</li>
+        </ul>
+        <div style="margin-top:24px">
+          <a class="pill primary" href="#recomendacao">Voltar à recomendação</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fbar">
+    <img src="data:image/png;base64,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" alt="Totum">
+    <p>Neatlyfy · Mapa Estratégico v1 · 01 de agosto de 2026 · documento interno de decisão</p>
+  </div>
+</footer>
+
+</body>
+</html>

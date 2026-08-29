@@ -1,0 +1,148 @@
+ID: neatlyfy-responsive-spec
+version: 1.0.0
+date: 2026-08-01
+step: "Blueprint passo 3, secao de responsividade"
+
+principle: >
+  Mobile nao e o desktop reduzido. Cada breakpoint tem uma decisao propria sobre
+  o que sai, o que muda de forma e o que vira acao fixa. Os 6 mockups sao desktop
+  em 1440. Nenhum mostra mobile, entao tudo aqui e decided ou inferred, nunca
+  observed.
+
+context:
+  reason_mobile_first: >
+    Servico domestico e demanda situacional: a pia vazou agora, a pessoa esta em pe
+    na cozinha com o celular na mao. O trafego real deste produto e majoritariamente
+    mobile. O desktop e a tela de comparacao, nao a de entrada.
+
+breakpoints:
+  base:   { min: 0px,     container: 100%,   gutter: 20px, cols: 4,  note: "375 e o alvo de teste" }
+  sm:     { min: 640px,   container: 100%,   gutter: 24px, cols: 8 }
+  md:     { min: 900px,   container: 100%,   gutter: 32px, cols: 12, note: "tablet paisagem. Primeiro ponto com 2 colunas reais" }
+  lg:     { min: 1200px,  container: 1200px, gutter: 48px, cols: 12, note: "ANCORA da escala tipografica" }
+  xl:     { min: 1440px,  container: 1200px, gutter: 48px, cols: 12, note: "container nao cresce. So a faixa full-bleed sangra" }
+
+typography_scaling:
+  method: "clamp com vw. Nao usar degrau seco por breakpoint."
+  reason: >
+    O doc v1.0 mandava 'reduce H1 to 36px no mobile'. Isso cria um salto brusco em
+    exatamente um ponto e deixa 640 a 900 sem tratamento. clamp resolve o intervalo
+    inteiro com uma linha.
+  scale:
+    display:   { min_375: 36px, max_1200: 58px, clamp: "clamp(2.25rem, 1.2rem + 4.2vw, 3.625rem)" }
+    h2:        { min_375: 28px, max_1200: 40px, clamp: "clamp(1.75rem, 1.1rem + 2.4vw, 2.5rem)" }
+    h3:        { min_375: 20px, max_1200: 26px, clamp: "clamp(1.25rem, 1rem + 1vw, 1.625rem)" }
+    body:      { min_375: 16px, max_1200: 16px, note: "nao escala. 16px e o piso do input no iOS" }
+  line_length:
+    max: "68ch"
+    reason: "acima disso o olho perde a linha na volta"
+
+global_rules:
+  - id: R-01
+    rule: "Navbar vira logo + hamburger abaixo de md. Drawer full-height a partir da direita."
+    keep_visible: ["Post a job como Button/primary sm"]
+    reason: "a acao primaria nunca some dentro do menu"
+  - id: R-02
+    rule: "Todo StickyPanel de coluna vira barra fixa no rodape abaixo de md."
+    content: "somente a acao primaria em largura total + uma secundaria como icone 44px"
+    z: mobileBar
+    safe_area: "padding-bottom: env(safe-area-inset-bottom)"
+  - id: R-03
+    rule: "Alvo tocavel minimo 44px em qualquer breakpoint. Vale para chip, pill, estrela e icone clicavel."
+  - id: R-04
+    rule: "Linha horizontal de chips vira scroll-x com snap. Nunca quebra em duas linhas."
+    reason: "chip quebrado em duas linhas some abaixo da dobra e a taxa de clique despenca"
+    affordance: "fade de 24px na borda direita indicando que ha mais"
+  - id: R-05
+    rule: "Hover nao existe em toque. Todo estado de hover precisa de equivalente em :active ou de estado persistente."
+  - id: R-06
+    rule: "Foto de hero troca de recorte, nao so de escala."
+    reason: "recorte 16:9 em viewport 9:16 corta a cabeca das pessoas"
+    method: "art direction com <picture> e source por breakpoint, ou object-position declarado por bp"
+
+per_screen:
+
+  home:
+    base:
+      hero_height: "78vh, minimo 560px"
+      hero_crop: "vertical, foco no rosto do pintor. Recorte separado do desktop."
+      headline: "3 linhas maximo"
+      searchbar: "empilha. Input full-width, Button/primary full-width abaixo, gap space.2"
+      chips: "scroll-x, 5 visiveis + More"
+      trust_strip: "empilha em 3 linhas, alinhado a esquerda, divisor horizontal"
+    md:
+      searchbar: "volta a ser input + botao acoplado"
+      trust_strip: "3 colunas com divisor vertical"
+    lg: "layout do mockup"
+
+  categories:
+    base:
+      header: "titulo, subtitulo e busca empilhados. Busca full-width."
+      grid: "1 coluna. featured no topo com altura 200px, depois 6 tiles em 2 colunas."
+      tile_standard: "altura 112px, icone 20px, texto menor"
+    sm:  { grid: "featured full-width + 6 tiles em 2 colunas" }
+    md:  { grid: "featured span 4 + 6 tiles em 2 colunas de 4" }
+    lg:  { grid: "featured span 5 + 6 tiles em 3 x 2" }
+
+  request_wizard:
+    base:
+      layout: "diptico MORRE. Painel ink vira faixa superior de 88px."
+      steprail: "vira ProgressBar + texto 'Step 3 of 4'. A trilha vertical nao cabe."
+      logo: "inverse, 28px, centralizado na faixa"
+      optionrow: "altura 76px, descricao quebra em segunda linha"
+      actions: "Continue full-width fixo no rodape. Back vira link de texto acima dele."
+    md:
+      layout: "diptico volta. Painel ink em 34%."
+    lg: "layout do mockup, painel ink em 38%"
+    note: >
+      Esta e a tela onde mobile mais diverge do desktop. O painel ink e identidade
+      no desktop e obstaculo no mobile: ele comeria 40% de uma tela que precisa de
+      foco unico. Cortar e a decisao certa, nao uma concessao.
+
+  pros_list:
+    base:
+      filterbar: "scroll-x, sticky. Sort vira icone que abre bottom sheet."
+      prorow: "empilha. avatar 56px + nome e badge na primeira linha. Credenciais em scroll-x. Preco e tempo em uma linha. View profile full-width."
+      sticky_panel: "sai do fluxo. Vira barra fixa no rodape: 'Get quotes from all 9'."
+      request_summary: "vira acordeao colapsado no topo, rotulo 'Your request'"
+    md:
+      layout: "1 coluna de resultado, painel volta ao fluxo abaixo dos resultados"
+    lg: "2 colunas 8 + 4 com painel sticky"
+
+  pro_profile:
+    base:
+      cover: "altura 140px"
+      avatar: "80px, centralizado, ring 3px"
+      identity: "centralizado. FactRow quebra em 2 linhas."
+      what_i_do: "1 coluna, servico e preco na mesma linha justificados"
+      recent_work: "scroll-x horizontal com snap, 2,2 itens visiveis"
+      sticky_panel: "barra fixa no rodape: Request a quote full-width + icone de mensagem 44px"
+      trust_rows: "movem para dentro do conteudo, logo abaixo do About"
+    md:  { layout: "1 coluna, painel vira card no topo do conteudo" }
+    lg:  { layout: "7 + 4 com painel sticky" }
+
+  become_a_pro:
+    base:
+      hero_height: "72vh"
+      hero_crop: "vertical, foco no eletricista. Van sai do enquadramento."
+      scrim: "gradiente VERTICAL, nao horizontal. O horizontal so funciona em tela larga."
+      headline: "3 linhas"
+      actions: "Create your profile full-width. See how pricing works vira link abaixo."
+      statband: "empilha em 3 linhas com divisor horizontal, numero e label na mesma linha"
+      motif_check: "REMOVER no mobile. Nao ha margem lateral para um motivo cortado pelo frame."
+    md:  { statband: "3 colunas, scrim volta a ser horizontal" }
+    lg:  "layout do mockup, com o check reduzido conforme composition-map"
+
+testing:
+  required_widths: [375, 390, 430, 768, 900, 1200, 1440]
+  required_conditions:
+    - "zoom de texto em 200 por cento sem perda de conteudo (WCAG 1.4.4)"
+    - "orientacao paisagem em telefone: hero nao pode ocupar a tela inteira"
+    - "teclado virtual aberto no wizard: o botao Continue nao pode ficar coberto"
+    - "prefers-reduced-motion: reduce"
+    - "modo de contraste alto do sistema"
+    - "conexao 3G lenta: a foto de hero e o maior ativo de cada pagina"
+
+known_gaps:
+  - "Nenhum mockup mobile foi gerado. Tudo nesta spec e decided ou inferred."
+  - "A versao ES nao foi desenhada. Texto em espanhol cresce cerca de 20 por cento e os botoes mais apertados sao 'Get quotes from all 9' e 'Create your profile'. Precisa de teste com a string real antes de travar largura."

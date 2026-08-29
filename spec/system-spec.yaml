@@ -1,0 +1,422 @@
+ID: neatlyfy-system-spec
+version: 1.0.0
+date: 2026-08-01
+step: "Blueprint passo 3 (Estrutura)"
+scope: flow
+mode: FULL
+description: >
+  Sistema comum extraido das 6 telas antes de especificar qualquer uma.
+  Regra do escopo flow: passar por todas as telas em leitura rapida, extrair o
+  sistema, e so entao especificar registrando o delta. Nenhuma tela pode
+  introduzir token que nao exista aqui.
+
+# ---------------------------------------------------------------------------
+authority:
+  description: "Lei 1, ordem de autoridade. Quando duas fontes discordam, vence a de cima."
+  order:
+    1_design_system_declarado: "este arquivo + design-tokens.json"
+    2_codigo_existente: "nao existe ainda"
+    3_manual_de_marca: "nao existe"
+    4_site_ao_vivo: "nao existe"
+    5_imagem_de_referencia: "6 mockups gerados 2026-08-01, usados para composicao e direcao de arte apenas"
+  discarded:
+    - "ref 1.jpg (dashboard escolar indigo). Produto e paleta divergentes. Descartado sem uso."
+    - "Logo Neatlyfy.svg. Autotrace com 27 paths, bordas serrilhadas, dois teals empilhados, geometria divergente do Logo teste 3. Descartado como fonte."
+    - "neatlyfy-build-prompts.md v1.0. Usado como referencia funcional (rotas, mock data). Descartado como fonte de tokens: fonte contraditoria (Inter vs Nunito), token `accent` inexistente, cores carimbadas 'confirmed' sem bater com o vetor."
+
+# ---------------------------------------------------------------------------
+brand:
+  ink: "#171E22"        # measured de 'Logo oficial .svg'
+  teal: "#08A696"       # measured de 'Logo oficial .svg'
+  no_blue: true
+  rationale: >
+    'Logo oficial .svg' e a versao final, vetor limpo. Ela nao contem azul. O
+    sistema e carvao mais teal. Qualquer azul em implementacao e bug, nao decisao.
+  wordmark: "neatlyfy, sempre minusculo, uma palavra"
+  tagline_pt: "ENCONTRE. CONFIE. CONTRATE."
+  tagline_en: "FIND. TRUST. HIRE."
+  tagline_status: decidido   # travado pelo Rael em 2026-08-01
+  superseded: "#161D21 e #05A595 vinham do PNG 'Logo teste 3'. Nao usar mais."
+
+# ---------------------------------------------------------------------------
+color_rules:
+  - id: CR-01
+    rule: "teal-400 (#08A696) e cor GRAFICA. Nunca texto sobre fundo claro."
+    reason: "2,91:1 sobre paper. Reprova AA."
+    allowed: [icone, checkmark, traco, regra, borda de estado, dot de progresso, motivo grafico]
+  - id: CR-02
+    rule: "Fill de botao primario = teal-600 (#068175) com label neutral-0."
+    reason: "4,77:1. Passa AA."
+  - id: CR-03
+    rule: "Texto e link teal em fundo claro = teal-700 (#057267)."
+    reason: "5,57:1. Nunca amostrar cor a olho do mockup."
+    evidence: >
+      Passo 4 mediu os botoes reais das imagens: 5 dos 6 reprovaram AA
+      (3,13 / 3,54 / 4,41 / 2,37 / 3,67). E a prova de por que o token file existe.
+  - id: CR-04
+    rule: "Sobre fundo ink, teal-400 pode ser texto."
+    reason: "5,55:1."
+  - id: CR-05
+    rule: "semantic.star e exclusivo de avaliacao. Nunca botao, nunca alerta, nunca destaque."
+  - id: CR-06
+    rule: "Texto branco sobre fotografia exige scrim surface.scrim (65% de ink) ou gradiente equivalente."
+    reason: "Sem scrim medido, o contraste depende do pixel da foto e nao e verificavel."
+    known_defect: "Mockup 1 (Home): o headline cai sobre o rosto do pintor. Scrim insuficiente. Corrigir na implementacao com gradiente vertical de 0% a 70% de ink na metade inferior."
+
+# ---------------------------------------------------------------------------
+grid:
+  container: 1200px
+  container_wide: 1440px
+  columns: 12
+  gutter: "clamp(20px, 4vw, 48px)"
+  column_gap: 24px
+  layouts:
+    marketing_full_bleed: "foto sangra ate a borda da viewport, conteudo dentro do container"
+    product_two_col: "8 col resultado + 4 col painel sticky (lista de pros)"
+    profile_two_col: "7 col conteudo + 1 col vazia + 4 col painel sticky"
+    wizard_diptych: "38% ink fixo + 62% paper, conteudo do lado paper limitado a 640px"
+
+# ---------------------------------------------------------------------------
+components:
+
+  Logo:
+    status: RESOLVIDO   # Passo 4, kit gerado de 'Logo oficial .svg'
+    assets: "brand/ (ver brand/README.md)"
+    variants:
+      horizontal: "USO PRINCIPAL. Navbar, cabecalho. neatlyfy-logo.svg"
+      horizontal_inverse: "Fundo escuro e foto com scrim. neatlyfy-logo-inverse.svg"
+      stacked: "Institucional, papelaria, splash. neatlyfy-logo-stacked.svg"
+      mark: "Sozinha, quando o nome ja aparece perto. neatlyfy-mark.svg"
+      favicon: "Quadrado ink com marca branca. OBRIGATORIO fundo solido."
+    anatomy: "casa em traco fino com lado direito aberto + checkmark teal-400 saindo dela + wordmark 'neatlyfy' minusculo"
+    proportion_horizontal: "altura da marca = 1,25 x altura do wordmark. Vao = 0,20 x largura da marca. Nao alterar."
+    height: { desktop: 32px, mobile: 28px, min: 28px }
+    rule_check_color: "O check e SEMPRE teal-400, em toda variante, inclusive a inverse. E o unico elemento constante da marca."
+    favicon_rationale: >
+      Traco fino em 16px desaparece: a espessura cai abaixo de 1px e o antialias
+      vira mancha. Por isso o favicon usa quadrado solido ink com marca branca.
+      Nao e escolha estetica, e o unico jeito de a silhueta sobreviver na aba.
+    known_source_defect: >
+      No arquivo fonte, a haste do 'l' e um <rect> rotacionado em -89.9935 graus,
+      nao um path. Qualquer ferramenta que processe so <path> come a letra e o
+      logo vira 'neat yfy'. Tambem ha tres carvoes quase identicos por residuo de
+      exportacao. O kit em brand/ ja corrige ambos. Pedir ao designer para corrigir
+      o fonte, senao a proxima exportacao traz os defeitos de volta.
+
+  Navbar:
+    height: { desktop: 72px, mobile: 60px }
+    background: neutral-0
+    border_bottom: "1px border.hairline"
+    position: sticky
+    z: sticky
+    slots:
+      left: Logo
+      center: "links: Find a Pro, Categories, How it works, Become a Pro"
+      right: "LangToggle, ghost 'Sign in', Button/primary 'Post a job'"
+    link_state:
+      rest: "text.secondary"
+      hover: "text.primary"
+      active: "text.primary + underline 2px teal-400 offset 20px"
+    variant_transparent:
+      used_on: [become-a-pro]
+      background: transparent
+      logo: inverse
+      right: "apenas Button/outline-inverse 'Sign in'"
+    mobile: "logo + hamburger. Drawer full-height a partir da direita."
+
+  Button:
+    sizes:
+      sm: { height: 36px, padding_x: space.4, type: small }
+      md: { height: 44px, padding_x: space.6, type: body }
+      lg: { height: 52px, padding_x: space.8, type: bodyLarge }
+    radius: radius.md
+    variants:
+      primary:
+        rest: "bg teal-600, label neutral-0"
+        hover: "bg teal-700"
+        active: "bg teal-900"
+        disabled: "bg neutral-300, label neutral-500"
+      outline:
+        rest: "bg transparent, border 1px neutral-300, label text.primary"
+        hover: "bg neutral-50, border neutral-400"
+      ghost:
+        rest: "label text.secondary, sem borda"
+        hover: "label text.primary, bg neutral-50"
+      outline_inverse:
+        rest: "border 1px neutral-0 a 60%, label neutral-0"
+        hover: "bg neutral-0 a 12%"
+      link:
+        rest: "label text.link (teal-700), underline offset 3px"
+    focus_visible: "outline 2px teal-700, offset 2px. Em toda variante, sem excecao."
+    rule: "Uma unica acao primaria por viewport. Secundaria sempre outline ou ghost, nunca clone visual da primaria."
+
+  Chip:
+    # CORRECAO Passo 4: os mockups usavam duas linguagens diferentes sem declaracao.
+    # Desktop trazia pill de texto, mobile trazia tile com icone. Ambas sao certas
+    # para o seu contexto, mas precisam existir formalmente ou viram inconsistencia.
+    variants:
+      text:
+        used_on: [desktop, tablet]
+        height: 36px
+        radius: radius.full
+        anatomy: "so rotulo, sem icone"
+        states:
+          rest: "border 1px hairline, label text.secondary, bg transparent"
+          hover: "bg neutral-50"
+          selected: "border 1.5px teal-400, bg teal-50, label teal-700"
+          on_photo: "border 1px neutral-0 a 55%, label neutral-0, backdrop-blur 8px"
+      tile:
+        used_on: [mobile]
+        size: "72x72px"
+        radius: radius.lg
+        anatomy: "icone de traco fino 24px acima, rotulo caption abaixo, centralizados"
+        rationale: >
+          Em toque, pill de 36px de altura fica abaixo do alvo minimo de 44px e o
+          rotulo sozinho da pouca ancora visual. O tile resolve os dois.
+        states: "mesmos da variante text"
+    note: "on_photo exige o scrim da CR-06 por baixo"
+
+  FilterPill:
+    extends: Chip
+    delta: "radius.md em vez de full. Pode conter caret de dropdown."
+    selected: "border 1.5px teal-400, bg teal-50, label teal-700"
+
+  Input:
+    height: { md: 48px, lg: 56px }
+    radius: radius.md
+    background: neutral-50
+    border: "1px border.input"
+    placeholder: text.placeholder
+    focus: "border teal-700 + outline 2px teal-700 offset 0"
+    font_size_min: 16px
+    reason: "abaixo de 16px o Safari iOS aplica zoom automatico ao focar"
+
+  SearchBar:
+    composition: "Input lg + icone iconMd a esquerda + Button/primary md acoplado a direita"
+    radius: radius.md
+    variants:
+      on_photo: "bg neutral-0, shadow.md"
+      inline: "bg neutral-50, sem shadow"
+
+  Card:
+    background: neutral-50
+    border: "1px hairline"
+    radius: radius.lg
+    padding: space.6
+    shadow: none
+    rule: "Separacao vem de hairline. shadow.md so em elemento flutuante sobre foto. shadow.lg so em modal."
+
+  CategoryTile:
+    variants:
+      featured: "span 2 col x 2 row, foto full-bleed, label e contagem em neutral-0 sobre gradiente inferior"
+      standard: "Card + icone de traco fino 24px + nome h4 + contagem small em text.muted"
+    badge_popular: "pill sm, border 1px teal-200, label teal-700, canto superior direito"
+    hover: "border neutral-300, translateY -2px, duration fast"
+
+  TrustBadge:
+    # CORRECAO Passo 4: os mockups trouxeram DOIS desenhos de check com o mesmo
+    # significado (o traco fino do logo e um selo circular serrilhado). Um tem que
+    # morrer, e e o selo, porque o check do logo e o ativo de marca.
+    anatomy: "o MESMO traco do check do logo, em teal-400, 16px, ao lado do nome. Sem selo, sem circulo, sem serrilha."
+    source: "brand/neatlyfy-mark.svg, path do check isolado"
+    rule: >
+      Um unico desenho de check no produto inteiro. Se o badge de verificacao usar
+      forma diferente do check da marca, o recall se divide entre duas imagens e
+      nenhuma das duas fixa.
+    label_offscreen: "Identity verified"   # obrigatorio para leitor de tela
+
+  Rating:
+    stars: "5 icones 16px, preenchidas em semantic.star, vazias em neutral-300"
+    value: "small semibold text.primary"
+    count: "small text.muted, entre parenteses"
+    a11y: "aria-label completo, ex: '4.9 de 5, 128 avaliacoes'. Estrela sozinha nao comunica valor."
+
+  ProRow:
+    used_on: [pros-list]
+    layout: "avatarMd | bloco de identidade | bloco de acao alinhado a direita"
+    separator: "1px hairline entre linhas, sem card"
+    identity: "nome h4 + TrustBadge / descricao small text.muted / 2 pills de credencial / Rating"
+    action: "preco h4 / tempo de resposta small text.muted / Button/outline md 'View profile'"
+    flag_top_pro: "pill sm bg neutral-900 label neutral-0, canto superior direito"
+    mobile: "empilha. avatar + nome na primeira linha, acao vira Button full-width no fim."
+
+  StickyPanel:
+    used_on: [pros-list, pro-profile]
+    extends: Card
+    position: "sticky, top = navbar height + space.6"
+    mobile: "vira barra fixa no rodape com z mobileBar, apenas a acao primaria + uma secundaria em icone"
+
+  StepRail:
+    used_on: [request-wizard]
+    background: neutral-900
+    item_done: "dot teal-400 preenchido + label neutral-0 + valor escolhido em neutral-400"
+    item_current: "ring neutral-0 vazado + label neutral-0"
+    item_pending: "ring neutral-500 vazado + label neutral-500"
+    connector: "linha 2px, teal-400 entre concluidos, neutral-700 depois"
+
+  OptionRow:
+    used_on: [request-wizard]
+    height: 84px
+    radius: radius.md
+    rest: "bg neutral-0, border 1px hairline, icone 24px traco fino"
+    hover: "border neutral-300"
+    selected: "border 1.5px teal-400, bg teal-50, check circular teal-600 a direita"
+    a11y: "role=radio dentro de role=radiogroup. Navegavel por seta."
+
+  ProgressBar:
+    height: 3px
+    track: neutral-200
+    fill: teal-400
+    rule: "percentual = passo / total. Sempre acompanhado de texto 'Step X of Y'. Barra sozinha nao e acessivel."
+
+  Footer:
+    status: DESENHADO   # rodada 2, aprovado
+    background: neutral-950
+    rows:
+      cta: "h3 neutral-0 + linha grey-light | Button/primary 'Post a job' + Button/link inverse 'I am a pro'. Divisor de 1px a 20% de branco abaixo."
+      columns: "4 colunas: Services (max 6 itens, teto de Miller), For pros, Company, Cities"
+      base: "Logo/horizontal_inverse + tagline FIND. TRUST. HIRE. em eyebrow | links legais | copyright + 3 icones sociais"
+    correction: >
+      O mockup traz 7 itens em Services, que e o teto de Miller, e 'Sign in' na
+      coluna For pros. Mover 'Sign in' para a linha inferior e manter no maximo 6
+      itens por coluna, senao a proxima categoria quebra a legibilidade.
+    rationale_cta: >
+      A faixa de CTA no topo do footer, separada por divisor, faz ela ler como
+      conteudo e nao como rodape. Recupera conversao que a maioria dos sites perde.
+
+# ---------------------------------------------------------------------------
+states_required:
+  description: >
+    Nenhum mockup mostra estes estados. Sao obrigatorios antes de qualquer tela
+    ir para producao. Marketplace novo passa a maior parte da vida em estado vazio.
+  per_screen:
+    - empty: "ex: 'No pros in your area yet.' com acao de fallback"
+    - loading: "skeleton com a mesma altura do conteudo final. Nunca spinner de pagina inteira."
+    - error: "mensagem + acao de retry. Nunca so um toast."
+    - partial: "ex: 3 pros em vez de 9, sem esconder o numero real"
+  auth:
+    - "sign in, sign up, magic link, reset. Nenhum desenhado."
+
+# ---------------------------------------------------------------------------
+accessibility:
+  target: "WCAG 2.1 AA"
+  reason: "Mercado EUA. Acao judicial de acessibilidade contra plataforma de consumo e rotina, nao excecao."
+  rules:
+    - "Todo par de cor da spec foi verificado. Nenhum token entra sem medicao."
+    - "Alvo tocavel minimo 44px."
+    - "focus-visible obrigatorio em todo elemento interativo."
+    - "Cor nunca e o unico portador de informacao. Selecionado leva check, nao so borda teal."
+    - "prefers-reduced-motion respeitado sem excecao."
+    - "Imagem de pro exige alt descritivo. Foto decorativa leva alt vazio."
+    - "EN e ES precisam de lang correto no html, senao o leitor de tela le espanhol com fonema ingles."
+
+# ---------------------------------------------------------------------------
+content_integrity:
+  description: >
+    Regra de negocio, nao de design. Vale para os 6 mockups e para o codigo.
+  rules:
+    - id: CI-01
+      rule: "Nenhum numero de prova social vai ao ar sem lastro real."
+      affected: ["4.8 average rating", "184 pros", "9 leads a week", "198 jobs done", "127 reviews"]
+      reason: >
+        FTC 16 CFR Part 465 (2024) trata review e depoimento falso como infracao
+        com penalidade civil por ocorrencia. Em mockup interno e aceitavel. No ar,
+        nao. Implementacao precisa de flag que esconde o bloco quando o dado real
+        for zero, em vez de renderizar placeholder.
+    - id: CI-02
+      rule: "A copy do lado do pro precisa descrever pay-per-lead com precisao."
+      approved: "'only pay for the leads you choose to answer' (mockup 6). Correto."
+      rejected: "'pay only when you get work' (doc v1.0). Descreve comissao, nao lead. Risco de propaganda enganosa."
+      pending: "'$0 to join / No subscription, no monthly fee' e verdadeiro mas incompleto. Precisa de uma linha adjacente explicando que credito e pre-pago e nao e reembolsado se o cliente escolher outro pro."
+    - id: CI-03
+      rule: "'Pros pay to quote. You never do.' pode ficar."
+      reason: "E verdadeiro, e diferencia do concorrente, e transfere confianca ao consumidor."
+
+# ---------------------------------------------------------------------------
+# CORRECOES DO PASSO 4 (auditoria de UX). Aplicadas em 2026-08-01.
+# As oito estruturais fecharam. Ver ux-audit.md para o raciocinio completo.
+# ---------------------------------------------------------------------------
+corrections_v1_1:
+
+  - id: FIX-01
+    finding: "Dados de exemplo incoerentes entre telas (Darnell Carter era pintor, encanador e eletricista)"
+    fix: "seed-data.json vira fonte unica. Nenhum componente inventa pro, preco ou nota."
+    status: aplicado
+
+  - id: FIX-02
+    finding: "Copy divergente entre desktop e mobile na mesma tela"
+    fix: "seed-data.json > strings vira fonte unica. Venceram as versoes mobile, mais curtas e mais naturais."
+    status: aplicado
+
+  - id: FIX-03
+    finding: "'A credit costs less than a coffee' e impreciso: responder a um job consome varios creditos"
+    fix: "Copy aprovada em seed-data.json > leadPricing.approvedCopy, falando do custo do LEAD e nao do credito."
+    severity: "a pagina inteira se sustenta em honestidade radical. Essa era a unica linha onde ela escorregava."
+    status: aplicado
+
+  - id: FIX-04
+    finding: "Chip com duas linguagens visuais nao declaradas"
+    fix: "Chip/text e Chip/tile declarados no componente."
+    status: aplicado
+
+  - id: FIX-05
+    finding: "Dois desenhos de check no produto"
+    fix: "TrustBadge passa a usar o mesmo traco do check da marca."
+    status: aplicado
+
+  - id: FIX-06
+    finding: "Fundo do Footer em #10171C, cor que nao existe no sistema"
+    fix: "Adicionado neutral-950 aos tokens."
+    status: aplicado
+
+  - id: FIX-07
+    finding: "Hierarquia invertida na Become a pro: o beneficio generico tem titulo maior que a faixa de precificacao"
+    fix: "A faixa 'How paying works' sobe para typography.h2. O bloco de beneficio desce para h3."
+    rationale: "O argumento de dinheiro e onde a objecao do pro mora. Ele precisa ser o pico tipografico da pagina."
+    status: aplicado
+
+  - id: FIX-08
+    finding: "Identidade visual ancorada no diptico do wizard, que nao sobrevive ao mobile"
+    fix: >
+      A identidade passa a viver no par logo + teal, que existe em todo breakpoint.
+      O diptico continua sendo a linguagem do desktop, mas deixa de ser o portador
+      da marca. No mobile, a faixa ink superior herda o papel.
+    status: aplicado
+
+  # Ajustes de implementacao, nao estruturais
+  - id: FIX-09
+    finding: "Timeline da Home: numeral 02 em teal sugere hierarquia que nao existe entre os tres passos"
+    fix: "Os tres numerais em neutral-300. Se quiser acento, vai no passo 03, que e o de conversao."
+
+  - id: FIX-10
+    finding: "Barra de filtro mobile corta no meio da palavra ('Rat...')"
+    fix: "scroll-padding-inline-end 24px e corte na pill inteira, com fade de 24px na borda."
+
+  - id: FIX-11
+    finding: "'View profile' de largura total na lista mobile compete com o CTA fixo"
+    fix: "Vira Button/outline de largura automatica ou link alinhado a direita. Largura total e exclusiva do CTA fixo."
+
+  - id: FIX-12
+    finding: "No wizard mobile, 'Back' fica colado acima de 'Continue', ambos na zona do polegar"
+    fix: "'Back' migra para o topo, ao lado de 'Step X of Y'. Alvo destrutivo nao fica vizinho do alvo de avanco (Fitts)."
+
+  - id: FIX-13
+    finding: "Perfil do pro nao tem breadcrumb, e e a tela com maior chance de trafego organico direto"
+    fix: "Adicionar breadcrumb Home / [Categoria] / [Nome]."
+
+  - id: FIX-14
+    finding: "'Get quotes from up to 5' gasta dinheiro de terceiros e compromete o cliente a receber 5 contatos, sem confirmacao"
+    fix: "Passo de confirmacao mostrando quem sera contatado. Nielsen 5, prevencao de erro."
+
+  - id: FIX-15
+    finding: "O teto de 5 quebra a expectativa do mercado sem explicacao, e pode ler como limitacao"
+    fix: "Microtexto: 'We cap it at five so pros actually reply.' Ja em seed-data.json > strings.results.capNote"
+
+gate_status:
+  passo_3: aprovado
+  passo_4: "concluido. 8 estruturais fechados, 7 ajustes registrados."
+  passo_5: "liberado (assets). Kit de marca entregue em brand/."
+  bloqueio_restante: >
+    Nenhum bloqueio de design. Continuam fora de escopo, e sao produto, nao spec:
+    telas do lado do pro que cobram (inbox de lead, creditos, budget), auth,
+    e rotas de SEO por categoria e cidade.
