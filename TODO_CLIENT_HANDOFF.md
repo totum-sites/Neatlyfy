@@ -25,5 +25,5 @@ cliente. Cada uma precisa ser trocada antes do handoff.
 
 - [ ] **Domínio canônico** — `Site/src/lib/seo.js` (`SITE_URL`),
       `Site/public/robots.txt` e `Site/public/sitemap.xml`. Hoje apontam para
-      `https://neatlyf.grupototum.com`. Se o cliente for para domínio próprio,
+      `https://neatlyfy.grupototum.com`. Se o cliente for para domínio próprio,
       os três mudam juntos.
