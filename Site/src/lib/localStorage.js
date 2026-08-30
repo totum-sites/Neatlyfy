@@ -34,7 +34,11 @@ export function set(key, value) {
 
 export function remove(key) {
   if (!isBrowser()) return;
-  window.localStorage.removeItem(PREFIX + key);
+  try {
+    window.localStorage.removeItem(PREFIX + key);
+  } catch (err) {
+    console.warn(`neatlyfy:localStorage remove("${key}") failed`, err);
+  }
 }
 
 // Returns the unprefixed keys of every `neatlyfy:*` entry in localStorage.

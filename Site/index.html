@@ -36,15 +36,17 @@
     <script type="module" src="/src/main.jsx"></script>
 
     <!--
-      Tawk.to live chat widget — SCAFFOLD ONLY, not functional yet.
-      TAWK_PROPERTY_ID_TODO: Rael creates a free Tawk.to account
-      (https://www.tawk.to), adds a property for Neatlyfy, and replaces
-      TAWK_PROPERTY_ID_TODO/WIDGET_ID_TODO below with the two IDs from the
-      Tawk.to embed snippet (Admin > Overview > "Get Chat Code"). Until then
-      the script loads and silently no-ops against a property that doesn't
-      exist — no chat bubble appears, no error blocks the page. See
-      NEATLYFY-AUTOLOOP-PROMPT.md Fase 6 and AUTOLOOP_REPORT.md.
-    -->
+      Tawk.to live chat widget — DISABLED until real IDs exist.
+
+      This was scaffolded with placeholder IDs, but a placeholder src is not
+      inert: the browser still requested embed.tawk.to/TAWK_PROPERTY_ID_TODO/…
+      on every page load and got back HTTP 400, costing a failed round trip
+      and logging a console error on every view. So it stays commented out.
+
+      To enable: create a free property at https://www.tawk.to (Admin >
+      Overview > "Get Chat Code"), replace both IDs in the src below with the
+      real ones, and uncomment this block.
+
     <script type="text/javascript">
       var Tawk_API = Tawk_API || {};
       var Tawk_LoadStart = new Date();
@@ -52,11 +54,12 @@
         var s1 = document.createElement("script");
         var s0 = document.getElementsByTagName("script")[0];
         s1.async = true;
-        s1.src = "https://embed.tawk.to/TAWK_PROPERTY_ID_TODO/WIDGET_ID_TODO";
+        s1.src = "https://embed.tawk.to/TAWK_PROPERTY_ID/WIDGET_ID";
         s1.charset = "UTF-8";
         s1.setAttribute("crossorigin", "*");
         s0.parentNode.insertBefore(s1, s0);
       })();
     </script>
+    -->
   </body>
 </html>

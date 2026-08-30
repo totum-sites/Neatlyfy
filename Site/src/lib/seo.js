@@ -1,13 +1,10 @@
-// SITE_URL — PLACEHOLDER. Neatlyfy doesn't have a confirmed production
-// domain yet (no custom domain, no locked Vercel project URL). Using the
-// product's own name as a .com, same convention already established for
-// CONTACT_EMAIL ("hello@neatlyfy.com") in Contact.jsx — it's the product's
-// own identity, not a fabricated third-party fact. Rael: replace with the
-// real production URL (custom domain or the final vercel.app URL) before
-// go-live, and update Site/public/robots.txt + Site/public/sitemap.xml to
-// match (they hardcode the same string since they're static files Vite
-// serves as-is, not templated).
-export const SITE_URL = "https://neatlyfy.com";
+// SITE_URL — the live production domain. Drives canonical URLs and OG tags,
+// so it must match the domain the site is actually served from; otherwise
+// search engines treat every page as a duplicate of a canonical that doesn't
+// exist. Site/public/robots.txt and Site/public/sitemap.xml hardcode this
+// same string (static files Vite serves as-is, not templated) — if it
+// changes, change all three together.
+export const SITE_URL = "https://neatlyf.grupototum.com";
 
 export const SITE_NAME = "Neatlyfy";
 

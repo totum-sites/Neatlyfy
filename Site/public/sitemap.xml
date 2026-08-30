@@ -23,84 +23,84 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://neatlyfy.com/</loc>
+    <loc>https://neatlyf.grupototum.com/</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/categories</loc>
+    <loc>https://neatlyf.grupototum.com/categories</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/categories/cleaning</loc>
+    <loc>https://neatlyf.grupototum.com/categories/cleaning</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- /categories/:slug — the 15 "coming soon" categories -->
-  <url><loc>https://neatlyfy.com/categories/plumbing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/electrical</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/moving</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/painting</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/landscaping</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/hvac</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/handyman</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/carpentry</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/roofing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/pest-control</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/appliance-repair</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/interior-design</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/photography</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/tutoring</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://neatlyfy.com/categories/pet-care</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/plumbing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/electrical</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/moving</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/painting</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/landscaping</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/hvac</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/handyman</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/carpentry</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/roofing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/pest-control</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/appliance-repair</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/interior-design</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/photography</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/tutoring</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/categories/pet-care</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
 
   <url>
-    <loc>https://neatlyfy.com/request</loc>
+    <loc>https://neatlyf.grupototum.com/request</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/pros</loc>
+    <loc>https://neatlyf.grupototum.com/pros</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- /pros/:id — the 8 mock cleaning pros -->
-  <url><loc>https://neatlyfy.com/pros/sofia-reyes</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/marcus-bell</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/ana-ferreira</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/devon-walsh</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/priya-nair</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/carlos-medina</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/tasha-owens</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://neatlyfy.com/pros/ben-okafor</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/sofia-reyes</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/marcus-bell</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/ana-ferreira</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/devon-walsh</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/priya-nair</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/carlos-medina</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/tasha-owens</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyf.grupototum.com/pros/ben-okafor</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
 
   <url>
-    <loc>https://neatlyfy.com/become-a-pro</loc>
+    <loc>https://neatlyf.grupototum.com/become-a-pro</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/about</loc>
+    <loc>https://neatlyf.grupototum.com/about</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/contact</loc>
+    <loc>https://neatlyf.grupototum.com/contact</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://neatlyfy.com/catalog/cleaning</loc>
+    <loc>https://neatlyf.grupototum.com/catalog/cleaning</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Toaster } from "sonner";
 import Layout from "./components/shared/Layout";
+import ErrorBoundary from "./components/shared/ErrorBoundary";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "./lib/seo";
 
 import Home from "./pages/Home";
@@ -88,8 +89,17 @@ export default function App() {
           (Fase 5). Mounted once here so any page can just call toast(...). */}
       <Toaster position="top-right" richColors closeButton />
       <Routes>
-        {/* Wizard has no navbar/footer — its own ink panel, per composition-map.md */}
-        <Route path="/request" element={<RequestWizard />} />
+        {/* Wizard has no navbar/footer — its own ink panel, per composition-map.md.
+            It sits outside Layout, so it needs its own boundary; Layout's doesn't
+            cover it. Static resetKey: this route has no params to change. */}
+        <Route
+          path="/request"
+          element={
+            <ErrorBoundary resetKey="/request">
+              <RequestWizard />
+            </ErrorBoundary>
+          }
+        />
 
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />

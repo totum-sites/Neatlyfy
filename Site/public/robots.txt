@@ -3,4 +3,4 @@ Allow: /
 Disallow: /pro
 Disallow: /pro/
 
-Sitemap: https://neatlyfy.com/sitemap.xml
+Sitemap: https://neatlyf.grupototum.com/sitemap.xml
