@@ -71,7 +71,7 @@ export default function About() {
     <div>
       <Seo
         title="About Neatlyfy"
-        description="We're building Neatlyfy to make hiring trusted service pros simple — background-checked pros, capped quotes, and no cost to ask."
+        description="We're building Neatlyfy to make hiring trusted service pros simple: background-checked pros, capped quotes, and no cost to ask."
         path="/about"
         image={HERO_IMAGE}
       />
@@ -91,7 +91,7 @@ export default function About() {
             We&apos;re building Neatlyfy to make hiring trusted service pros simple.
           </h1>
           <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-0/[.88]">
-            Find a pro, not a headache — for the person posting the job, and for the pro answering it.
+            Find a pro, not a headache: for the person posting the job, and for the pro answering it.
           </p>
         </Container>
       </section>
@@ -105,13 +105,13 @@ export default function About() {
             <p>
               Most people find a cleaner, a plumber, or a handyman the same way they always have: a name passed
               along by a neighbor, a random listing with no way to check the work, or a group chat asking if anyone
-              knows a guy. It works, eventually — but there&apos;s no way to compare, no way to verify, and no way
+              knows a guy. It works, eventually, but there&apos;s no way to compare, no way to verify, and no way
               to know what a fair price actually looks like.
             </p>
             <p>
               Neatlyfy exists to fix that. We background check every pro before they can quote a job, we cap how
               many pros can respond to any one request so nobody gets buried, and we never charge the person posting
-              the job. It&apos;s early — we&apos;re a small, Miami-based platform, not a national brand yet — but the
+              the job. It&apos;s early (we&apos;re a small, Miami-based platform, not a national brand yet), but the
               rules above are built into the product from day one, not bolted on later.
             </p>
           </div>
@@ -178,7 +178,7 @@ export default function About() {
             ))}
           </div>
           <p className="mt-8 max-w-prose68 text-small text-neutral-400">
-            We&apos;re not publishing a pro count, a rating average, or a testimonial wall yet — we don&apos;t have
+            We&apos;re not publishing a pro count, a rating average, or a testimonial wall yet. We don&apos;t have
             real ones. What&apos;s above is real: it&apos;s how the rules of the platform work, not a result we&apos;re
             claiming.
           </p>

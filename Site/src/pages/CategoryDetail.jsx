@@ -7,7 +7,6 @@ import Seo from "../components/shared/Seo";
 import { cleaningServices } from "../data/cleaningServices";
 import { pros } from "../data/pros";
 import { getCleaningServiceIcon } from "../lib/icons";
-import { formatPriceFrom } from "../lib/format";
 import { market } from "../data/market";
 import { SITE_URL } from "../lib/seo";
 
@@ -93,11 +92,26 @@ export default function CategoryDetail() {
             14 services, from window washing to move-out cleans. Every pro is background checked before they ever
             see your address.
           </p>
-          <Button as={Link} to="/request" size="lg" className="mt-6">
+          <Button as={Link} to="/request?category=cleaning" size="lg" className="mt-6">
             Post a cleaning job
           </Button>
         </Container>
       </section>
+
+      {/* Sub-nav — Catalog is a sub-page of this category, not a top-level
+          nav item (see Navbar.jsx); this is the only place it's linked from.
+          "Overview" is this page itself. */}
+      <div className="border-b border-neutral-200 bg-neutral-0">
+        <Container className="flex items-center gap-6 py-3 text-small font-medium">
+          <span className="text-teal-700">Overview</span>
+          <Link to="/catalog/cleaning" className="text-neutral-600 hover:text-neutral-900">
+            Catalog
+          </Link>
+          <Link to="/pros" className="text-neutral-600 hover:text-neutral-900">
+            Pros
+          </Link>
+        </Container>
+      </div>
 
       {/* Trust row */}
       <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
@@ -117,7 +131,7 @@ export default function CategoryDetail() {
           <p className="text-eyebrow uppercase tracking-widest text-teal-700">What we cover</p>
           <h2 className="mt-2 text-h2 text-neutral-900">Every cleaning service, one request away.</h2>
           <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-            Pick a service below or describe the job in your own words — either way, pros who cover it can send you
+            Pick a service below or describe the job in your own words. Either way, pros who cover it can send you
             a quote.
           </p>
 
@@ -125,14 +139,14 @@ export default function CategoryDetail() {
             {cleaningServices.map((service) => {
               const Icon = getCleaningServiceIcon(service.slug);
               return (
-                <Card key={service.slug} as={Link} to="/request" className="flex flex-col gap-3 hover:border-teal-400">
-                  <div className="flex items-start justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-small font-semibold text-neutral-800">
-                      {formatPriceFrom(service.priceFrom, service.unit)}
-                    </span>
+                <Card
+                  key={service.slug}
+                  as={Link}
+                  to="/request?category=cleaning"
+                  className="flex flex-col gap-3 hover:border-teal-400"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                    <Icon size={20} />
                   </div>
                   <div>
                     <h3 className="text-h4 text-neutral-900">{service.name}</h3>
@@ -141,6 +155,13 @@ export default function CategoryDetail() {
                 </Card>
               );
             })}
+          </div>
+
+          <div className="mt-8 flex justify-center">
+            <Button as={Link} to="/request?category=cleaning" size="lg">
+              Build your cleaning package
+              <ArrowRight size={16} />
+            </Button>
           </div>
         </Container>
       </section>
@@ -229,7 +250,7 @@ export default function CategoryDetail() {
               Tell us the job. We cap it at five pros so they actually reply.
             </p>
           </div>
-          <Button as={Link} to="/request" size="lg" className="w-full md:w-auto">
+          <Button as={Link} to="/request?category=cleaning" size="lg" className="w-full md:w-auto">
             Post a cleaning job
           </Button>
         </Container>

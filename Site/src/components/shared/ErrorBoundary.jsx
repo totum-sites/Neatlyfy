@@ -45,7 +45,7 @@ export default class ErrorBoundary extends Component {
         <p className="text-eyebrow uppercase tracking-widest text-teal-700">Something broke</p>
         <h1 className="mt-3 text-h2 text-neutral-900">This page didn&apos;t load</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-          Sorry — something went wrong on our side rendering this page. Nothing you
+          Sorry, something went wrong on our side rendering this page. Nothing you
           did caused it, and your saved work isn&apos;t affected.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

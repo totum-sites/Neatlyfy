@@ -77,7 +77,7 @@ const HOW_IT_WORKS = [
     Icon: Users,
     step: "2",
     title: "Get matched with local pros",
-    text: "We send your request to background-checked pros near you — up to five.",
+    text: "We send your request to background-checked pros near you (up to five).",
   },
   {
     Icon: CheckCircle2,
@@ -104,7 +104,7 @@ export default function Home() {
   return (
     <div>
       <Seo
-        title="Neatlyfy — Find a pro, not a headache."
+        title="Neatlyfy: Find a pro, not a headache."
         description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami, FL."
         path="/"
         image={HERO_IMAGE}

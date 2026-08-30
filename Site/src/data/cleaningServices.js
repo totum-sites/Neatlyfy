@@ -12,7 +12,7 @@ export const cleaningServices = [
   { slug: "garage-cleaning",         name: "Garage Cleaning",         short: "From clutter to organized in one visit",       priceFrom: 150, unit: "job" },
   { slug: "basement-cleaning",       name: "Basement Cleaning",       short: "Declutter, sanitize, and moisture check",      priceFrom: 175, unit: "job" },
   { slug: "attic-cleaning",          name: "Attic Cleaning",          short: "Clear, sanitize, and inspect for pests",       priceFrom: 165, unit: "job" },
-  { slug: "pressure-washing",        name: "Pressure Washing",        short: "Driveways, decks, siding — like new",           priceFrom: 200, unit: "job" },
+  { slug: "pressure-washing",        name: "Pressure Washing",        short: "Driveways, decks, and siding, restored like new", priceFrom: 200, unit: "job" },
   { slug: "junk-removal",            name: "Junk Removal",            short: "Haul away what you no longer need",             priceFrom: 140, unit: "load" },
   { slug: "water-damage-cleanup",    name: "Water Damage Cleanup",    short: "24/7 emergency response and drying",            priceFrom: 350, unit: "job" },
   { slug: "management",              name: "Property Management",     short: "Ongoing cleaning contracts for property managers", priceFrom: null, unit: "custom" },

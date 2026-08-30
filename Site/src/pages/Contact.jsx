@@ -51,7 +51,7 @@ export default function Contact() {
           <p className="text-eyebrow uppercase tracking-widest text-teal-700">Get in touch</p>
           <h1 className="mt-2 text-h2 text-neutral-900">We&apos;d like to hear from you.</h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
-            Question about a job, a pro application, or just feedback on the product — send it over. We&apos;re a
+            Question about a job, a pro application, or just feedback on the product? Send it over. We&apos;re a
             small team in {market.city}, {market.state} and read every message.
           </p>
         </Container>
@@ -69,7 +69,7 @@ export default function Contact() {
                 <h2 className="mt-2 text-h3 text-neutral-900">Thanks, {form.name.split(" ")[0]}.</h2>
                 <p className="max-w-prose68 text-body text-neutral-700">
                   Your message is noted. We don&apos;t have a live inbox wired up in this preview, so nothing was
-                  actually sent — but this is exactly what a visitor would see once it is.
+                  actually sent, but this is exactly what a visitor would see once it is.
                 </p>
                 <Button variant="outline" className="mt-2" onClick={() => { setForm(INITIAL_FORM); setSubmitted(false); }}>
                   Send another message

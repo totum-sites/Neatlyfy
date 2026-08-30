@@ -189,7 +189,7 @@ export default function Catalog() {
 
           <p className="mt-6 text-caption text-neutral-500">
             Prices shown are starting estimates from pros on Neatlyfy. Final cost depends on job size, condition, and
-            location — you&apos;ll always see the full quote before booking.
+            location. You&apos;ll always see the full quote before booking.
           </p>
         </Container>
       </section>

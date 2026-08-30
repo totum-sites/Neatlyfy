@@ -23,7 +23,7 @@ const BENEFITS = [
   {
     icon: Check,
     title: "Same request cap, better odds",
-    desc: "Customers still get quotes from up to 5 pros — Premium is about being one of them, first.",
+    desc: "Customers still get quotes from up to 5 pros. Premium is about being one of them, first.",
   },
 ];
 
@@ -39,7 +39,7 @@ const PLAN_FEATURES = [
 // checkout real"). The button is honest about that instead of pretending to
 // start a payment flow.
 function handleUpgradeClick() {
-  toast.info("This is a preview — checkout isn't wired up yet.");
+  toast.info("This is a preview. Checkout isn't wired up yet.");
 }
 
 export default function ProPremium() {
@@ -48,7 +48,7 @@ export default function ProPremium() {
       <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">Premium</h1>
       <p className="mt-2 max-w-prose68 text-body text-neutral-600">
-        Stand out in a market where every quote is a real cost. Premium doesn't change the pay-per-lead model — it
+        Stand out in a market where every quote is a real cost. Premium doesn't change the pay-per-lead model. It
         changes how often you show up first.
       </p>
 

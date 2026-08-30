@@ -55,7 +55,7 @@ export default function CategorySoon() {
           {submitted ? (
             <div className="mt-8 flex items-center gap-3 rounded-md border border-teal-200 bg-teal-50 px-5 py-4 text-body text-teal-900">
               <CheckCircle2 size={20} className="shrink-0 text-teal-700" />
-              <span>Thanks — we'll reach out here once {name.toLowerCase()} opens up.</span>
+              <span>Thanks, we'll reach out here once {name.toLowerCase()} opens up.</span>
             </div>
           ) : (
             <form
