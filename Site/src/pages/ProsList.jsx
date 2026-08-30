@@ -7,7 +7,6 @@ import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
 import { pros } from "../data/pros";
 import { cleaningServices } from "../data/cleaningServices";
-import { getCleaningServiceIcon } from "../lib/icons";
 import * as storage from "../lib/localStorage";
 import { market } from "../data/market";
 
