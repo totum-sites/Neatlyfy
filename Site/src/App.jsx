@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
 import Layout from "./components/shared/Layout";
 
 import Home from "./pages/Home";
@@ -30,6 +31,9 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      {/* Global toast host for the ERP pages' create/edit/delete confirmations
+          (Fase 5). Mounted once here so any page can just call toast(...). */}
+      <Toaster position="top-right" richColors closeButton />
       <Routes>
         {/* Wizard has no navbar/footer — its own ink panel, per composition-map.md */}
         <Route path="/request" element={<RequestWizard />} />
