@@ -10,7 +10,7 @@ Data: 2026-08-30
 - Fase 4 — Institutional — PR #4 — https://github.com/totum-sites/Neatlyfy/pull/4
 - Fase 5 — ERP visual — PR #5 — https://github.com/totum-sites/Neatlyfy/pull/5
 - Fase 6 — SEO + Chat + Social — PR #6 — https://github.com/totum-sites/Neatlyfy/pull/6
-- Fase 7 — Final Review — PR #7 — (aberto ao final desta fase, ver link no comentário de fechamento)
+- Fase 7 — Final Review — PR #7 — https://github.com/totum-sites/Neatlyfy/pull/7
 
 Nota: as branches são EMPILHADAS (cada uma nasce da anterior, não de `main` — decisão registrada na Fase 1
 em `AUTOLOOP_LOG.md`). Cada PR usa `--base main` para que o preview Vercel de cada um mostre o diff
