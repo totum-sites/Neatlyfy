@@ -36,17 +36,11 @@
     <script type="module" src="/src/main.jsx"></script>
 
     <!--
-      Tawk.to live chat widget — DISABLED until real IDs exist.
-
-      This was scaffolded with placeholder IDs, but a placeholder src is not
-      inert: the browser still requested embed.tawk.to/TAWK_PROPERTY_ID_TODO/…
-      on every page load and got back HTTP 400, costing a failed round trip
-      and logging a console error on every view. So it stays commented out.
-
-      To enable: create a free property at https://www.tawk.to (Admin >
-      Overview > "Get Chat Code"), replace both IDs in the src below with the
-      real ones, and uncomment this block.
-
+      Tawk.to live chat widget — TEMPORARY account, replace before client
+      handoff. This property belongs to Rael, not to the client; chats land in
+      his inbox. Swap both IDs for the client's own property at handoff.
+      Tracked in TODO_CLIENT_HANDOFF.md at the repo root.
+    -->
     <script type="text/javascript">
       var Tawk_API = Tawk_API || {};
       var Tawk_LoadStart = new Date();
@@ -54,12 +48,11 @@
         var s1 = document.createElement("script");
         var s0 = document.getElementsByTagName("script")[0];
         s1.async = true;
-        s1.src = "https://embed.tawk.to/TAWK_PROPERTY_ID/WIDGET_ID";
+        s1.src = "https://embed.tawk.to/6a94114679e6f6344bbeafda/1k1966vbi";
         s1.charset = "UTF-8";
         s1.setAttribute("crossorigin", "*");
         s0.parentNode.insertBefore(s1, s0);
       })();
     </script>
-    -->
   </body>
 </html>
