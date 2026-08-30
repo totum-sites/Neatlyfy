@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import ErrorBoundary from "./ErrorBoundary";
 
 // Routes whose hero sits directly under a floating/transparent navbar
 // (composition-map.md: "Navbar/transparent"). /request opts out of Layout
@@ -14,8 +15,12 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar transparent={transparent} />
+      {/* Boundary sits inside the chrome so a crashed page keeps the navbar
+          and footer — the user can navigate out instead of hitting a dead end. */}
       <main className="flex-1">
-        <Outlet />
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
     </div>
