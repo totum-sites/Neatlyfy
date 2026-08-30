@@ -15,11 +15,40 @@ import {
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { categories } from "../data/categories";
 import { cleaningServices } from "../data/cleaningServices";
 import { pros } from "../data/pros";
 import { getCategoryIcon, getCleaningServiceIcon } from "../lib/icons";
 import { formatPriceFrom } from "../lib/format";
+import { market } from "../data/market";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "../lib/seo";
+
+// Schema.org LocalBusiness — every field maps to a fact already established
+// elsewhere in the app (name/description mirror index.html, address/areaServed
+// mirror data/market.js). No aggregateRating, telephone, or sameAs: Neatlyfy
+// has no real reviews yet (CI-01) and no real phone or social accounts yet
+// (Footer.jsx's social links are still "#" placeholders) — publishing those
+// in structured data would be worse than omitting them, since search engines
+// treat JSON-LD as a factual claim, not decorative copy.
+const LOCAL_BUSINESS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Neatlyfy",
+  description: "Real cleaners. Fair prices. No pressure. A marketplace connecting Miami homeowners with background-checked cleaning pros.",
+  url: SITE_URL,
+  image: DEFAULT_OG_IMAGE,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: market.city,
+    addressRegion: market.state,
+    addressCountry: "US",
+  },
+  areaServed: {
+    "@type": "City",
+    name: `${market.city}, ${market.state}`,
+  },
+};
 
 // Unsplash, keyword "cleaning service" — a pro wiping down a window in
 // gloves. Chosen (and pixel-checked) over source.unsplash.com, which now
@@ -74,6 +103,15 @@ export default function Home() {
 
   return (
     <div>
+      <Seo
+        title="Neatlyfy — Find a pro, not a headache."
+        description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami, FL."
+        path="/"
+        image={HERO_IMAGE}
+      >
+        <script type="application/ld+json">{JSON.stringify(LOCAL_BUSINESS_JSON_LD)}</script>
+      </Seo>
+
       {/* Hero — composition-map.md "1 · Home" */}
       <section className="relative flex h-[78vh] min-h-[560px] items-end overflow-hidden md:h-[82vh]">
         <img

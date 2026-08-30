@@ -3,10 +3,37 @@ import { ArrowRight, ShieldCheck, Timer, Wallet, Star, ChevronRight } from "luci
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { cleaningServices } from "../data/cleaningServices";
 import { pros } from "../data/pros";
 import { getCleaningServiceIcon } from "../lib/icons";
 import { formatPriceFrom } from "../lib/format";
+import { market } from "../data/market";
+import { SITE_URL } from "../lib/seo";
+
+// Schema.org Service — describes the one live category (Cleaning), not an
+// individual pro or a specific job. provider mirrors the LocalBusiness used
+// on Home.jsx by name/url only (no duplicate address block, no invented
+// rating). offers/priceRange intentionally omitted: the 14 sub-services have
+// a wide, varying "from" price (data/cleaningServices.js) with no single
+// meaningful floor/ceiling to publish as one number.
+const SERVICE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Cleaning",
+  name: "Cleaning services",
+  description:
+    "14 cleaning services, from window washing to move-out cleans, delivered by background-checked pros.",
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Neatlyfy",
+    url: SITE_URL,
+  },
+  areaServed: {
+    "@type": "City",
+    name: `${market.city}, ${market.state}`,
+  },
+};
 
 // Unsplash, keyword "cleaning service" — a gloved hand spraying a wood
 // surface. Verified to resolve (see AUTOLOOP_LOG.md); distinct from the
@@ -30,6 +57,15 @@ export default function CategoryDetail() {
 
   return (
     <div>
+      <Seo
+        title="Cleaning services in Miami, FL"
+        description="14 cleaning services, from window washing to move-out cleans. Every pro is background checked before they ever see your address."
+        path="/categories/cleaning"
+        image={HERO_IMAGE}
+      >
+        <script type="application/ld+json">{JSON.stringify(SERVICE_JSON_LD)}</script>
+      </Seo>
+
       {/* Hero band */}
       <section className="relative flex min-h-[320px] items-end overflow-hidden py-section-sm md:min-h-[420px]">
         <img

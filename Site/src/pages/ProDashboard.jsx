@@ -5,6 +5,7 @@ import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianG
 import Container from "../components/shared/Container";
 import Card from "../components/shared/Card";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 import ProNav from "../components/pro/ProNav";
 import StatCard from "../components/pro/StatCard";
 import { get } from "../lib/localStorage";
@@ -87,6 +88,18 @@ export default function ProDashboard() {
 
   return (
     <Container className="py-section-md">
+      {/* noindex — this is the pro's private workspace (no real auth in this
+          MVP, but it's still not a page meant to rank in search). Every
+          other /pro/* screen inherits the same intent but is outside Fase 6's
+          explicit Seo scope, so only this one carries the tag for now; see
+          AUTOLOOP_LOG.md. */}
+      <Seo
+        title="Pro dashboard"
+        description="Leads, orders, and revenue for your Neatlyfy pro account."
+        path="/pro"
+        noindex
+      />
+
       <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>

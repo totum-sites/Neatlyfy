@@ -4,6 +4,7 @@ import { MessageCircle, Mail, MapPin, Clock, CheckCircle2, Map as MapIcon } from
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { market } from "../data/market";
 
 // PLACEHOLDER — Rael fills in the real business WhatsApp number before this
@@ -39,6 +40,12 @@ export default function Contact() {
 
   return (
     <div>
+      <Seo
+        title="Contact Neatlyfy"
+        description={`Question about a job, a pro application, or product feedback? Reach the Neatlyfy team in ${market.city}, ${market.state}.`}
+        path="/contact"
+      />
+
       <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
         <Container>
           <p className="text-eyebrow uppercase tracking-widest text-teal-700">Get in touch</p>

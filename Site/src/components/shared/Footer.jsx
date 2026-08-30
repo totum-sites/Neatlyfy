@@ -1,5 +1,18 @@
 import { Link } from "react-router-dom";
 import Container from "./Container";
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from "./SocialIcons";
+
+// PLACEHOLDER — Neatlyfy doesn't have real social accounts yet. Same pattern
+// as WHATSAPP_NUMBER_TODO / CONTACT_EMAIL (Contact.jsx, Fase 4): href="#"
+// is an obviously-inert placeholder (never a guessed real handle) so nobody
+// accidentally follows a link to someone else's account. Rael: replace each
+// "#" with the real profile URL once the accounts exist, per Fase 6 scope
+// ("URLs sociais" in AUTOLOOP_REPORT.md pendencies).
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "#", Icon: InstagramIcon },
+  { label: "Facebook", href: "#", Icon: FacebookIcon },
+  { label: "LinkedIn", href: "#", Icon: LinkedInIcon },
+];
 
 // Kept intentionally light in Fase 1 — social icons, OG-driven copy, and the
 // Unsplash attribution line (once Fase 2 adds photography) land in later
@@ -14,6 +27,22 @@ export default function Footer() {
         <div>
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto" />
           <p className="mt-4 text-eyebrow uppercase tracking-widest text-teal-400">Find. Trust. Hire.</p>
+
+          {/* Social icons — placeholder URLs, see SOCIAL_LINKS comment above */}
+          <div className="mt-5 flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={`Neatlyfy on ${label} (coming soon)`}
+                target={href === "#" ? undefined : "_blank"}
+                rel={href === "#" ? undefined : "noreferrer"}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-0"
+              >
+                <Icon size={16} />
+              </a>
+            ))}
+          </div>
         </div>
 
         <div>

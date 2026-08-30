@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Search, ChevronRight } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 import { categories } from "../data/categories";
 import { getCategoryIcon } from "../lib/icons";
 
@@ -32,6 +33,12 @@ export default function Categories() {
 
   return (
     <div>
+      <Seo
+        title="Browse service categories"
+        description="Cleaning is live today in Miami, FL. 15 more categories — from plumbing to pet care — are on the way."
+        path="/categories"
+      />
+
       <section className="py-section-md">
         <Container>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">

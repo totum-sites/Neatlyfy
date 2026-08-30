@@ -4,10 +4,12 @@ import { Star, MapPin, ShieldCheck, X } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { pros } from "../data/pros";
 import { cleaningServices } from "../data/cleaningServices";
 import { getCleaningServiceIcon } from "../lib/icons";
 import * as storage from "../lib/localStorage";
+import { market } from "../data/market";
 
 const NEIGHBORHOODS = [...new Set(pros.map((p) => p.neighborhood))].sort();
 
@@ -53,6 +55,15 @@ export default function ProsList() {
 
   return (
     <div>
+      {/* Static copy, not filtered.length-dependent — SEO metadata should
+          describe the page's stable purpose, not whatever client-side filter
+          state happens to be active on a given visit. */}
+      <Seo
+        title={`Cleaning pros in ${market.city}, ${market.state}`}
+        description="Browse background-checked cleaning pros. Filter by service and area, compare ratings and experience, and view full profiles."
+        path="/pros"
+      />
+
       <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
         <Container>
           <p className="text-eyebrow uppercase tracking-widest text-teal-700">Cleaning pros</p>

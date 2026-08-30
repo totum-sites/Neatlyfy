@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 import { market } from "../data/market";
 
 // Unsplash, keyword "residential cleaner" — already validated for the Home
@@ -68,6 +69,13 @@ const HONEST_FACTS = [
 export default function About() {
   return (
     <div>
+      <Seo
+        title="About Neatlyfy"
+        description="We're building Neatlyfy to make hiring trusted service pros simple — background-checked pros, capped quotes, and no cost to ask."
+        path="/about"
+        image={HERO_IMAGE}
+      />
+
       {/* Hero */}
       <section className="relative flex min-h-[360px] items-end overflow-hidden py-section-sm md:min-h-[440px]">
         <img
