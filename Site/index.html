@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
-    <link rel="apple-touch-icon" href="/brand/png/apple-touch-icon-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,10 +11,52 @@
       rel="stylesheet"
     />
     <title>Neatlyfy — A cleaner home, without the hassle.</title>
-    <meta name="description" content="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami." />
+
+    <!--
+      NOTE (Fase 6 — SEO + Chat + Social): description and OG/Twitter meta
+      tags used to be hardcoded here, but react-helmet-async doesn't remove
+      or replace tags it didn't create itself — it only APPENDS its own. With
+      a static <meta name="description"> already sitting in this file, every
+      page's <Seo> (src/components/shared/Seo.jsx) ended up producing a
+      second, competing meta tag instead of overriding this one (confirmed:
+      document.querySelector kept returning this stale one, since it's first
+      in DOM order). Fixed by moving ALL of that to a single default <Helmet>
+      rendered once at the top of src/App.jsx — react-helmet-async correctly
+      merges/dedupes nested <Helmet> instances within its own React tree
+      (that's its whole purpose), so the per-page <Seo> on Home, CategoryDetail,
+      Categories, ProsList, About, Contact, and ProDashboard now genuinely
+      overrides the site-wide default instead of duplicating it. <title>
+      alone stays hardcoded above as the pre-hydration fallback — it's a
+      singleton DOM node Helmet mutates in place, not one it appends, so it
+      never had this duplication problem.
+    -->
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!--
+      Tawk.to live chat widget — SCAFFOLD ONLY, not functional yet.
+      TAWK_PROPERTY_ID_TODO: Rael creates a free Tawk.to account
+      (https://www.tawk.to), adds a property for Neatlyfy, and replaces
+      TAWK_PROPERTY_ID_TODO/WIDGET_ID_TODO below with the two IDs from the
+      Tawk.to embed snippet (Admin > Overview > "Get Chat Code"). Until then
+      the script loads and silently no-ops against a property that doesn't
+      exist — no chat bubble appears, no error blocks the page. See
+      NEATLYFY-AUTOLOOP-PROMPT.md Fase 6 and AUTOLOOP_REPORT.md.
+    -->
+    <script type="text/javascript">
+      var Tawk_API = Tawk_API || {};
+      var Tawk_LoadStart = new Date();
+      (function () {
+        var s1 = document.createElement("script");
+        var s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/TAWK_PROPERTY_ID_TODO/WIDGET_ID_TODO";
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        s0.parentNode.insertBefore(s1, s0);
+      })();
+    </script>
   </body>
 </html>

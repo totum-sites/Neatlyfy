@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Neatlyfy sitemap — Fase 6 (SEO + Chat + Social).
+
+  Scope decision (documented per NEATLYFY-AUTOLOOP-PROMPT.md Fase 6, which
+  allows either choice): the /pro/* routes are the logged-in-style ERP area
+  (dashboard, leads, orders) with no real auth but no reason for a search
+  engine to index them either — they're excluded here and blocked in
+  robots.txt (Disallow: /pro/). /pro/orders/:id has no stable list of real
+  IDs to enumerate anyway (orders are created ad hoc in localStorage).
+
+  The two dynamic route patterns that DO have a fixed, public, indexable set
+  of real values are expanded into concrete URLs instead of listed as
+  patterns (a sitemap can't contain a literal ":slug"):
+    - /categories/:slug  -> the 15 "coming soon" category slugs from
+      src/data/categories.js (cleaning already has its own /categories/cleaning
+      entry above).
+    - /pros/:id           -> the 8 mock cleaning pros' slugs from
+      src/data/pros.js.
+
+  lastmod reflects this phase's ship date, not a per-page edit date (no
+  per-route change tracking exists in this MVP).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://neatlyfy.com/</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/categories</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/categories/cleaning</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- /categories/:slug — the 15 "coming soon" categories -->
+  <url><loc>https://neatlyfy.com/categories/plumbing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/electrical</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/moving</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/painting</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/landscaping</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/hvac</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/handyman</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/carpentry</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/roofing</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/pest-control</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/appliance-repair</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/interior-design</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/photography</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/tutoring</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://neatlyfy.com/categories/pet-care</loc><lastmod>2026-08-30</lastmod><priority>0.4</priority></url>
+
+  <url>
+    <loc>https://neatlyfy.com/request</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/pros</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- /pros/:id — the 8 mock cleaning pros -->
+  <url><loc>https://neatlyfy.com/pros/sofia-reyes</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/marcus-bell</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/ana-ferreira</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/devon-walsh</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/priya-nair</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/carlos-medina</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/tasha-owens</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://neatlyfy.com/pros/ben-okafor</loc><lastmod>2026-08-30</lastmod><priority>0.5</priority></url>
+
+  <url>
+    <loc>https://neatlyfy.com/become-a-pro</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/about</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/contact</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://neatlyfy.com/catalog/cleaning</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ChevronRight, Mail, CheckCircle2, Sparkles } from "lucide-react";
+import Container from "../components/shared/Container";
+import Button from "../components/shared/Button";
+import { categories } from "../data/categories";
+import { getCategoryIcon } from "../lib/icons";
+
+// /categories/:slug — every category besides "cleaning" renders this shared
+// "coming soon" template. No fake pro counts or ratings, ever (CI-01). The
+// "notify me" form is visual only: it never leaves the browser — there is no
+// backend to send it to yet, per NEATLYFY-AUTOLOOP-PROMPT.md Fase 2 scope.
+export default function CategorySoon() {
+  const { slug } = useParams();
+  const category = categories.find((c) => c.slug === slug);
+  const name = category ? category.name : "This category";
+  const Icon = getCategoryIcon(category?.icon);
+
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleNotify(event) {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+  }
+
+  return (
+    <div>
+      <section className="bg-neutral-50 py-section-lg">
+        <Container className="max-w-2xl">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">
+            <Link to="/" className="hover:text-neutral-900">
+              Home
+            </Link>
+            <ChevronRight size={14} />
+            <Link to="/categories" className="hover:text-neutral-900">
+              Categories
+            </Link>
+            <ChevronRight size={14} />
+            <span className="text-neutral-900">{name}</span>
+          </nav>
+
+          <div className="mt-8 flex h-16 w-16 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <Icon size={28} />
+          </div>
+
+          <p className="mt-6 text-eyebrow uppercase tracking-widest text-teal-700">Coming soon</p>
+          <h1 className="mt-2 text-h2 text-neutral-900">{name} isn't live yet.</h1>
+          <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-700">
+            Cleaning is the only category taking requests today. {name} is on our roadmap, and every pro who joins
+            will go through the same background check as our cleaning pros.
+          </p>
+
+          {submitted ? (
+            <div className="mt-8 flex items-center gap-3 rounded-md border border-teal-200 bg-teal-50 px-5 py-4 text-body text-teal-900">
+              <CheckCircle2 size={20} className="shrink-0 text-teal-700" />
+              <span>Thanks — we'll reach out here once {name.toLowerCase()} opens up.</span>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleNotify}
+              className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+              aria-label={`Get notified when ${name} launches`}
+            >
+              <label htmlFor="notify-email" className="sr-only">
+                Email address
+              </label>
+              <div className="flex h-tap flex-1 items-center gap-2 rounded-md border border-neutral-300 bg-neutral-0 px-4">
+                <Mail size={18} className="shrink-0 text-neutral-500" />
+                <input
+                  id="notify-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@example.com"
+                  className="h-full w-full bg-transparent text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
+                />
+              </div>
+              <Button type="submit" size="md" className="w-full sm:w-auto">
+                Notify me
+              </Button>
+            </form>
+          )}
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-neutral-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="flex items-center gap-2 text-small text-neutral-600">
+              <Sparkles size={16} className="text-teal-400" />
+              Cleaning is live right now, with 14 services covered.
+            </p>
+            <Button as={Link} to="/categories/cleaning" variant="outline" size="sm">
+              Explore Cleaning
+            </Button>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}
