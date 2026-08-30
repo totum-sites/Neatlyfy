@@ -35,7 +35,7 @@ export default function Categories() {
     <div>
       <Seo
         title="Browse service categories"
-        description="Cleaning is live today in Miami, FL. 15 more categories — from plumbing to pet care — are on the way."
+        description="Cleaning is live today in Miami, FL. 15 more categories, from plumbing to pet care, are on the way."
         path="/categories"
       />
 
@@ -53,7 +53,7 @@ export default function Categories() {
             <div>
               <h1 className="text-h2 text-neutral-900">Every job around the house.</h1>
               <p className="mt-2 max-w-prose68 text-body text-neutral-700">
-                Cleaning is live today. Every other category is on its way — join the list and we&apos;ll let you
+                Cleaning is live today. Every other category is on its way. Join the list and we&apos;ll let you
                 know the moment it opens in Miami.
               </p>
             </div>
@@ -72,6 +72,39 @@ export default function Categories() {
                 className="h-full w-full bg-transparent text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
               />
             </div>
+          </div>
+
+          {/* Category tabs — quick-jump bar above the grid. "All" always
+              reads as selected since this page already shows every category;
+              the Cleaning tab links straight to its detail page, and every
+              "soon" tab is a disabled pill with a SOON badge instead of a
+              link, since there's nowhere real to send it yet. */}
+          <div className="scroll-row mt-6">
+            <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-teal-400 bg-teal-50 px-4 text-small font-semibold text-teal-700">
+              All
+            </span>
+            {categories.map((cat) =>
+              cat.status === "active" ? (
+                <Link
+                  key={cat.slug}
+                  to={`/categories/${cat.slug}`}
+                  className="inline-flex h-10 shrink-0 items-center rounded-full border border-neutral-300 px-4 text-small font-medium text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
+                >
+                  {cat.name}
+                </Link>
+              ) : (
+                <span
+                  key={cat.slug}
+                  aria-disabled="true"
+                  className="inline-flex h-10 shrink-0 cursor-default items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-4 text-small font-medium text-neutral-400"
+                >
+                  {cat.name}
+                  <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                    Soon
+                  </span>
+                </span>
+              )
+            )}
           </div>
 
           {cleaningMatches && (

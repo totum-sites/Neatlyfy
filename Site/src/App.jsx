@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Toaster } from "sonner";
 import Layout from "./components/shared/Layout";
 import ErrorBoundary from "./components/shared/ErrorBoundary";
+import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "./lib/seo";
 
 // Home stays eagerly imported: it's the landing route, and lazy-loading it
@@ -29,6 +30,8 @@ const ProOrders = lazy(() => import("./pages/ProOrders"));
 const OrderNew = lazy(() => import("./pages/OrderNew"));
 const OrderDetail = lazy(() => import("./pages/OrderDetail"));
 const ProPremium = lazy(() => import("./pages/ProPremium"));
+const Login = lazy(() => import("./pages/Login"));
+const ClientDashboard = lazy(() => import("./pages/ClientDashboard"));
 
 // Shown while a route chunk is in flight. Deliberately minimal and neutral:
 // on a fast connection it flashes for a few frames, so anything heavier
@@ -45,7 +48,7 @@ function ScrollToTop() {
 
 // Routes that render their own <Seo> (src/components/shared/Seo.jsx) — the 7
 // pages in Fase 6 scope: Home, CategoryDetail, Categories, ProsList, About,
-// Contact, ProDashboard.
+// Contact, ProDashboard. /login and /client (Sprint 2) also render their own.
 //
 // Why this list exists at all: react-helmet-async 3.0.0 on React 19 only
 // dedupes <title> across multiple simultaneously-mounted <Helmet> instances
@@ -72,13 +75,15 @@ const ROUTES_WITH_OWN_SEO = [
   "/about",
   "/contact",
   "/pro",
+  "/login",
+  "/client",
 ];
 
 function DefaultSeo() {
   const { pathname } = useLocation();
   if (ROUTES_WITH_OWN_SEO.includes(pathname)) return null;
 
-  const title = `${SITE_NAME} — A cleaner home, without the hassle.`;
+  const title = `${SITE_NAME}: A cleaner home, without the hassle.`;
   const description =
     "Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami.";
 
@@ -101,6 +106,8 @@ function DefaultSeo() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <ScrollToTop />
@@ -109,40 +116,59 @@ export default function App() {
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}
       <Toaster position="top-right" richColors closeButton />
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          {/* Wizard has no navbar/footer — its own ink panel, per composition-map.md.
-            It sits outside Layout, so it needs its own boundary; Layout's doesn't
-            cover it. Static resetKey: this route has no params to change. */}
-          <Route
-            path="/request"
-            element={
-              <ErrorBoundary resetKey="/request">
-                <RequestWizard />
-              </ErrorBoundary>
-            }
-          />
+      {/* Wraps every lazy() route below (Home is the only eager one). Catches
+          a failed chunk fetch — a stale deploy, a CDN cache miss — that
+          otherwise left Suspense's empty fallback on screen forever (see
+          ChunkErrorBoundary.jsx). Keyed by pathname so navigating to a new
+          route always gets a clean boundary. */}
+      <ChunkErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            {/* Wizard has no navbar/footer — its own ink panel, per composition-map.md.
+              It sits outside Layout, so it needs its own boundary; Layout's doesn't
+              cover it. Static resetKey: this route has no params to change. */}
+            <Route
+              path="/request"
+              element={
+                <ErrorBoundary resetKey="/request">
+                  <RequestWizard />
+                </ErrorBoundary>
+              }
+            />
 
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/categories" element={<Categories />} />
-            <Route path="/categories/cleaning" element={<CategoryDetail />} />
-            <Route path="/categories/:slug" element={<CategorySoon />} />
-            <Route path="/pros" element={<ProsList />} />
-            <Route path="/pros/:id" element={<ProProfile />} />
-            <Route path="/become-a-pro" element={<BecomeAPro />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/catalog/cleaning" element={<Catalog />} />
-            <Route path="/pro" element={<ProDashboard />} />
-            <Route path="/pro/leads" element={<ProInbox />} />
-            <Route path="/pro/orders" element={<ProOrders />} />
-            <Route path="/pro/orders/new" element={<OrderNew />} />
-            <Route path="/pro/orders/:id" element={<OrderDetail />} />
-            <Route path="/pro/premium" element={<ProPremium />} />
-          </Route>
-        </Routes>
-      </Suspense>
+            {/* Login is a standalone auth-style screen (no navbar/footer,
+              demo mode — see Login.jsx), same pattern as /request. */}
+            <Route
+              path="/login"
+              element={
+                <ErrorBoundary resetKey="/login">
+                  <Login />
+                </ErrorBoundary>
+              }
+            />
+
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/categories" element={<Categories />} />
+              <Route path="/categories/cleaning" element={<CategoryDetail />} />
+              <Route path="/categories/:slug" element={<CategorySoon />} />
+              <Route path="/pros" element={<ProsList />} />
+              <Route path="/pros/:id" element={<ProProfile />} />
+              <Route path="/become-a-pro" element={<BecomeAPro />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/catalog/cleaning" element={<Catalog />} />
+              <Route path="/client" element={<ClientDashboard />} />
+              <Route path="/pro" element={<ProDashboard />} />
+              <Route path="/pro/leads" element={<ProInbox />} />
+              <Route path="/pro/orders" element={<ProOrders />} />
+              <Route path="/pro/orders/new" element={<OrderNew />} />
+              <Route path="/pro/orders/:id" element={<OrderDetail />} />
+              <Route path="/pro/premium" element={<ProPremium />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </ChunkErrorBoundary>
     </>
   );
 }

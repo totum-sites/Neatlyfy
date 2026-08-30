@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Check,
   CalendarClock,
@@ -10,6 +10,7 @@ import {
   ImagePlus,
   X,
   CheckCircle2,
+  MessageCircle,
 } from "lucide-react";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
@@ -17,10 +18,11 @@ import { categories } from "../data/categories";
 import { cleaningServices } from "../data/cleaningServices";
 import { getCategoryIcon, getCleaningServiceIcon } from "../lib/icons";
 import * as storage from "../lib/localStorage";
+import { openTawkChat } from "../lib/tawk";
 import { market } from "../data/market";
 
 // This wizard is demand-side only (no backend), so "location" just needs to
-// feed an honest summary on /pros; it never geocodes or validates a real
+// feed an honest summary on /client; it never geocodes or validates a real
 // address.
 const NEIGHBORHOODS = market.neighborhoods;
 
@@ -32,48 +34,76 @@ const TIMING_OPTIONS = [
 ];
 
 const STEPS = [
+  { key: "contact", label: "Contact" },
   { key: "service", label: "Service" },
   { key: "location", label: "Location" },
   { key: "timing", label: "Timing" },
   { key: "details", label: "Details" },
 ];
 
-const INITIAL_FORM = {
-  categorySlug: "",
-  serviceSlug: "",
-  jobDescription: "",
-  address: "",
-  neighborhood: "",
-  accessNotes: "",
-  timing: "",
-  date: "",
-  notes: "",
-};
+// Strips everything but digits so "+1 (305) 000-0000" and "3050000000" count
+// the same way when checking for a real phone number.
+const digitsOnly = (value) => value.replace(/\D/g, "");
 
 // /request — composition-map.md "3 · Request wizard". No Navbar/Footer (see
 // App.jsx): the diptych ink panel is this page's own chrome. Fully local
-// state, no backend — on submit the request is saved to
-// localStorage["neatlyfy:request"] (see src/lib/localStorage.js) purely so
-// /pros can render an honest "Your request" summary next to the pro list.
-// Nothing is sent over the network.
+// state, no backend — on submit, contact info goes to
+// localStorage["neatlyfy:contact"] and the request goes to
+// localStorage["neatlyfy:request"] (see src/lib/localStorage.js), purely so
+// /client can render an honest "your request" summary. Nothing is sent over
+// the network.
+//
+// ?category=cleaning (linked from /categories/cleaning) locks the Service
+// step to cleaning and skips the category picker entirely — Sprint 2 made
+// this the primary entry point since cleaning is the only live category.
 export default function RequestWizard() {
-  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const cleaningPreset = searchParams.get("category") === "cleaning";
+
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [form, setForm] = useState(() => ({
+    name: "",
+    phone: "",
+    categorySlug: cleaningPreset ? "cleaning" : "",
+    serviceSlugs: [],
+    jobDescription: "",
+    address: "",
+    neighborhood: "",
+    accessNotes: "",
+    timing: "",
+    date: "",
+    notes: "",
+  }));
   const [photos, setPhotos] = useState([]);
 
   const update = (patch) => setForm((f) => ({ ...f, ...patch }));
 
+  const toggleService = (slug) =>
+    setForm((f) => ({
+      ...f,
+      serviceSlugs: f.serviceSlugs.includes(slug)
+        ? f.serviceSlugs.filter((s) => s !== slug)
+        : [...f.serviceSlugs, slug],
+    }));
+
   const stepValid = {
-    1: Boolean(form.categorySlug),
-    2: form.address.trim().length > 2 && Boolean(form.neighborhood),
-    3: Boolean(form.timing) && (form.timing !== "specific-date" || Boolean(form.date)),
-    4: true,
+    1: form.name.trim().length > 0 && digitsOnly(form.phone).length >= 10,
+    2: Boolean(form.categorySlug),
+    3: form.address.trim().length > 2 && Boolean(form.neighborhood),
+    4: Boolean(form.timing) && (form.timing !== "specific-date" || Boolean(form.date)),
+    5: true,
   };
 
   function goNext() {
-    if (stepValid[step] && step < 4) setStep(step + 1);
+    if (!stepValid[step]) return;
+    if (step === 1) {
+      // Saved as soon as Contact is confirmed, not deferred to final submit
+      // — /client can greet a visitor by name even if they abandon the
+      // wizard before finishing.
+      storage.set("contact", { name: form.name.trim(), phone: form.phone.trim() });
+    }
+    if (step < STEPS.length) setStep(step + 1);
   }
   function goBack() {
     if (step > 1) setStep(step - 1);
@@ -81,14 +111,14 @@ export default function RequestWizard() {
 
   function handleSubmit() {
     const category = categories.find((c) => c.slug === form.categorySlug);
-    const service = cleaningServices.find((s) => s.slug === form.serviceSlug);
+    const selectedServices = cleaningServices.filter((s) => form.serviceSlugs.includes(s.slug));
     const timing = TIMING_OPTIONS.find((t) => t.id === form.timing);
 
     storage.set("request", {
       categorySlug: form.categorySlug,
       categoryName: category?.name,
-      serviceSlug: form.serviceSlug || null,
-      serviceName: service?.name || null,
+      serviceSlugs: form.serviceSlugs,
+      serviceNames: selectedServices.map((s) => s.name),
       jobDescription: form.jobDescription,
       address: form.address,
       neighborhood: form.neighborhood,
@@ -109,20 +139,23 @@ export default function RequestWizard() {
   }
 
   const category = categories.find((c) => c.slug === form.categorySlug);
-  const service = cleaningServices.find((s) => s.slug === form.serviceSlug);
+  const selectedServices = cleaningServices.filter((s) => form.serviceSlugs.includes(s.slug));
   const timing = TIMING_OPTIONS.find((t) => t.id === form.timing);
 
   const railValues = {
-    service: category ? `${category.name}${service ? ` · ${service.name}` : ""}` : null,
+    contact: form.name || null,
+    service: category
+      ? `${category.name}${selectedServices.length ? ` · ${selectedServices.length} service${selectedServices.length > 1 ? "s" : ""}` : ""}`
+      : null,
     location: form.neighborhood ? `${form.neighborhood}, FL` : null,
     timing: timing ? `${timing.label}${form.timing === "specific-date" && form.date ? ` · ${form.date}` : ""}` : null,
     details: null,
   };
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="flex min-h-[600px] max-h-screen flex-col overflow-auto md:flex-row">
       {/* Ink panel — collapses to an 88px top strip below md per responsive-spec.yaml */}
-      <aside className="relative flex h-[88px] shrink-0 items-center justify-center bg-neutral-900 px-6 md:h-auto md:w-[34%] md:flex-col md:items-start md:justify-between md:px-10 md:py-10 lg:w-[38%]">
+      <aside className="relative flex h-[88px] max-h-screen shrink-0 items-center justify-center overflow-hidden bg-neutral-900 px-6 md:h-auto md:w-[34%] md:flex-col md:items-start md:justify-between md:px-10 md:py-10 lg:w-[38%]">
         <Link to="/" className="md:mb-10">
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto md:h-8" />
         </Link>
@@ -161,15 +194,28 @@ export default function RequestWizard() {
       {/* Paper panel */}
       <main className="flex flex-1 flex-col bg-neutral-25">
         <div className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-6 py-8 md:px-10 md:py-14">
+          <div className="flex items-center justify-end">
+            <button
+              type="button"
+              onClick={openTawkChat}
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5 text-caption font-semibold text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
+            >
+              <MessageCircle size={14} />
+              Talk to a Specialist
+            </button>
+          </div>
+
           {!submitted && (
-            <div className="flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200">
                 <div
                   className="h-full rounded-full bg-teal-600 transition-all duration-base"
-                  style={{ width: `${(step / 4) * 100}%` }}
+                  style={{ width: `${(step / STEPS.length) * 100}%` }}
                 />
               </div>
-              <span className="shrink-0 text-small text-neutral-500">Step {step} of 4</span>
+              <span className="shrink-0 text-small text-neutral-500">
+                Step {step} of {STEPS.length}
+              </span>
             </div>
           )}
 
@@ -179,14 +225,17 @@ export default function RequestWizard() {
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-teal-700">
                   <CheckCircle2 size={32} />
                 </div>
-                <h1 className="mt-6 text-h2 text-neutral-900">Request sent!</h1>
+                <h1 className="mt-6 text-h2 text-neutral-900">Your request has been sent!</h1>
                 <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-                  We&apos;re matching you with pros in {form.neighborhood || "your area"} who cover{" "}
-                  {category?.name || "this job"}. Up to five pros can quote — you never pay to ask.
+                  A specialist will contact you within 2 hours.
                 </p>
 
                 <Card className="mt-8 w-full text-left">
                   <dl className="space-y-3 text-small">
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-neutral-500">Contact</dt>
+                      <dd className="text-right font-medium text-neutral-900">{railValues.contact}</dd>
+                    </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-neutral-500">Service</dt>
                       <dd className="text-right font-medium text-neutral-900">{railValues.service}</dd>
@@ -202,11 +251,19 @@ export default function RequestWizard() {
                   </dl>
                 </Card>
 
+                <p className="mt-6 text-small text-neutral-600">
+                  Prefer to talk now?{" "}
+                  <button
+                    type="button"
+                    onClick={openTawkChat}
+                    className="font-semibold text-teal-700 hover:underline"
+                  >
+                    Chat with a specialist
+                  </button>
+                </p>
+
                 <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
-                  <Button size="lg" className="w-full sm:w-auto" onClick={() => navigate("/pros")}>
-                    See matching pros
-                  </Button>
-                  <Button as={Link} to="/" variant="outline" size="lg" className="w-full sm:w-auto">
+                  <Button as={Link} to="/" size="lg" className="w-full sm:w-auto">
                     Back to home
                   </Button>
                 </div>
@@ -215,56 +272,107 @@ export default function RequestWizard() {
               <>
                 {step === 1 && (
                   <div>
-                    <h1 className="text-h2 text-neutral-900">What do you need done?</h1>
+                    <h1 className="text-h2 text-neutral-900">Let&apos;s start with you.</h1>
                     <p className="mt-2 text-body text-neutral-700">
-                      Pick a category to get started. You can add details after.
+                      So a specialist can reach out about your request.
                     </p>
 
-                    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {categories.map((cat) => {
-                        const Icon = getCategoryIcon(cat.icon);
-                        const selected = form.categorySlug === cat.slug;
-                        return (
-                          <button
-                            key={cat.slug}
-                            type="button"
-                            onClick={() => update({ categorySlug: cat.slug, serviceSlug: "" })}
-                            className={`flex min-h-tap flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-fast ${
-                              selected
-                                ? "border-emphasis border-teal-400 bg-teal-50"
-                                : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
-                            }`}
-                          >
-                            <Icon size={18} className={selected ? "text-teal-700" : "text-neutral-500"} />
-                            <span className="text-small font-medium text-neutral-900">{cat.name}</span>
-                          </button>
-                        );
-                      })}
+                    <div className="mt-6 space-y-5">
+                      <div>
+                        <label htmlFor="contact-name" className="text-small font-medium text-neutral-700">
+                          Your name
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          value={form.name}
+                          onChange={(event) => update({ name: event.target.value })}
+                          placeholder="Jane Rivera"
+                          className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-phone" className="text-small font-medium text-neutral-700">
+                          Phone number
+                        </label>
+                        <input
+                          id="contact-phone"
+                          type="tel"
+                          value={form.phone}
+                          onChange={(event) => update({ phone: event.target.value })}
+                          placeholder="+1 (305) 000-0000"
+                          className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                        />
+                      </div>
                     </div>
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div>
+                    {cleaningPreset ? (
+                      <>
+                        <h1 className="text-h2 text-neutral-900">Build your cleaning package.</h1>
+                        <p className="mt-2 text-body text-neutral-700">
+                          Select every service you need. You can add details after.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h1 className="text-h2 text-neutral-900">What do you need done?</h1>
+                        <p className="mt-2 text-body text-neutral-700">
+                          Pick a category to get started. You can add details after.
+                        </p>
+                      </>
+                    )}
+
+                    {!cleaningPreset && (
+                      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {categories.map((cat) => {
+                          const Icon = getCategoryIcon(cat.icon);
+                          const selected = form.categorySlug === cat.slug;
+                          return (
+                            <button
+                              key={cat.slug}
+                              type="button"
+                              onClick={() => update({ categorySlug: cat.slug, serviceSlugs: [] })}
+                              className={`flex min-h-tap flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-fast ${
+                                selected
+                                  ? "border-emphasis border-teal-400 bg-teal-50"
+                                  : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
+                              }`}
+                            >
+                              <Icon size={18} className={selected ? "text-teal-700" : "text-neutral-500"} />
+                              <span className="text-small font-medium text-neutral-900">{cat.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
 
                     {form.categorySlug === "cleaning" && (
                       <div className="mt-6">
                         <p className="text-small font-medium text-neutral-700">
-                          Which cleaning service? <span className="text-neutral-500">(optional)</span>
+                          Which cleaning services? <span className="text-neutral-500">(select all that apply)</span>
                         </p>
-                        <div className="scroll-row mt-3">
+                        <div className="mt-3 flex flex-wrap gap-2">
                           {cleaningServices.map((service) => {
                             const Icon = getCleaningServiceIcon(service.slug);
-                            const selected = form.serviceSlug === service.slug;
+                            const selected = form.serviceSlugs.includes(service.slug);
                             return (
                               <button
                                 key={service.slug}
                                 type="button"
-                                onClick={() =>
-                                  update({ serviceSlug: selected ? "" : service.slug })
-                                }
+                                aria-pressed={selected}
+                                onClick={() => toggleService(service.slug)}
                                 className={`inline-flex h-tap items-center gap-2 whitespace-nowrap rounded-full border px-4 text-small font-medium transition-colors duration-fast ${
                                   selected
                                     ? "border-teal-400 bg-teal-50 text-teal-700"
                                     : "border-neutral-300 text-neutral-700 hover:border-teal-400"
                                 }`}
                               >
-                                <Icon size={16} />
+                                {selected ? <Check size={16} /> : <Icon size={16} />}
                                 {service.name}
                               </button>
                             );
@@ -289,7 +397,7 @@ export default function RequestWizard() {
                   </div>
                 )}
 
-                {step === 2 && (
+                {step === 3 && (
                   <div>
                     <h1 className="text-h2 text-neutral-900">Where&apos;s the job?</h1>
                     <p className="mt-2 text-body text-neutral-700">
@@ -351,7 +459,7 @@ export default function RequestWizard() {
                   </div>
                 )}
 
-                {step === 3 && (
+                {step === 4 && (
                   <div>
                     <h1 className="text-h2 text-neutral-900">When do you need it?</h1>
                     <p className="mt-2 text-body text-neutral-700">
@@ -412,19 +520,25 @@ export default function RequestWizard() {
                   </div>
                 )}
 
-                {step === 4 && (
+                {step === 5 && (
                   <div>
                     <h1 className="text-h2 text-neutral-900">Review your request</h1>
                     <p className="mt-2 text-body text-neutral-700">
-                      Double check the details below — pros will see exactly this.
+                      Double check the details below. Pros will see exactly this.
                     </p>
 
                     <Card className="mt-6">
                       <dl className="divide-y divide-neutral-200">
                         <div className="flex items-start justify-between gap-4 py-3 first:pt-0">
+                          <dt className="text-small text-neutral-500">Contact</dt>
+                          <dd className="text-right text-small font-medium text-neutral-900">
+                            {form.name} · {form.phone}
+                          </dd>
+                        </div>
+                        <div className="flex items-start justify-between gap-4 py-3">
                           <dt className="text-small text-neutral-500">Service</dt>
                           <dd className="text-right text-small font-medium text-neutral-900">
-                            {railValues.service || "—"}
+                            {railValues.service || "Not set"}
                           </dd>
                         </div>
                         <div className="flex items-start justify-between gap-4 py-3">
@@ -436,7 +550,7 @@ export default function RequestWizard() {
                         <div className="flex items-start justify-between gap-4 py-3">
                           <dt className="text-small text-neutral-500">Timing</dt>
                           <dd className="text-right text-small font-medium text-neutral-900">
-                            {railValues.timing || "—"}
+                            {railValues.timing || "Not set"}
                           </dd>
                         </div>
                         {form.jobDescription && (
@@ -519,13 +633,13 @@ export default function RequestWizard() {
               ) : (
                 <span />
               )}
-              {step < 4 ? (
+              {step < STEPS.length ? (
                 <Button onClick={goNext} disabled={!stepValid[step]} className="w-auto">
                   Continue
                 </Button>
               ) : (
-                <Button onClick={handleSubmit} disabled={!stepValid[4]} className="w-auto">
-                  Send request
+                <Button onClick={handleSubmit} disabled={!stepValid[STEPS.length]} className="w-auto">
+                  Send to our team
                 </Button>
               )}
             </div>

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { to: "/become-a-pro", label: "Become a pro" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/pro", label: "Dashboard", highlight: true },
 ];
 
 // `transparent` is used on hero pages (e.g. /become-a-pro) where the navbar
@@ -33,6 +34,24 @@ export default function Navbar({ transparent = false }) {
           ? "text-neutral-900"
           : "text-neutral-700 hover:text-neutral-900"
     }`;
+  // Dashboard is the only nav link that points at the (auth-free) ERP demo,
+  // so it gets a distinct teal treatment + "PRO" badge instead of blending
+  // into the regular nav — same idea as the "Live now" tile badge elsewhere.
+  const dashboardLinkClasses = ({ isActive }) =>
+    `inline-flex items-center gap-1.5 text-body font-semibold transition-colors duration-instant ${
+      transparent
+        ? isActive
+          ? "text-teal-200"
+          : "text-teal-300 hover:text-teal-200"
+        : isActive
+          ? "text-teal-700"
+          : "text-teal-600 hover:text-teal-700"
+    }`;
+  const dashboardBadge = (
+    <span className="rounded-full bg-teal-400 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-900">
+      Pro
+    </span>
+  );
 
   return (
     <header className={headerClasses}>
@@ -42,11 +61,18 @@ export default function Navbar({ transparent = false }) {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkClasses}>
-              {link.label}
-            </NavLink>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.highlight ? (
+              <NavLink key={link.to} to={link.to} className={dashboardLinkClasses}>
+                {link.label}
+                {dashboardBadge}
+              </NavLink>
+            ) : (
+              <NavLink key={link.to} to={link.to} className={linkClasses}>
+                {link.label}
+              </NavLink>
+            )
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -62,6 +88,16 @@ export default function Navbar({ transparent = false }) {
             <span className="mx-1">|</span>
             <span className={lang === "ES" ? "font-semibold" : ""}>ES</span>
           </button>
+
+          <Button
+            as={Link}
+            to="/login"
+            size="sm"
+            variant={transparent ? "outline_inverse" : "outline"}
+            className="hidden sm:inline-flex"
+          >
+            Sign in
+          </Button>
 
           <Button
             as={Link}
@@ -113,9 +149,12 @@ export default function Navbar({ transparent = false }) {
                   key={link.to}
                   to={link.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-3 text-h4 text-neutral-900 hover:bg-neutral-50"
+                  className={`flex items-center gap-2 rounded-md px-3 py-3 text-h4 hover:bg-neutral-50 ${
+                    link.highlight ? "text-teal-700" : "text-neutral-900"
+                  }`}
                 >
                   {link.label}
+                  {link.highlight && dashboardBadge}
                 </NavLink>
               ))}
             </nav>
@@ -124,8 +163,8 @@ export default function Navbar({ transparent = false }) {
               <Button as={Link} to="/request" onClick={() => setOpen(false)} className="w-full">
                 Post a job
               </Button>
-              <Button as={Link} to="/pro" variant="outline" onClick={() => setOpen(false)} className="w-full">
-                Pro dashboard
+              <Button as={Link} to="/login" variant="outline" onClick={() => setOpen(false)} className="w-full">
+                Sign in
               </Button>
             </div>
           </div>

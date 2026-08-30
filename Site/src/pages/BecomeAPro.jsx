@@ -39,7 +39,7 @@ const BENEFITS = [
   {
     Icon: DollarSign,
     title: "Only pay for leads you choose to answer",
-    text: "Browse every job that matches your trade and area. Skip what doesn't fit — you're never charged for those.",
+    text: "Browse every job that matches your trade and area. Skip what doesn't fit. You're never charged for those.",
   },
   {
     Icon: ShieldCheck,
@@ -49,7 +49,7 @@ const BENEFITS = [
   {
     Icon: CalendarClock,
     title: "Work on your schedule",
-    text: "Set the trades and neighborhoods you cover. Pause anytime — no contract, no penalty.",
+    text: "Set the trades and neighborhoods you cover. Pause anytime: no contract, no penalty.",
   },
   {
     Icon: Users,
@@ -61,10 +61,10 @@ const BENEFITS = [
 const HOW_IT_WORKS = [
   { Icon: UserPlus, step: "1", title: "Create your profile", text: "Add your trades, service area, and a few photos of past work." },
   { Icon: Inbox, step: "2", title: "Get matched with local jobs", text: "We send you requests that fit your trade the moment customers post them." },
-  { Icon: ThumbsUp, step: "3", title: "Choose which leads to answer", text: "Review the job, then decide — you only spend credit on the ones you want." },
+  { Icon: ThumbsUp, step: "3", title: "Choose which leads to answer", text: "Review the job, then decide. You only spend credit on the ones you want." },
 ];
 
-const INITIAL_FORM = { name: "", category: "cleaning", area: "", years: "", email: "" };
+const INITIAL_FORM = { name: "", category: "cleaning", area: "", years: "", email: "", phone: "" };
 
 // /become-a-pro — composition-map.md "6 · Become a pro". Uses the
 // transparent Navbar variant declared in Layout.jsx. No backend: the
@@ -179,7 +179,7 @@ export default function BecomeAPro() {
             that money is gone. That&apos;s the honest version, and we&apos;d rather you know it now.
           </p>
           <p className="mt-4 text-body text-neutral-0/70">
-            Credit is prepaid in your account and doesn&apos;t carry a subscription — buy what you need, when you
+            Credit is prepaid in your account and doesn&apos;t carry a subscription. Buy what you need, when you
             need it.
           </p>
         </Container>
@@ -289,6 +289,21 @@ export default function BecomeAPro() {
                     value={form.email}
                     onChange={(event) => update({ email: event.target.value })}
                     placeholder="jane@example.com"
+                    className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="pro-phone" className="text-small font-medium text-neutral-700">
+                    Phone number <span className="text-danger">*</span>
+                  </label>
+                  <input
+                    id="pro-phone"
+                    type="tel"
+                    required
+                    value={form.phone}
+                    onChange={(event) => update({ phone: event.target.value })}
+                    placeholder="+1 (305) 000-0000"
                     className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
                   />
                 </div>

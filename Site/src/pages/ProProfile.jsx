@@ -37,7 +37,7 @@ const RECENT_WORK = [
 const TRUST_ROWS = [
   { Icon: ShieldCheck, label: "Background checked before their first job" },
   { Icon: Timer, label: "Verified within 48 hours of joining" },
-  { Icon: Wallet, label: "Free to ask — you never pay to request a quote" },
+  { Icon: Wallet, label: "Free to ask: you never pay to request a quote" },
 ];
 
 // /pros/:id — composition-map.md "5 · Pro profile". Matches on numeric id
@@ -169,7 +169,7 @@ export default function ProProfile() {
               </div>
 
               {proReviews.length === 0 ? (
-                <p className="mt-4 text-body text-neutral-600">No written reviews yet — check back soon.</p>
+                <p className="mt-4 text-body text-neutral-600">No written reviews yet. Check back soon.</p>
               ) : (
                 <div className="mt-4 space-y-6">
                   {proReviews.map((review) => (

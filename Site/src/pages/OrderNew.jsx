@@ -87,7 +87,7 @@ export default function OrderNew() {
     <Container className="py-section-md">
       <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">New order</h1>
-      <p className="mt-2 text-body text-neutral-600">Create a service order — it's saved to this browser only.</p>
+      <p className="mt-2 text-body text-neutral-600">Create a service order. It's saved to this browser only.</p>
 
       <div className="mt-8">
         <ProNav />

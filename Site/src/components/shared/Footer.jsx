@@ -27,6 +27,9 @@ export default function Footer() {
         <div>
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto" />
           <p className="mt-4 text-eyebrow uppercase tracking-widest text-teal-400">Find. Trust. Hire.</p>
+          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-teal-300 hover:text-teal-200">
+            Pro Area
+          </Link>
 
           {/* Social icons — placeholder URLs, see SOCIAL_LINKS comment above */}
           <div className="mt-5 flex items-center gap-3">
