@@ -81,6 +81,23 @@ export default function Footer() {
           <p>Miami, FL</p>
         </Container>
       </div>
+
+      <div className="border-t border-neutral-800">
+        <Container className="py-4 text-caption text-neutral-500">
+          <p>
+            Photography via{" "}
+            <a
+              href="https://unsplash.com"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-neutral-300"
+            >
+              Unsplash
+            </a>
+            .
+          </p>
+        </Container>
+      </div>
     </footer>
   );
 }
