@@ -199,7 +199,7 @@ export default function Contact() {
         </Container>
       </section>
 
-      <section className="bg-neutral-50 py-section-sm">
+      <section className="border-t border-hairline py-section-sm">
         <Container className="flex flex-col items-center gap-3 text-center">
           <p className="text-body text-neutral-700">Looking to hire a pro instead of reaching out to us?</p>
           <Button as={Link} to="/request" variant="outline">

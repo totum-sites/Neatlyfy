@@ -27,7 +27,7 @@ export default function CategorySoon() {
 
   return (
     <div>
-      <section className="bg-neutral-50 py-section-lg">
+      <section className="border-t border-hairline py-section-lg">
         <Container className="max-w-2xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">
             <Link to="/" className="hover:text-neutral-900">

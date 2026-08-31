@@ -119,7 +119,7 @@ export default function About() {
       </section>
 
       {/* How it works */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <p className="font-mono text-eyebrow uppercase text-neutral-500">How the platform works</p>
           <h2 className="mt-2 text-h2 text-neutral-900">From job to done in four steps.</h2>

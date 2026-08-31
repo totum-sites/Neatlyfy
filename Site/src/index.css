@@ -51,6 +51,22 @@
     display: none;
   }
 
+
+  /* A linha de chips rola na horizontal, mas o ultimo chip era cortado no meio
+     da forma, sem nenhum sinal de que havia mais a direita — um retangulo
+     truncado le como falha de render, nao como "continua". Pelo principio de
+     fechamento, a borda precisa desvanecer em vez de cortar.
+
+     E opt-in, nao aplicado a toda .scroll-row, porque a mascara desvaneceria
+     tambem o ultimo item de uma linha que NAO transborda. Use so onde o
+     transbordo e garantido pela quantidade de itens. Mascara em vez de
+     gradiente de fundo porque esta linha fica sobre foto no hero, e um
+     gradiente opaco viraria uma mancha. */
+  .scroll-row-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
+  }
+
   /* Step transition for the /request wizard. Only `from` is declared, and
      there is deliberately no animation-fill-mode: the resting state is the
      element's own style, so if the animation never plays — a backgrounded tab

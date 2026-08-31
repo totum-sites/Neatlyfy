@@ -27,7 +27,7 @@ export default function Footer() {
         <div>
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto" />
           <p className="mt-4 font-mono text-eyebrow uppercase text-muted-inverse">Find. Trust. Hire.</p>
-          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-brand-300 hover:text-brand-200">
+          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-brand-400 hover:text-brand-200">
             Pro Area
           </Link>
 
@@ -40,7 +40,7 @@ export default function Footer() {
                 aria-label={`Neatlyfy on ${label} (coming soon)`}
                 target={href === "#" ? undefined : "_blank"}
                 rel={href === "#" ? undefined : "noreferrer"}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
+                className="flex h-tap w-tap items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
               >
                 <Icon size={16} />
               </a>

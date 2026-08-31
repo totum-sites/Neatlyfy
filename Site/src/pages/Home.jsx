@@ -151,7 +151,7 @@ export default function Home() {
               </Button>
             </form>
 
-            <div className="scroll-row mt-5" aria-label="Popular categories">
+            <div className="scroll-row scroll-row-fade mt-5" aria-label="Popular categories">
               {heroChips.map((cat) => {
                 const Icon = getCategoryIcon(cat.icon);
                 return (
@@ -209,7 +209,7 @@ export default function Home() {
       </section>
 
       {/* CategoriesPreview — "categorias em destaque" */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -218,7 +218,7 @@ export default function Home() {
             </div>
             <Link
               to="/categories"
-              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
+              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all {categories.length} categories
               <ArrowRight size={16} />
@@ -275,7 +275,7 @@ export default function Home() {
             </div>
             <Link
               to="/categories/cleaning"
-              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
+              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               View all cleaning services
               <ArrowRight size={16} />
@@ -307,7 +307,7 @@ export default function Home() {
       {/* FeaturedPros — "prova social honesta/placeholder". Individual mock pro
           numbers are an established Fase 1 precedent (see src/data/pros.js);
           no site-wide aggregate stat is shown here (blocked by CI-01). */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -316,7 +316,7 @@ export default function Home() {
             </div>
             <Link
               to="/pros"
-              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
+              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all pros
               <ArrowRight size={16} />

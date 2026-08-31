@@ -130,7 +130,7 @@ export default function BecomeAPro() {
       </section>
 
       {/* Benefits */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <h2 className="text-h2 text-neutral-900">Why pros choose Neatlyfy.</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">

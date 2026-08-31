@@ -167,7 +167,7 @@ export default function CategoryDetail() {
       </section>
 
       {/* Residential vs commercial photo strip */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="overflow-hidden rounded-lg">
@@ -210,7 +210,7 @@ export default function CategoryDetail() {
             </div>
             <Link
               to="/pros"
-              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
+              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all pros
               <ArrowRight size={16} />

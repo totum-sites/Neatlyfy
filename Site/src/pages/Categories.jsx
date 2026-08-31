@@ -79,7 +79,7 @@ export default function Categories() {
               the Cleaning tab links straight to its detail page, and every
               "soon" tab is a disabled pill with a SOON badge instead of a
               link, since there's nowhere real to send it yet. */}
-          <div className="scroll-row mt-6">
+          <div className="scroll-row scroll-row-fade mt-6">
             <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-brand-400 bg-brand-50 px-4 text-small font-semibold text-brand-700">
               All
             </span>
