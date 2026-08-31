@@ -42,7 +42,18 @@ function RouteFallback() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // The braces are load-bearing. With a concise arrow body this effect
+  // returns whatever window.scrollTo() returns, and React 19 treats ANY
+  // non-undefined return as the cleanup function — commitHookEffectListUnmount
+  // only checks `!== undefined`, it no longer checks `typeof === "function"`.
+  // A native scrollTo returns undefined, so it worked by luck; the moment
+  // anything wraps window.scrollTo (browser extension, smooth-scroll
+  // polyfill, injected widget) and returns a value, every client-side
+  // navigation threw "TypeError: x is not a function" from the commit phase
+  // and blanked the whole app until a manual reload.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
 }
 

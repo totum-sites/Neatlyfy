@@ -1,6 +1,9 @@
 # Sprint 2 — UX + Client Area + Bug Fixes — State
 
-- [x] T1 — Bug: chunk load retry (`ChunkErrorBoundary.jsx`, wraps all lazy routes in `App.jsx`)
+- [x] T1 — Bug do reload: causa raiz real = `useEffect(() => window.scrollTo(0, 0))` com return implícito
+      em `App.jsx` (React 19 chama qualquer retorno não-`undefined` como cleanup e quebra no unmount).
+      Corrigido com corpo de bloco. `ChunkErrorBoundary.jsx` mantido (pedido explícito da T1), mas não é
+      o que corrige este bug — ver SPRINT2_REPORT.md.
 - [x] T2 — Navbar: Dashboard link (highlighted, PRO badge) + Sign in button (desktop + mobile)
 - [x] T3 — `/login` (demo mode, two role cards, no form)
 - [x] T4 — `/client` (customer area: active project / empty state / past projects mock / how it works)

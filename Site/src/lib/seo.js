@@ -4,7 +4,7 @@
 // exist. Site/public/robots.txt and Site/public/sitemap.xml hardcode this
 // same string (static files Vite serves as-is, not templated) — if it
 // changes, change all three together.
-export const SITE_URL = "https://neatlyf.grupototum.com";
+export const SITE_URL = "https://neatlyfy.grupototum.com";
 
 export const SITE_NAME = "Neatlyfy";
 

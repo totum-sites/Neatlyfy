@@ -5,16 +5,57 @@ Branch: `feat/sprint-2-ux-client` (a partir de `main`)
 
 ## O que foi feito
 
-### T1 — Bug de reload na navbar
-Causa raiz: `React.lazy` + `Suspense` (introduzido no `perf/code-splitting`, já em `main`) não re-tenta
-automaticamente quando o fetch do chunk falha (timeout, cache miss). O `RouteFallback` ficava preso numa
-div vazia até o usuário recarregar manualmente.
+### T1 — Bug de reload na navbar (CAUSA RAIZ REAL)
 
-Fix: `Site/src/components/shared/ChunkErrorBoundary.jsx` — um `ErrorBoundary` que detecta erros de chunk
-(`ChunkLoadError`, "dynamically imported module", "Loading chunk", "Importing a module script failed"),
-recarrega a página uma única vez via flag em `sessionStorage` (evita loop infinito) e, se já tiver tentado,
-mostra uma tela de erro honesta com "Go to homepage" / "Reload page". Envolve o `<Suspense>` inteiro em
-`App.jsx` (cobre todas as rotas `lazy()` de uma vez, não só o fallback).
+**Correção de diagnóstico.** A primeira versão desta sprint assumiu a hipótese sugerida no prompt
+(`React.lazy` + `Suspense` sem retry em falha de chunk). Essa hipótese estava **errada** e foi descartada
+depois que o erro real do console foi analisado.
+
+Erro reportado em produção:
+```
+Uncaught TypeError: l is not a function
+    at Wc (index-sk5aeXnH.js:9:91917)
+```
+
+Rastreado via sourcemap para `react-dom-client.production.js:8614` → `destroy_()`, dentro de
+`commitHookEffectListUnmount`. Ou seja: o React estava chamando o **cleanup de um `useEffect`** que não
+era uma função.
+
+**Causa raiz** — `Site/src/App.jsx`, presente desde o commit inicial `cc1c7ba` (ou seja: bug pré-existente
+em `main`/produção, não introduzido por esta sprint):
+
+```jsx
+useEffect(() => window.scrollTo(0, 0), [pathname]);   // arrow sem chaves = return implícito
+```
+
+O React 19 mudou o contrato: `commitHookEffectListUnmount` agora só verifica `if (void 0 !== destroy)` e
+chama `destroy_()` **sem checar `typeof === "function"`** (o guard existia no React 18). Então qualquer
+valor não-`undefined` retornado por um `useEffect` vira "cleanup" e explode no unmount.
+
+`window.scrollTo()` nativo retorna `undefined`, então isso funcionava por sorte. Mas basta qualquer coisa
+embrulhar `window.scrollTo` e retornar um valor (extensão de browser, polyfill de smooth-scroll, widget
+injetado) para que **toda navegação client-side** dispare o erro na commit phase e apague a árvore React
+inteira → tela branca até recarregar. Isso explica exatamente o sintoma relatado ("toda vez que entro numa
+página tenho que recarregar"), e também por que ele não aparecia em todo browser.
+
+**Fix** (uma linha, em `App.jsx`): corpo de bloco no effect, para que ele não retorne nada.
+
+```jsx
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, [pathname]);
+```
+
+**Reprodução e verificação.** O bug foi reproduzido localmente no build de produção embrulhando
+`window.scrollTo` para retornar `true` — o erro resultante bateu com o do usuário na mensagem
+(`l is not a function`), na função (`Wc`) e nas colunas exatas do stack (`109044`, `111861`), com tela
+branca. Após o fix, sob a mesma condição, 4 navegações consecutivas renderizaram normalmente e o console
+ficou sem nenhum erro.
+
+**Sobre o `ChunkErrorBoundary.jsx`**: foi mantido porque a T1 do prompt pedia explicitamente esse arquivo,
+e porque falha de fetch de chunk após um deploy novo é um modo de falha real em apps com code-splitting.
+Mas fica registrado que ele **não é** o que corrige este bug, e nunca foi. Se quiser enxugar o código, ele
+pode ser removido sem afetar a correção acima.
 
 ### T2 — Navbar: Dashboard + Sign in
 `Dashboard` adicionado a `NAV_LINKS` com destaque teal + badge "PRO" (desktop e mobile). Botão "Sign in"
