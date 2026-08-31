@@ -1,3 +1,27 @@
+# ===========================================================================
+# AVISO DE VERSAO — LER ANTES DE USAR ESTE ARQUIVO
+#
+# A camada de UI descrita aqui (cores teal, Montserrat, radius 8px em botao,
+# focus ring teal-700, regras de botao/chip/card) foi SUBSTITUIDA em
+# 2026-08-30 pelo sistema Mintlify-inspired. A fonte de verdade dos tokens
+# passou a ser spec/design-tokens.json v2.0.0 — e so ela.
+#
+# O que neste arquivo CONTINUA valendo:
+#   - autoridade, escopo e metodo
+#   - identidade de MARCA: anatomia do logo, wordmark minusculo, "sem azul"
+#   - estrutura de navegacao, rotas, anatomia dos componentes e dos fluxos
+#   - regras de conteudo e de dado (CI-01: zero dado inventado)
+#
+# O que NAO vale mais — consulte design-tokens.json v2:
+#   - qualquer valor de cor, incluindo toda mencao a teal-*
+#   - familia e escala tipografica (era Montserrat, agora Inter + Geist Mono)
+#   - radius (botao e input agora sao pill 9999px), sombra, borda
+#
+# RESOLVIDO em 2026-08-30: o logo foi recolorido para a familia verde do
+# sistema novo, por decisao do dono da marca. Ver brand/README.md v2.0 para o
+# mapa de cores antes/depois.
+# ===========================================================================
+
 ID: neatlyfy-system-spec
 version: 1.0.0
 date: 2026-08-01
@@ -26,12 +50,17 @@ authority:
 
 # ---------------------------------------------------------------------------
 brand:
-  ink: "#171E22"        # measured de 'Logo oficial .svg'
-  teal: "#08A696"       # measured de 'Logo oficial .svg'
+  # ATUALIZADO 2026-08-30 junto com o design system v2. Os valores v1 (teal
+  # #08A696, carvao #171E22) nao valem mais: o simbolo foi recolorido.
+  ink: "#0d0d0d"
+  green_deep: "#0fa76e"      # massa do simbolo
+  green_signature: "#18E299" # acento do simbolo, e o simbolo inteiro na inverse
   no_blue: true
   rationale: >
-    'Logo oficial .svg' e a versao final, vetor limpo. Ela nao contem azul. O
-    sistema e carvao mais teal. Qualquer azul em implementacao e bug, nao decisao.
+    A v1 afirmava que o vetor oficial nao continha azul. Continha: #2164aa,
+    numa das tres formas do simbolo — a afirmacao vinha de outro arquivo de
+    logo. Esse azul foi substituido pelo verde assinatura na v2, entao a regra
+    "sem azul" agora e verdadeira de fato, e nao so no papel.
   wordmark: "neatlyfy, sempre minusculo, uma palavra"
   tagline_pt: "ENCONTRE. CONFIE. CONTRATE."
   tagline_en: "FIND. TRUST. HIRE."

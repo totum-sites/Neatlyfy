@@ -40,7 +40,7 @@ export default function Catalog() {
 
   return (
     <div>
-      <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
+      <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-500">
             <Link to="/" className="hover:text-neutral-900">
@@ -62,7 +62,7 @@ export default function Catalog() {
       </section>
 
       {/* Filter bar */}
-      <div className="sticky top-navbar-mobile z-sticky border-b border-neutral-200 bg-neutral-0 md:top-navbar">
+      <div className="sticky top-navbar-mobile z-sticky border-b border-hairline bg-neutral-0 md:top-navbar">
         <Container className="flex flex-wrap items-center gap-2 py-4">
           <div className="flex flex-1 flex-wrap gap-2">
             {UNIT_FILTERS.map((f) => (
@@ -72,8 +72,8 @@ export default function Catalog() {
                 onClick={() => setUnitFilter(f.id)}
                 className={`inline-flex h-10 items-center rounded-full border px-4 text-small font-medium transition-colors duration-fast ${
                   unitFilter === f.id
-                    ? "border-teal-400 bg-teal-50 text-teal-700"
-                    : "border-neutral-300 text-neutral-700 hover:border-teal-400"
+                    ? "border-brand-400 bg-brand-50 text-brand-700"
+                    : "border-hairline-strong text-neutral-700 hover:border-brand-400"
                 }`}
               >
                 {f.label}
@@ -87,7 +87,7 @@ export default function Catalog() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-md border border-neutral-300 bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="default">Featured</option>
               <option value="price_asc">Price: low to high</option>
@@ -105,7 +105,7 @@ export default function Catalog() {
           </p>
 
           {filtered.length === 0 ? (
-            <div className="mt-8 rounded-lg border border-dashed border-neutral-300 p-10 text-center">
+            <div className="mt-8 rounded-lg border border-dashed border-hairline-strong p-10 text-center">
               <p className="text-h4 text-neutral-900">No services match that filter</p>
               <Button variant="outline" className="mt-4" onClick={() => setUnitFilter("all")}>
                 Show all services
@@ -114,10 +114,10 @@ export default function Catalog() {
           ) : (
             <>
               {/* Desktop / tablet — dense table */}
-              <div className="mt-6 hidden overflow-hidden rounded-lg border border-neutral-200 md:block">
+              <div className="mt-6 hidden overflow-hidden rounded-lg border border-hairline md:block">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-neutral-200 bg-neutral-50 text-small text-neutral-600">
+                    <tr className="border-b border-hairline bg-neutral-50 text-small text-neutral-600">
                       <th className="px-5 py-3 font-semibold">Service</th>
                       <th className="px-5 py-3 font-semibold">Description</th>
                       <th className="px-5 py-3 font-semibold">Unit</th>
@@ -125,14 +125,14 @@ export default function Catalog() {
                       <th className="px-5 py-3" />
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200">
+                  <tbody className="divide-y divide-hairline">
                     {filtered.map((service) => {
                       const Icon = getCleaningServiceIcon(service.slug);
                       return (
                         <tr key={service.slug} className="text-body text-neutral-900 hover:bg-neutral-50">
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                                 <Icon size={16} />
                               </div>
                               <span className="font-medium">{service.name}</span>
@@ -162,9 +162,9 @@ export default function Catalog() {
                 {filtered.map((service) => {
                   const Icon = getCleaningServiceIcon(service.slug);
                   return (
-                    <div key={service.slug} className="rounded-lg border border-neutral-200 bg-neutral-0 p-4">
+                    <div key={service.slug} className="rounded-lg border border-hairline bg-neutral-0 p-4">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                           <Icon size={18} />
                         </div>
                         <div className="min-w-0 flex-1">

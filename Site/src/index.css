@@ -3,13 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tela branca pura. O sistema NAO alterna secoes por cor de fundo — a
+     separacao vem de borda a 5% e respiro. Se voce sentir vontade de pintar
+     uma secao de cinza para separa-la, aumente o padding em vez disso. */
   body {
-    @apply bg-neutral-25 text-neutral-900 font-sans text-body antialiased;
+    @apply bg-neutral-0 text-neutral-900 font-sans text-body antialiased;
   }
+
+  /* O focus ring do sistema de origem e o verde assinatura #18E299, que mede
+     1.70:1 sobre branco e reprova WCAG 1.4.11 (exige 3:1 para indicador de
+     foco). Usamos brand-700, mesma familia de matiz, 5.37:1. */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-teal-700;
+    @apply outline-2 outline-offset-2 outline-brand-700;
     outline-style: solid;
   }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -41,6 +49,22 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+
+  /* A linha de chips rola na horizontal, mas o ultimo chip era cortado no meio
+     da forma, sem nenhum sinal de que havia mais a direita — um retangulo
+     truncado le como falha de render, nao como "continua". Pelo principio de
+     fechamento, a borda precisa desvanecer em vez de cortar.
+
+     E opt-in, nao aplicado a toda .scroll-row, porque a mascara desvaneceria
+     tambem o ultimo item de uma linha que NAO transborda. Use so onde o
+     transbordo e garantido pela quantidade de itens. Mascara em vez de
+     gradiente de fundo porque esta linha fica sobre foto no hero, e um
+     gradiente opaco viraria uma mancha. */
+  .scroll-row-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
   }
 
   /* Step transition for the /request wizard. Only `from` is declared, and

@@ -61,7 +61,7 @@ export default class ChunkErrorBoundary extends Component {
 
     return (
       <Container className="flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
-        <p className="text-eyebrow uppercase tracking-widest text-teal-700">Connection hiccup</p>
+        <p className="font-mono text-eyebrow uppercase text-neutral-500">Connection hiccup</p>
         <h1 className="mt-3 text-h2 text-neutral-900">This page didn&apos;t load</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
           We tried reloading automatically and it still didn&apos;t come through. Check your connection and try

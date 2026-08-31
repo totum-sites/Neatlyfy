@@ -48,7 +48,7 @@ export default function Login() {
       <div className="mt-10 grid w-full max-w-2xl gap-4 sm:grid-cols-2">
         {ROLES.map(({ key, Icon, title, description, cta, to }) => (
           <Card key={key} className="flex flex-col items-start gap-4 text-left">
-            <div className="flex h-12 w-12 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+            <div className="flex h-12 w-12 items-center justify-center rounded-md bg-brand-50 text-brand-700">
               <Icon size={22} />
             </div>
             <div>
@@ -64,7 +64,7 @@ export default function Login() {
 
       <Link
         to="/request"
-        className="mt-8 inline-flex items-center gap-1 text-small font-semibold text-teal-700 hover:underline"
+        className="mt-8 inline-flex items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
       >
         No account yet? Post your first job
         <ArrowRight size={14} />

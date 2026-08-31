@@ -52,7 +52,7 @@ export default function ProProfile() {
   if (!pro) {
     return (
       <Container className="flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
-        <p className="text-eyebrow uppercase tracking-widest text-teal-700">404</p>
+        <p className="font-mono text-eyebrow uppercase text-neutral-500">404</p>
         <h1 className="mt-3 text-h2 text-neutral-900">Pro not found</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
           We couldn&apos;t find a pro at &ldquo;{id}&rdquo;. They may have moved, or the link might be off.
@@ -87,7 +87,7 @@ export default function ProProfile() {
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <h1 className="text-h2 text-neutral-900">{pro.name}</h1>
               {pro.credentials.includes("background_checked") && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-caption font-medium text-teal-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-caption font-medium text-brand-700">
                   <ShieldCheck size={13} />
                   Verified
                 </span>
@@ -96,7 +96,7 @@ export default function ProProfile() {
             <p className="mt-1 text-body text-neutral-600">
               {pro.business} · {pro.neighborhood}, FL
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 divide-x divide-neutral-200 text-small text-neutral-700 sm:justify-start">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 divide-x divide-hairline text-small text-neutral-700 sm:justify-start">
               <span className="flex items-center gap-1 pl-0">
                 <Star size={14} className="fill-star text-star" />
                 <span className="font-semibold">{pro.rating.toFixed(1)}</span>
@@ -119,7 +119,7 @@ export default function ProProfile() {
 
             <section className="mt-10">
               <h2 className="text-h3 text-neutral-900">What I do</h2>
-              <div className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">
+              <div className="mt-4 divide-y divide-hairline border-y border-hairline">
                 {pro.services.map((slug) => {
                   const service = cleaningServices.find((s) => s.slug === slug);
                   if (!service) return null;
@@ -127,7 +127,7 @@ export default function ProProfile() {
                   return (
                     <div key={slug} className="flex items-center justify-between gap-4 py-4">
                       <span className="flex items-center gap-3">
-                        <Icon size={18} className="shrink-0 text-teal-700" />
+                        <Icon size={18} className="shrink-0 text-brand-700" />
                         <span className="text-body text-neutral-900">{service.name}</span>
                       </span>
                       <span className="shrink-0 text-small font-semibold text-neutral-700">
@@ -154,7 +154,7 @@ export default function ProProfile() {
             <section className="mt-10 space-y-3">
               {TRUST_ROWS.map(({ Icon, label }) => (
                 <div key={label} className="flex items-center gap-3 text-body text-neutral-700">
-                  <Icon size={18} className="shrink-0 text-teal-400" />
+                  <Icon size={18} className="shrink-0 text-brand-400" />
                   {label}
                 </div>
               ))}
@@ -173,9 +173,9 @@ export default function ProProfile() {
               ) : (
                 <div className="mt-4 space-y-6">
                   {proReviews.map((review) => (
-                    <div key={review.id} className="border-b border-neutral-200 pb-6 last:border-0">
+                    <div key={review.id} className="border-b border-hairline pb-6 last:border-0">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-caption font-semibold text-teal-700">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-caption font-semibold text-brand-700">
                           {review.initials}
                         </span>
                         <div>
@@ -204,7 +204,7 @@ export default function ProProfile() {
           <aside className="lg:col-span-4 lg:col-start-9">
             <div className="lg:sticky lg:top-[96px]">
               <Card>
-                <p className="text-caption font-medium uppercase tracking-widest text-teal-700">Free to ask</p>
+                <p className="font-mono text-eyebrow uppercase text-neutral-500">Free to ask</p>
                 <h2 className="mt-2 text-h4 text-neutral-900">Tell {firstName} about your job</h2>
 
                 <Button as={Link} to="/request" className="mt-5 w-full">
@@ -215,12 +215,12 @@ export default function ProProfile() {
                   Message
                 </Button>
                 {messageNotice && (
-                  <p className="mt-3 rounded-md bg-teal-50 p-3 text-small text-teal-700">
+                  <p className="mt-3 rounded-lg bg-brand-50 p-3 text-small text-brand-700">
                     Messaging opens once you have an active request with {firstName}.
                   </p>
                 )}
 
-                <div className="mt-5 space-y-2 border-t border-neutral-200 pt-5 text-small text-neutral-600">
+                <div className="mt-5 space-y-2 border-t border-hairline pt-5 text-small text-neutral-600">
                   <p className="flex items-center gap-2">
                     <MapPin size={14} className="shrink-0" />
                     Serves {pro.neighborhood} and nearby

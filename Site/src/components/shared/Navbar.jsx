@@ -23,7 +23,7 @@ export default function Navbar({ transparent = false }) {
   const logoSrc = transparent ? "/brand/neatlyfy-logo-inverse.svg" : "/brand/neatlyfy-logo.svg";
   const headerClasses = transparent
     ? "absolute inset-x-0 top-0 z-sticky bg-transparent"
-    : "sticky top-0 z-sticky border-b border-neutral-200 bg-neutral-0";
+    : "sticky top-0 z-sticky border-b border-hairline bg-neutral-0";
 
   return (
     <header className={headerClasses}>
@@ -108,7 +108,7 @@ export default function Navbar({ transparent = false }) {
               {MOBILE_NAV_SECTIONS.map((section, i) => (
                 <div key={section.title || `section-${i}`}>
                   {section.title && (
-                    <p className="px-3 pb-2 text-caption uppercase tracking-widest text-neutral-500">
+                    <p className="px-3 pb-2 font-mono text-eyebrow uppercase text-neutral-500">
                       {section.title}
                     </p>
                   )}
@@ -122,7 +122,7 @@ export default function Navbar({ transparent = false }) {
                       >
                         {item.label}
                         {item.badge && (
-                          <span className="rounded-full bg-teal-400 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-900">
+                          <span className="rounded-full bg-brand-400 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-900">
                             {item.badge}
                           </span>
                         )}

@@ -1,80 +1,133 @@
 {
-  "$description": "Neatlyfy design tokens. Formato DTCG. FONTE DE VERDADE: nao editar o MD, editar aqui e regerar. Todo valor traz confidence: measured (medido do arquivo de marca), computed (derivado com verificacao WCAG) ou decided (escolha de projeto). Nada aqui e estimativa a olho.",
-  "$version": "1.0.0",
-  "$date": "2026-08-01",
+  "$description": "Neatlyfy design tokens. Formato DTCG. FONTE DE VERDADE: nao editar o MD nem o tailwind.config.js a mao, editar aqui e regerar. Todo valor traz confidence: source (copiado literalmente do sistema de origem), computed (derivado com verificacao WCAG medida) ou decided (escolha de projeto).",
+  "$version": "2.0.0",
+  "$date": "2026-08-30",
+
+  "$system": {
+    "name": "Mintlify-inspired",
+    "origin": "Prompt/Neatlyfy-design.md (getdesign.md/mintlify)",
+    "supersedes": "v1.0.0 — sistema teal/Montserrat derivado do logo oficial",
+    "summary": "Tela branca pura, texto quase-preto, verde de marca usado com parcimonia. Profundidade vem de borda a 5% de opacidade e respiro, quase nunca de sombra. Botao e input em pill completo (9999px). Inter para tudo que se le, Geist Mono so para rotulo tecnico em caixa-alta.",
+    "$extensions": {
+      "totum.deviations": "6 valores do sistema de origem reprovam WCAG AA e foram escurecidos mantendo a matiz. Cada um esta marcado com totum.deviation e o par de contrastes medido. Ver $a11yDeviations."
+    }
+  },
+
+  "$a11yDeviations": {
+    "$description": "O sistema de origem foi medido antes de ser adotado. Estes 6 valores reprovavam; a correcao preserva a matiz e so move a luminancia. Medicoes com a formula WCAG 2.1 sobre #ffffff salvo indicado.",
+    "brandGreenAsText": {
+      "source": "#18E299 como cor de texto e de focus ring",
+      "measured": "1.70:1",
+      "resolution": "Mantido apenas como grafico e como FILL de botao de acento com rotulo #0d0d0d (11.46:1). Texto e focus ring usam brand.700.",
+      "note": "O proprio documento de origem manda usar o verde 'sparingly — CTAs and hover states only'. A restricao aqui e mais forte porque 1.70:1 nao e legivel."
+    },
+    "greenDeepOnBadge": {
+      "source": "#0fa76e como texto sobre badge #d4fae8",
+      "measured": "2.75:1 sobre #d4fae8, 3.10:1 sobre branco",
+      "resolution": "Texto de badge verde passa a brand.700 #0a7a50 — 4.76:1 sobre #d4fae8 e 5.37:1 sobre branco."
+    },
+    "warmAmber": {
+      "source": "#c37d0d para warning e rating",
+      "measured": "3.35:1",
+      "resolution": "Escurecido para #8f5c0a (5.67:1), matiz 37 preservada."
+    },
+    "errorRed": {
+      "source": "#d45656 para erro",
+      "measured": "3.99:1",
+      "resolution": "Escurecido para #b3322f (6.15:1), matiz preservada. Importa porque a mensagem de erro do wizard /request e texto de 14px."
+    },
+    "textMuted": {
+      "source": "#888888 como text-muted de corpo",
+      "measured": "3.54:1",
+      "resolution": "Rebaixado ao papel que o proprio documento de origem lhe da — placeholder decorativo e estado desabilitado (neutral.400). Texto secundario usa neutral.500 #666666 (5.74:1) ou mais escuro."
+    },
+    "focusRing": {
+      "source": "#18E299 como focus ring",
+      "measured": "1.70:1 — reprova WCAG 1.4.11, que exige 3:1 para indicador de foco",
+      "resolution": "Focus ring usa brand.700 #0a7a50 (5.37:1)."
+    },
+    "knownGap": {
+      "$description": "NAO corrigido, por ser a caracteristica definidora do sistema escolhido: as bordas a 5%/8% de opacidade medem 1.12:1 e 1.19:1 e reprovam WCAG 1.4.11 (3:1) como limite de componente. O documento de origem e explicito: 'Keep borders at 5% opacity — stronger borders break the airy feeling'. Mitigacao: todo campo tem rotulo visivel permanente, e o estado de foco usa anel de 2px em brand.700 (5.37:1), que e o momento em que o limite do componente precisa ser visivel. O sistema anterior tambem reprovava aqui (1.57:1), entao isto nao e regressao."
+    }
+  },
 
   "color": {
     "$type": "color",
 
     "brand": {
-      "ink": {
-        "$value": "#171E22",
-        "$description": "Carvao da marca. MEDIDO de 'Logo oficial .svg' (vetor limpo, 14 paths). 16,14:1 sobre paper. NOTA: o vetor traz tres carvoes quase identicos (#171E22, #181F23, #1D2327). Normalizados para um so aqui. Pedir ao designer para unificar no arquivo fonte tambem. confidence: measured",
-        "$extensions": { "totum.confidence": "measured", "totum.source": "Logo oficial .svg", "totum.supersedes": "#161D21 (medido do PNG teste 3)" }
+      "green": {
+        "$value": "#18E299",
+        "$description": "Verde assinatura do sistema. 1.70:1 sobre branco: GRAFICO APENAS — icone, check, traco, regra, fill de botao de acento com rotulo escuro. Nunca texto sobre fundo claro, nunca focus ring. confidence: source",
+        "$extensions": { "totum.confidence": "source", "totum.a11y": "1.70:1 vs branco / 11.46:1 vs ink — so funciona como fundo de texto escuro" }
       },
-      "teal": {
-        "$value": "#08A696",
-        "$description": "Teal da marca. MEDIDO do checkmark do vetor oficial. Hue 174, sat 91%. 2,91:1 sobre paper, portanto REPROVA como texto em fundo claro. Uso exclusivo: icone, check, traco, regra, elemento grafico. Sobre fundo ink da 5,55:1 e pode ser texto. confidence: measured",
-        "$extensions": { "totum.confidence": "measured", "totum.source": "Logo oficial .svg", "totum.supersedes": "#05A595 (medido do PNG teste 3)", "totum.a11y": "nao usar como texto sobre fundo claro" }
+      "ink": {
+        "$value": "#0d0d0d",
+        "$description": "Quase-preto. Cor primaria do sistema: texto, titulo, superficie escura e FILL do botao primario. Nao e preto puro — a micro-suavidade melhora o conforto de leitura. 19.44:1 sobre branco. confidence: source",
+        "$extensions": { "totum.confidence": "source" }
       }
     },
 
-    "teal": {
-      "50":  { "$value": "#E8F6F5", "$description": "Fill de estado selecionado. confidence: computed" },
-      "100": { "$value": "#C5EBE8", "$description": "Hover de superficie teal. confidence: computed" },
-      "200": { "$value": "#88DCD4", "$description": "Borda de estado ativo em fundo claro. confidence: computed" },
-      "400": { "$value": "#08A696", "$description": "= brand.teal. Grafico apenas, nunca texto em fundo claro. confidence: measured" },
-      "600": { "$value": "#068175", "$description": "FILL de botao primario com label branco: 4,77:1 AA. Tambem passa como texto sobre paper (4,56:1). confidence: computed" },
-      "700": { "$value": "#057267", "$description": "TEXTO teal e link sobre fundo claro: 5,57:1 AA. Hover do botao primario. confidence: computed" },
-      "900": { "$value": "#034942", "$description": "Pressed do botao primario. 9,87:1. confidence: computed" }
+    "green": {
+      "50":  { "$value": "#d4fae8", "$description": "Brand Green Light. Superficie tingida: badge, chip selecionado, tile de icone. confidence: source" },
+      "100": { "$value": "#a8f2cd", "$description": "Hover da superficie tingida. Matiz 150. confidence: computed" },
+      "200": { "$value": "#6feec0", "$description": "Borda de estado selecionado sobre fundo claro. confidence: computed" },
+      "400": { "$value": "#18E299", "$description": "= brand.green. Grafico apenas, nunca texto em fundo claro. confidence: source" },
+      "600": { "$value": "#0fa76e", "$description": "Brand Green Deep. 3.10:1 — grafico e hover de elemento grafico, nao texto. confidence: source" },
+      "700": { "$value": "#0a7a50", "$description": "TEXTO verde e link hover sobre fundo claro: 5.37:1 AA. Tambem 4.76:1 sobre green.50, o que faz o badge verde funcionar. Focus ring. Matiz 158, mesma familia do verde de origem. confidence: computed", "$extensions": { "totum.deviation": "substitui #0fa76e como cor de texto" } },
+      "900": { "$value": "#075c3c", "$description": "Pressed de elemento verde. 8.06:1. confidence: computed" }
     },
 
     "neutral": {
-      "0":   { "$value": "#FFFFFF", "$description": "Navbar, cards elevados, campo de busca sobre foto" },
-      "25":  { "$value": "#FAFAF8", "$description": "paper. Fundo de pagina. confidence: decided" },
-      "50":  { "$value": "#F1F4F3", "$description": "surface. Card, input, painel lateral" },
-      "100": { "$value": "#E8ECEB", "$description": "Hover de superficie neutra" },
-      "200": { "$value": "#E2E7E6", "$description": "hairline. Borda de 1px, divisor" },
-      "300": { "$value": "#C7D0CF", "$description": "Borda de input em repouso, estrela vazia" },
-      "400": { "$value": "#9FACAC", "$description": "Icone desabilitado, placeholder decorativo. 2,24:1, NUNCA texto" },
-      "500": { "$value": "#78878A", "$description": "3,57:1. Texto so em 18px+ ou 14px bold. Placeholder de input" },
-      "600": { "$value": "#5C6B6E", "$description": "5,31:1 AA. Metadado, legenda, contagem" },
-      "700": { "$value": "#4A5A5D", "$description": "6,90:1 AA. Texto secundario, paragrafo de apoio" },
-      "800": { "$value": "#2C3A3D", "$description": "11,29:1 AA. Faixa escura secundaria" },
-      "900": { "$value": "#171E22", "$description": "= brand.ink. Texto primario, faixa escura, painel do wizard" },
-      "950": { "$value": "#10171C", "$description": "Fundo de footer. 18,9:1 com branco. Medido do mockup aprovado, onde o footer ficou um passo mais escuro que o ink e funcionou: da profundidade sem virar preto puro. confidence: measured" }
+      "0":   { "$value": "#ffffff", "$description": "Pure White. Fundo de pagina E de card — o sistema e branco sobre branco, separado por borda. confidence: source" },
+      "25":  { "$value": "#fafafa", "$description": "Gray 50. Tint de superficie quase-branca: card de logo, faixa de apoio. confidence: source" },
+      "50":  { "$value": "#f5f5f5", "$description": "Gray 100. Fundo de superficie sutil, estado hover. confidence: source" },
+      "100": { "$value": "#ededed", "$description": "Hover de superficie neutra. confidence: computed" },
+      "200": { "$value": "#e5e5e5", "$description": "Gray 200. Preenchimento de estado desabilitado, divisor opaco. Para BORDA use o token border.hairline (alpha), nao este. confidence: source" },
+      "300": { "$value": "#d4d4d4", "$description": "Estrela vazia, traco decorativo. 1.48:1: nunca texto, nunca limite de componente sozinho. confidence: computed" },
+      "400": { "$value": "#888888", "$description": "Gray 400. Placeholder decorativo, icone e rotulo de estado DESABILITADO. 3.54:1 — reprova como texto ativo, por isso o papel e exclusivamente desabilitado (isento por WCAG 1.4.3). confidence: source" },
+      "500": { "$value": "#666666", "$description": "Gray 500. 5.74:1 AA. Texto terciario, rotulo mudo, placeholder de input, eyebrow. confidence: source" },
+      "600": { "$value": "#525252", "$description": "7.81:1 AA. Metadado, legenda, contagem. confidence: computed" },
+      "700": { "$value": "#333333", "$description": "Gray 700. 12.63:1 AA. Texto secundario, paragrafo de apoio, corpo. confidence: source" },
+      "800": { "$value": "#1f1f1f", "$description": "16.48:1. Faixa escura secundaria. confidence: computed" },
+      "900": { "$value": "#0d0d0d", "$description": "= brand.ink. Texto primario, titulo, faixa escura, painel do wizard. confidence: source" },
+      "950": { "$value": "#0a0a0a", "$description": "Fundo de footer, um passo abaixo do ink para dar profundidade sem virar preto puro. confidence: computed" }
     },
 
     "semantic": {
-      "star":    { "$value": "#B45309", "$description": "Estrela de avaliacao. 4,81:1 AA. USO EXCLUSIVO: rating. Nunca botao, nunca alerta. confidence: computed" },
-      "success": { "$value": "#0F7A4F", "$description": "5,13:1 AA. Verificado, pago, aprovado" },
-      "warning": { "$value": "#A65B00", "$description": "4,88:1 AA. Credito baixo, verificacao pendente" },
-      "danger":  { "$value": "#B3261E", "$description": "6,25:1 AA. Erro, recusa, cancelamento" }
+      "star":    { "$value": "#8f5c0a", "$description": "Warm Amber escurecido. 5.67:1 AA. USO EXCLUSIVO: rating. confidence: computed", "$extensions": { "totum.deviation": "origem #c37d0d media 3.35:1" } },
+      "success": { "$value": "#0a7a50", "$description": "= green.700. 5.37:1 AA. Verificado, pago, aprovado. O sistema de origem nao tem verde de sucesso legivel, entao sucesso e o verde de marca escurecido. confidence: computed" },
+      "warning": { "$value": "#8f5c0a", "$description": "Warm Amber escurecido. 5.67:1 AA. Credito baixo, verificacao pendente. confidence: computed" },
+      "danger":  { "$value": "#b3322f", "$description": "Error Red escurecido. 6.15:1 AA. Erro, recusa, cancelamento. confidence: computed", "$extensions": { "totum.deviation": "origem #d45656 media 3.99:1" } },
+      "info":    { "$value": "#3772cf", "$description": "Soft Blue. 4.70:1 AA — unico semantico da origem que ja passava. Anotacao informativa, tag. confidence: source" }
     },
 
     "surface": {
-      "page":      { "$value": "{color.neutral.25}" },
-      "raised":    { "$value": "{color.neutral.0}" },
-      "sunken":    { "$value": "{color.neutral.50}" },
-      "inverse":   { "$value": "{color.neutral.900}" },
-      "scrim":     { "$value": "#171E22A6", "$description": "65% de ink. Overlay sobre foto de hero para garantir 4,5:1 no texto branco. confidence: computed" }
+      "page":    { "$value": "{color.neutral.0}", "$description": "Branco puro. O sistema NAO alterna secoes por cor de fundo — a separacao vem de borda e respiro." },
+      "raised":  { "$value": "{color.neutral.0}" },
+      "sunken":  { "$value": "{color.neutral.50}" },
+      "tinted":  { "$value": "{color.green.50}" },
+      "inverse": { "$value": "{color.neutral.900}" },
+      "scrim":   { "$value": "#0d0d0dA6", "$description": "65% de ink. Overlay sobre foto de hero para garantir 4.5:1 no texto branco. confidence: computed" }
     },
 
     "text": {
       "primary":     { "$value": "{color.neutral.900}" },
       "secondary":   { "$value": "{color.neutral.700}" },
-      "muted":       { "$value": "{color.neutral.600}" },
+      "muted":       { "$value": "{color.neutral.500}" },
       "placeholder": { "$value": "{color.neutral.500}" },
+      "disabled":    { "$value": "{color.neutral.400}" },
       "inverse":     { "$value": "{color.neutral.0}" },
-      "link":        { "$value": "{color.teal.700}" },
-      "onTeal":      { "$value": "{color.neutral.0}" }
+      "mutedInverse": { "$value": "#a0a0a0", "$description": "Texto secundario sobre superficie escura (aside do wizard, footer). 7.33:1 sobre ink. A escala neutra nao serve para os dois lados: neutral.500 da 5.74:1 sobre branco mas so 3.38:1 sobre o ink. Valor do dark mode do sistema de origem. confidence: source" },
+      "link":        { "$value": "{color.neutral.900}", "$description": "Link tem a MESMA cor do texto e se distingue por sublinhado, nao por cor — regra do sistema de origem. Sublinhado sempre visivel, porque quando a cor nao diferencia o sublinhado passa a ser o unico sinal." },
+      "linkHover":   { "$value": "{color.green.700}" },
+      "onGreen":     { "$value": "{color.neutral.900}", "$description": "Sobre green.400 o rotulo e ESCURO (11.46:1). Branco sobre green.400 mede 1.70:1 e e proibido." }
     },
 
     "border": {
-      "hairline": { "$value": "{color.neutral.200}" },
-      "input":    { "$value": "{color.neutral.300}" },
-      "selected": { "$value": "{color.teal.400}" },
-      "focus":    { "$value": "{color.teal.700}" }
+      "hairline":       { "$value": "rgba(0,0,0,0.05)", "$description": "Mecanismo primario de separacao do sistema: card, divisor, contorno. confidence: source" },
+      "hairlineStrong": { "$value": "rgba(0,0,0,0.08)", "$description": "Elemento interativo e borda de input. confidence: source" },
+      "selected":       { "$value": "{color.green.400}" },
+      "focus":          { "$value": "{color.green.700}", "$description": "5.37:1 — atende WCAG 1.4.11. O verde de origem media 1.70:1." }
     }
   },
 
@@ -82,72 +135,69 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": ["Montserrat", "-apple-system", "Segoe UI", "Helvetica Neue", "sans-serif"],
-        "$description": "Montserrat. Equivalente gratuito mais proximo do Avenir Next. A fonte do wordmark foi sintetizada por IA, nao existe arquivo original. Pesos carregados: 400, 500, 600, 700. confidence: decided"
+        "$value": ["Inter", "Inter Fallback", "system-ui", "-apple-system", "sans-serif"],
+        "$description": "Inter carrega toda a carga tipografica humana. Pesos carregados: 400, 500, 600. NAO existe 700 no sistema. confidence: source"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["Geist Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        "$description": "Uso estrito: rotulo tecnico em caixa-alta e codigo. A fronteira e rigida — nada de misturar em texto corrido. Pesos: 500, 600. confidence: source"
       }
     },
     "weight": {
       "$type": "fontWeight",
-      "regular":  { "$value": 400 },
-      "medium":   { "$value": 500 },
-      "semibold": { "$value": 600 },
-      "bold":     { "$value": 700 }
+      "regular":  { "$value": 400, "$description": "ler" },
+      "medium":   { "$value": 500, "$description": "interagir — navegacao, botao, enfase" },
+      "semibold": { "$value": 600, "$description": "anunciar — titulo" },
+      "$extensions": { "totum.rule": "Tres pesos, sem excecao. O sistema de origem nao tem bold 700." }
     }
   },
 
   "typography": {
     "$type": "typography",
-    "$description": "Escala fluida ancorada em container de 1200px. Lei 3: nenhum px absoluto sem ancora. size_ratio = tamanho / largura do container.",
+    "$description": "Escala fluida ancorada em container de 1200px. Regra central do sistema: o tracking NEGATIVO cresce com o tamanho da fonte (-0.02em em display, normal em corpo) e o tracking POSITIVO so aparece em caixa-alta.",
 
     "display": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.bold}", "lineHeight": 1.05, "letterSpacing": "-0.025em" },
-      "$extensions": {
-        "totum.size_ratio": 0.0483,
-        "totum.clamp": "clamp(2.25rem, 1.2rem + 4.2vw, 3.625rem)",
-        "totum.px_at_1200": 58,
-        "totum.px_mobile_375": 36,
-        "totum.anchor": "container_1200_declared",
-        "totum.confidence": "decided",
-        "totum.use": "H1 de hero, so uma por pagina"
-      }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.15, "letterSpacing": "-0.02em" },
+      "$extensions": { "totum.clamp": "clamp(2.5rem, 1.4rem + 4.4vw, 4rem)", "totum.px_at_1200": 64, "totum.px_mobile_375": 40, "totum.source": "Display Hero 64px/600/1.15/-1.28px", "totum.use": "H1 de hero, so uma por pagina" }
     },
     "h2": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.bold}", "lineHeight": 1.15, "letterSpacing": "-0.02em" },
-      "$extensions": { "totum.size_ratio": 0.0333, "totum.clamp": "clamp(1.75rem, 1.1rem + 2.4vw, 2.5rem)", "totum.px_at_1200": 40, "totum.px_mobile_375": 28 }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.1, "letterSpacing": "-0.02em" },
+      "$extensions": { "totum.clamp": "clamp(1.75rem, 1.05rem + 2.6vw, 2.5rem)", "totum.px_at_1200": 40, "totum.px_mobile_375": 28, "totum.source": "Section Heading 40px/600/1.10/-0.8px" }
     },
     "h3": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.25, "letterSpacing": "-0.015em" },
-      "$extensions": { "totum.size_ratio": 0.0217, "totum.clamp": "clamp(1.25rem, 1rem + 1vw, 1.625rem)", "totum.px_at_1200": 26, "totum.px_mobile_375": 20 }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.medium}", "lineHeight": 1.3, "letterSpacing": "-0.01em" },
+      "$extensions": { "totum.clamp": "clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem)", "totum.px_at_1200": 24, "totum.px_mobile_375": 20, "totum.source": "Sub-heading 24px/500/1.30/-0.24px" }
     },
     "h4": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.35, "letterSpacing": "-0.01em" },
-      "$extensions": { "totum.px_at_1200": 18, "totum.px_mobile_375": 17, "totum.use": "nome do pro no card, titulo de secao curta" }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.3, "letterSpacing": "-0.01em" },
+      "$extensions": { "totum.px_at_1200": 20, "totum.px_mobile_375": 18, "totum.source": "Card Title 20px/600/1.30/-0.2px" }
     },
     "bodyLarge": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.regular}", "lineHeight": 1.55 },
-      "$extensions": { "totum.px_at_1200": 18, "totum.px_mobile_375": 17, "totum.use": "subheadline de hero" }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.regular}", "lineHeight": 1.5 },
+      "$extensions": { "totum.px_at_1200": 18, "totum.source": "Body Large 18px/400/1.50/normal", "totum.use": "subheadline de hero" }
     },
     "body": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.regular}", "lineHeight": 1.6 },
-      "$extensions": { "totum.px_at_1200": 16, "totum.px_mobile_375": 16, "totum.note": "16px e o minimo em input no iOS, abaixo disso o Safari da zoom automatico" }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.regular}", "lineHeight": 1.5 },
+      "$extensions": { "totum.px_at_1200": 16, "totum.note": "16px e o minimo em input no iOS, abaixo disso o Safari da zoom automatico" }
     },
     "small": {
       "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.regular}", "lineHeight": 1.5 },
-      "$extensions": { "totum.px_at_1200": 14, "totum.px_mobile_375": 14, "totum.use": "metadado, contagem de review, tempo de resposta" }
+      "$extensions": { "totum.px_at_1200": 14, "totum.source": "Caption/Link 14px/400-500/1.50" }
     },
     "caption": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.medium}", "lineHeight": 1.45 },
-      "$extensions": { "totum.px_at_1200": 13, "totum.px_mobile_375": 13, "totum.a11y": "cor minima permitida neutral-600" }
+      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.medium}", "lineHeight": 1.5, "letterSpacing": "-0.02em" },
+      "$extensions": { "totum.px_at_1200": 13, "totum.source": "Small 13px/400-500/1.50/-0.26px", "totum.a11y": "cor minima permitida neutral-500" }
     },
     "eyebrow": {
-      "$value": { "fontFamily": "{font.family.sans}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.2, "letterSpacing": "0.14em", "textCase": "uppercase" },
-      "$extensions": { "totum.px_at_1200": 12, "totum.use": "unico caixa-alta permitido no sistema. Ex: FOR PROS" }
+      "$value": { "fontFamily": "{font.family.mono}", "fontWeight": "{font.weight.semibold}", "lineHeight": 1.5, "letterSpacing": "0.05em", "textCase": "uppercase" },
+      "$extensions": { "totum.px_at_1200": 12, "totum.source": "Mono Badge — Geist Mono 12px/600/uppercase/0.6px", "totum.use": "unico caixa-alta do sistema e unico lugar onde Geist Mono aparece na UI. Cor: neutral-500. NAO usar verde — o sistema de origem reserva o verde para CTA e hover." }
     }
   },
 
   "space": {
     "$type": "dimension",
-    "$description": "Base 4px. Espacamento entre secoes usa a escala section-*, nunca a escala de componente.",
+    "$description": "Base 8px (o sistema de origem e base-8, nao base-4). Espacamento entre secoes usa a escala section-*, nunca a escala de componente.",
     "0":  { "$value": "0" },
     "1":  { "$value": "4px" },
     "2":  { "$value": "8px" },
@@ -164,19 +214,19 @@
     "32": { "$value": "128px" },
     "section": {
       "sm": { "$value": "clamp(48px, 6vw, 64px)",  "$description": "Faixa curta, ex: trust strip" },
-      "md": { "$value": "clamp(64px, 8vw, 96px)",  "$description": "Padrao entre secoes" },
-      "lg": { "$value": "clamp(80px, 10vw, 128px)", "$description": "Respiro antes do CTA final" }
+      "md": { "$value": "clamp(48px, 7vw, 96px)",  "$description": "Padrao entre secoes. Origem: 48px mobile, 64-96px desktop" },
+      "lg": { "$value": "clamp(64px, 9vw, 128px)", "$description": "Respiro antes do CTA final" }
     }
   },
 
   "size": {
     "$type": "dimension",
-    "container": { "$value": "1200px", "$description": "ANCORA de toda a escala tipografica. Mudar isto invalida os size_ratio." },
-    "containerWide": { "$value": "1440px", "$description": "Faixas full-bleed com conteudo interno" },
-    "gutter": { "$value": "clamp(20px, 4vw, 48px)" },
+    "container": { "$value": "1200px", "$description": "ANCORA da escala tipografica. Coincide com o 'approximately 1200px' do sistema de origem." },
+    "containerWide": { "$value": "1440px" },
+    "gutter": { "$value": "clamp(24px, 4vw, 32px)", "$description": "Origem: 24px mobile a 32px desktop" },
     "avatarSm": { "$value": "40px" },
-    "avatarMd": { "$value": "72px", "$description": "Card de pro na lista" },
-    "avatarLg": { "$value": "120px", "$description": "Perfil do pro" },
+    "avatarMd": { "$value": "72px" },
+    "avatarLg": { "$value": "120px" },
     "tapTarget": { "$value": "44px", "$description": "Minimo de alvo tocavel. WCAG 2.5.5 / HIG" },
     "iconSm": { "$value": "16px" },
     "iconMd": { "$value": "20px" },
@@ -185,12 +235,13 @@
 
   "radius": {
     "$type": "dimension",
+    "$description": "O pill completo e a FORMA-ASSINATURA do sistema: todo botao e todo input de linha unica usam 9999px.",
     "none":  { "$value": "0" },
-    "sm":    { "$value": "6px",  "$description": "Pill pequena, badge" },
-    "md":    { "$value": "8px",  "$description": "Botao, input, linha selecionavel" },
-    "lg":    { "$value": "12px", "$description": "Card, tile de categoria" },
-    "xl":    { "$value": "16px", "$description": "Painel lateral, modal" },
-    "full":  { "$value": "999px", "$description": "Chip, avatar circular" }
+    "sm":    { "$value": "4px",  "$description": "Codigo inline, tag pequena, tooltip" },
+    "md":    { "$value": "8px",  "$description": "Botao de navegacao, botao transparente, container pequeno, tile de icone" },
+    "lg":    { "$value": "16px", "$description": "Card, container de conteudo, wrapper de imagem, textarea" },
+    "xl":    { "$value": "24px", "$description": "Card em destaque, container de hero, painel de secao" },
+    "full":  { "$value": "9999px", "$description": "Botao, input de linha unica, badge, pill, avatar" }
   },
 
   "border": {
@@ -202,12 +253,12 @@
 
   "shadow": {
     "$type": "shadow",
-    "$description": "Sistema quase sem sombra. Separacao vem de hairline, nao de elevacao.",
+    "$description": "O sistema quase nao usa sombra. A profundidade e quase inteiramente movida a borda: opacidade de 5% cria separacao sem peso visual. Quando a sombra aparece, e um sussurro atmosferico.",
     "none":  { "$value": "none" },
-    "xs":    { "$value": { "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0", "color": "#171E220D" } },
-    "sm":    { "$value": { "offsetX": "0", "offsetY": "2px", "blur": "8px", "spread": "-2px", "color": "#171E2214" } },
-    "md":    { "$value": { "offsetX": "0", "offsetY": "8px", "blur": "24px", "spread": "-8px", "color": "#171E221F" }, "$description": "Barra de busca sobre foto, dropdown" },
-    "lg":    { "$value": { "offsetX": "0", "offsetY": "16px", "blur": "48px", "spread": "-12px", "color": "#171E2229" }, "$description": "Modal, bottom sheet. Unico uso permitido" }
+    "xs":    { "$value": { "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0", "color": "rgba(0,0,0,0.06)" }, "$description": "Micro-profundidade de botao. confidence: source" },
+    "sm":    { "$value": { "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "0", "color": "rgba(0,0,0,0.03)" }, "$description": "Lift ambiente de card. confidence: source" },
+    "md":    { "$value": { "offsetX": "0", "offsetY": "4px", "blur": "12px", "spread": "-2px", "color": "rgba(0,0,0,0.06)" }, "$description": "Dropdown, barra de busca sobre foto. confidence: computed" },
+    "lg":    { "$value": { "offsetX": "0", "offsetY": "16px", "blur": "48px", "spread": "-12px", "color": "rgba(0,0,0,0.12)" }, "$description": "Modal, bottom sheet. Unico uso permitido de sombra pesada. confidence: computed" }
   },
 
   "motion": {
@@ -220,12 +271,12 @@
     },
     "easing": {
       "$type": "cubicBezier",
-      "standard": { "$value": [0.2, 0, 0, 1] },
-      "enter":    { "$value": [0, 0, 0, 1] },
-      "exit":     { "$value": [0.3, 0, 1, 1] }
+      "standard": { "$value": [0.4, 0, 0.2, 1] },
+      "enter":    { "$value": [0, 0, 0.2, 1] },
+      "exit":     { "$value": [0.4, 0, 1, 1] }
     },
     "$extensions": {
-      "totum.reducedMotion": "Sob prefers-reduced-motion: reduce, toda duracao vai a 0ms e transform vira opacity. Sem excecao."
+      "totum.reducedMotion": "Sob prefers-reduced-motion: reduce, toda duracao vai a ~0ms. Sem excecao."
     }
   },
 
@@ -233,7 +284,7 @@
     "base": { "$value": 0 },
     "sticky": { "$value": 100, "$description": "Navbar, barra de filtro" },
     "dropdown": { "$value": 200 },
-    "mobileBar": { "$value": 300, "$description": "Barra de acao fixa no rodape mobile" },
+    "mobileBar": { "$value": 300 },
     "modal": { "$value": 400 },
     "toast": { "$value": 500 }
   }

@@ -26,8 +26,8 @@ export default function Footer() {
       <Container className="grid gap-10 py-section-md sm:grid-cols-2 md:grid-cols-4">
         <div>
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto" />
-          <p className="mt-4 text-eyebrow uppercase tracking-widest text-teal-400">Find. Trust. Hire.</p>
-          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-teal-300 hover:text-teal-200">
+          <p className="mt-4 font-mono text-eyebrow uppercase text-muted-inverse">Find. Trust. Hire.</p>
+          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-brand-400 hover:text-brand-200">
             Pro Area
           </Link>
 
@@ -40,7 +40,7 @@ export default function Footer() {
                 aria-label={`Neatlyfy on ${label} (coming soon)`}
                 target={href === "#" ? undefined : "_blank"}
                 rel={href === "#" ? undefined : "noreferrer"}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-0"
+                className="flex h-tap w-tap items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
               >
                 <Icon size={16} />
               </a>
@@ -108,26 +108,9 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-neutral-800">
-        <Container className="flex flex-col gap-2 py-6 text-caption text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-2 py-6 text-caption text-muted-inverse sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} Neatlyfy. All rights reserved.</p>
           <p>Miami, FL</p>
-        </Container>
-      </div>
-
-      <div className="border-t border-neutral-800">
-        <Container className="py-4 text-caption text-neutral-500">
-          <p>
-            Photography via{" "}
-            <a
-              href="https://unsplash.com"
-              target="_blank"
-              rel="noreferrer"
-              className="underline hover:text-neutral-300"
-            >
-              Unsplash
-            </a>
-            .
-          </p>
         </Container>
       </div>
     </footer>

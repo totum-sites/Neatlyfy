@@ -85,7 +85,7 @@ export default function OrderNew() {
 
   return (
     <Container className="py-section-md">
-      <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
+      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">New order</h1>
       <p className="mt-2 text-body text-neutral-600">Create a service order. It's saved to this browser only.</p>
 
@@ -102,7 +102,7 @@ export default function OrderNew() {
               value={form.customerName}
               onChange={(e) => update("customerName", e.target.value)}
               placeholder="e.g. Jamie Ortiz"
-              className="h-tap rounded-md border border-neutral-300 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
             />
             {errors.customerName && <span className="text-small text-danger">{errors.customerName}</span>}
           </label>
@@ -112,7 +112,7 @@ export default function OrderNew() {
             <select
               value={form.service}
               onChange={(e) => handleServiceChange(e.target.value)}
-              className="h-tap rounded-md border border-neutral-300 bg-neutral-0 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
             >
               {cleaningServices.map((s) => (
                 <option key={s.slug} value={s.slug}>
@@ -127,7 +127,7 @@ export default function OrderNew() {
             <select
               value={form.neighborhood}
               onChange={(e) => update("neighborhood", e.target.value)}
-              className="h-tap rounded-md border border-neutral-300 bg-neutral-0 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
             >
               {market.neighborhoods.map((n) => (
                 <option key={n} value={n}>
@@ -143,7 +143,7 @@ export default function OrderNew() {
               type="date"
               value={form.date}
               onChange={(e) => update("date", e.target.value)}
-              className="h-tap rounded-md border border-neutral-300 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
             />
             {errors.date && <span className="text-small text-danger">{errors.date}</span>}
           </label>
@@ -156,7 +156,7 @@ export default function OrderNew() {
               step="1"
               value={form.price}
               onChange={(e) => update("price", e.target.value)}
-              className="h-tap rounded-md border border-neutral-300 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
             />
             {errors.price && <span className="text-small text-danger">{errors.price}</span>}
           </label>
@@ -166,7 +166,7 @@ export default function OrderNew() {
             <select
               value={form.status}
               onChange={(e) => update("status", e.target.value)}
-              className="h-tap rounded-md border border-neutral-300 bg-neutral-0 px-3 text-body focus:border-teal-700 focus:outline-none"
+              className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
             >
               {ORDER_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -182,7 +182,7 @@ export default function OrderNew() {
               value={form.notes}
               onChange={(e) => update("notes", e.target.value)}
               rows={3}
-              className="rounded-md border border-neutral-300 px-3 py-2 text-body focus:border-teal-700 focus:outline-none"
+              className="rounded-lg border border-hairline-strong px-3 py-2 text-body focus:border-brand-700 focus:outline-none"
             />
           </label>
         </div>

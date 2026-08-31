@@ -45,7 +45,7 @@ export default function ProInbox() {
 
   return (
     <Container className="py-section-md">
-      <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
+      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">Leads</h1>
       <p className="mt-2 max-w-prose68 text-body text-neutral-600">
         Requests from customers who want a quote.{" "}
@@ -64,8 +64,8 @@ export default function ProInbox() {
             onClick={() => setFilter(f)}
             className={`shrink-0 rounded-full border px-4 py-2 text-small font-semibold transition-colors duration-instant ${
               filter === f
-                ? "border-teal-700 bg-teal-50 text-teal-700"
-                : "border-neutral-200 text-neutral-600 hover:border-neutral-300"
+                ? "border-brand-700 bg-brand-50 text-brand-700"
+                : "border-hairline text-neutral-600 hover:border-hairline-strong"
             }`}
           >
             {FILTER_LABELS[f]}

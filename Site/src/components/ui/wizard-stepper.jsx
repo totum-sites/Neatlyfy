@@ -23,9 +23,9 @@ export function WizardStepper({ steps, currentStep, className = "" }) {
               aria-current={state === "current" ? "step" : undefined}
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-base ${
                 state === "done"
-                  ? "bg-teal-600 text-neutral-0"
+                  ? "bg-neutral-900 text-neutral-0"
                   : state === "current"
-                    ? "bg-teal-600 text-neutral-0 ring-4 ring-teal-100"
+                    ? "bg-neutral-900 text-neutral-0 ring-4 ring-brand-100"
                     : "bg-neutral-100 text-neutral-500"
               }`}
             >
@@ -39,7 +39,7 @@ export function WizardStepper({ steps, currentStep, className = "" }) {
             {!isLast && (
               <span aria-hidden="true" className="mx-1.5 h-0.5 flex-1 rounded-full bg-neutral-200">
                 <span
-                  className={`block h-full rounded-full bg-teal-600 transition-all duration-base ${
+                  className={`block h-full rounded-full bg-neutral-900 transition-all duration-base ${
                     number < currentStep ? "w-full" : "w-0"
                   }`}
                 />

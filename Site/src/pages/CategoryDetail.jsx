@@ -101,9 +101,9 @@ export default function CategoryDetail() {
       {/* Sub-nav — Catalog is a sub-page of this category, not a top-level
           nav item (see Navbar.jsx); this is the only place it's linked from.
           "Overview" is this page itself. */}
-      <div className="border-b border-neutral-200 bg-neutral-0">
+      <div className="border-b border-hairline bg-neutral-0">
         <Container className="flex items-center gap-6 py-3 text-small font-medium">
-          <span className="text-teal-700">Overview</span>
+          <span className="text-brand-700">Overview</span>
           <Link to="/catalog/cleaning" className="text-neutral-600 hover:text-neutral-900">
             Catalog
           </Link>
@@ -114,11 +114,11 @@ export default function CategoryDetail() {
       </div>
 
       {/* Trust row */}
-      <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
-        <Container className="grid gap-6 divide-y divide-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="border-b border-hairline bg-neutral-0 py-section-sm">
+        <Container className="grid gap-6 divide-y divide-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {TRUST_ROWS.map(({ Icon, label }) => (
             <div key={label} className="flex items-center gap-3 pt-6 first:pt-0 sm:justify-center sm:px-6 sm:pt-0">
-              <Icon size={20} className="shrink-0 text-teal-400" />
+              <Icon size={20} className="shrink-0 text-brand-400" />
               <span className="text-body text-neutral-700">{label}</span>
             </div>
           ))}
@@ -128,7 +128,7 @@ export default function CategoryDetail() {
       {/* All 14 sub-services */}
       <section className="py-section-md">
         <Container>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">What we cover</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">What we cover</p>
           <h2 className="mt-2 text-h2 text-neutral-900">Every cleaning service, one request away.</h2>
           <p className="mt-3 max-w-prose68 text-body text-neutral-700">
             Pick a service below or describe the job in your own words. Either way, pros who cover it can send you
@@ -143,9 +143,9 @@ export default function CategoryDetail() {
                   key={service.slug}
                   as={Link}
                   to="/request?category=cleaning"
-                  className="flex flex-col gap-3 hover:border-teal-400"
+                  className="flex flex-col gap-3 hover:border-brand-400"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                     <Icon size={20} />
                   </div>
                   <div>
@@ -167,7 +167,7 @@ export default function CategoryDetail() {
       </section>
 
       {/* Residential vs commercial photo strip */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="overflow-hidden rounded-lg">
@@ -205,12 +205,12 @@ export default function CategoryDetail() {
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-eyebrow uppercase tracking-widest text-teal-700">Building our community</p>
+              <p className="font-mono text-eyebrow uppercase text-neutral-500">Building our community</p>
               <h2 className="mt-2 text-h2 text-neutral-900">Cleaning pros on Neatlyfy.</h2>
             </div>
             <Link
               to="/pros"
-              className="inline-flex items-center gap-1 text-body font-semibold text-teal-700 hover:underline"
+              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all pros
               <ArrowRight size={16} />

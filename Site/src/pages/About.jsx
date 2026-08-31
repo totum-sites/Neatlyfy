@@ -86,7 +86,7 @@ export default function About() {
         <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
 
         <Container className="relative z-10">
-          <p className="text-eyebrow uppercase tracking-widest text-teal-400">About Neatlyfy</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">About Neatlyfy</p>
           <h1 className="mt-3 max-w-[720px] text-display text-neutral-0">
             We&apos;re building Neatlyfy to make hiring trusted service pros simple.
           </h1>
@@ -99,7 +99,7 @@ export default function About() {
       {/* Mission */}
       <section className="py-section-md">
         <Container className="max-w-3xl">
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">Why we started</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">Why we started</p>
           <h2 className="mt-2 text-h2 text-neutral-900">Hiring help shouldn&apos;t feel like a gamble.</h2>
           <div className="mt-5 space-y-4 text-body text-neutral-700">
             <p>
@@ -119,17 +119,17 @@ export default function About() {
       </section>
 
       {/* How it works */}
-      <section className="bg-neutral-50 py-section-md">
+      <section className="border-t border-hairline py-section-md">
         <Container>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">How the platform works</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">How the platform works</p>
           <h2 className="mt-2 text-h2 text-neutral-900">From job to done in four steps.</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map(({ Icon, step, title, text }) => (
               <div key={step}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <Icon size={22} />
                 </div>
-                <p className="mt-4 text-eyebrow uppercase tracking-widest text-teal-700">Step {step}</p>
+                <p className="mt-4 font-mono text-eyebrow uppercase text-neutral-500">Step {step}</p>
                 <h3 className="mt-1 text-h4 text-neutral-900">{title}</h3>
                 <p className="mt-2 text-body text-neutral-700">{text}</p>
               </div>
@@ -141,12 +141,12 @@ export default function About() {
       {/* Values */}
       <section className="py-section-md">
         <Container>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">What we hold to</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">What we hold to</p>
           <h2 className="mt-2 text-h2 text-neutral-900">The rules we build the product around.</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {VALUES.map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-4 rounded-lg border border-neutral-200 bg-neutral-0 p-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+              <div key={title} className="flex gap-4 rounded-lg border border-hairline bg-neutral-0 p-6">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                   <Icon size={20} />
                 </div>
                 <div>
@@ -162,9 +162,9 @@ export default function About() {
       {/* Honest facts band — real values only, see comment above HONEST_FACTS */}
       <section className="bg-neutral-900 py-section-md">
         <Container>
-          <div className="flex items-center gap-2 text-teal-400">
+          <div className="flex items-center gap-2 text-brand-400">
             <Timer size={18} />
-            <p className="text-eyebrow uppercase tracking-widest">Real numbers, not projections</p>
+            <p className="font-mono text-eyebrow uppercase">Real numbers, not projections</p>
           </div>
           <div className="mt-6 grid gap-6 divide-y divide-neutral-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {HONEST_FACTS.map((fact) => (
@@ -173,11 +173,11 @@ export default function About() {
                   <span className="text-h2 text-neutral-0">{fact.value}</span>
                   <span className="text-body text-neutral-0/80">{fact.label}</span>
                 </p>
-                <p className="mt-1 text-small text-neutral-400">{fact.note}</p>
+                <p className="mt-1 text-small text-muted-inverse">{fact.note}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 max-w-prose68 text-small text-neutral-400">
+          <p className="mt-8 max-w-prose68 text-small text-muted-inverse">
             We&apos;re not publishing a pro count, a rating average, or a testimonial wall yet. We don&apos;t have
             real ones. What&apos;s above is real: it&apos;s how the rules of the platform work, not a result we&apos;re
             claiming.

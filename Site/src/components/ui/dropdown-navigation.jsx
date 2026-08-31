@@ -16,7 +16,7 @@ import { ChevronDown } from "lucide-react";
 //   3. It opened on hover only — unreachable by keyboard. Focus opens it,
 //      Escape closes it, and the trigger carries aria-expanded/aria-haspopup.
 //
-// Colors map to the Neatlyfy token scale (teal/neutral) instead of the shadcn
+// Colors map to the Neatlyfy token scale (brand/neutral) instead of the shadcn
 // semantic tokens the original used (`bg-background`, `text-muted-foreground`,
 // `border-border`, …), none of which exist in this Tailwind config.
 export function DropdownNavigation({ navItems, transparent = false }) {
@@ -62,7 +62,7 @@ export function DropdownNavigation({ navItems, transparent = false }) {
             <>
               <span>{navItem.label}</span>
               {navItem.badge && (
-                <span className="ml-1 rounded-full bg-teal-400 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-900">
+                <span className="ml-1 rounded-full bg-brand-400 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-900">
                   {navItem.badge}
                 </span>
               )}
@@ -78,7 +78,7 @@ export function DropdownNavigation({ navItems, transparent = false }) {
                   layoutId="nav-hover-pill"
                   aria-hidden="true"
                   className={`absolute inset-0 -z-10 rounded-full ${
-                    transparent ? "bg-neutral-0/15" : "bg-teal-50"
+                    transparent ? "bg-neutral-0/15" : "bg-brand-50"
                   }`}
                 />
               )}
@@ -128,12 +128,12 @@ export function DropdownNavigation({ navItems, transparent = false }) {
                   >
                     <motion.div
                       layoutId="nav-menu-panel"
-                      className="max-w-[min(88vw,920px)] overflow-hidden rounded-lg border border-neutral-200 bg-neutral-0 p-6 shadow-md"
+                      className="max-w-[min(88vw,920px)] overflow-hidden rounded-lg border border-hairline bg-neutral-0 p-6 shadow-md"
                     >
                       <div className="flex gap-8">
                         {navItem.subMenus.map((sub) => (
                           <motion.div layout key={sub.title} className="min-w-0">
-                            <h3 className="mb-4 text-caption uppercase tracking-widest text-neutral-500">
+                            <h3 className="mb-4 font-mono text-eyebrow uppercase text-neutral-500">
                               {sub.title}
                             </h3>
                             <ul className="space-y-4">
@@ -146,7 +146,7 @@ export function DropdownNavigation({ navItems, transparent = false }) {
                                       onClick={closeNow}
                                       className="group flex items-start gap-3"
                                     >
-                                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-neutral-200 text-neutral-700 transition-colors duration-fast group-hover:border-teal-400 group-hover:bg-teal-50 group-hover:text-teal-700">
+                                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-hairline text-neutral-700 transition-colors duration-fast group-hover:border-brand-400 group-hover:bg-brand-50 group-hover:text-brand-700">
                                         <Icon size={18} aria-hidden="true" />
                                       </span>
                                       <span className="leading-5">

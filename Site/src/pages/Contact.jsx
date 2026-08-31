@@ -46,9 +46,9 @@ export default function Contact() {
         path="/contact"
       />
 
-      <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
+      <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">Get in touch</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">Get in touch</p>
           <h1 className="mt-2 text-h2 text-neutral-900">We&apos;d like to hear from you.</h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
             Question about a job, a pro application, or just feedback on the product? Send it over. We&apos;re a
@@ -63,7 +63,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             {submitted ? (
               <Card className="flex flex-col items-start gap-3 py-10 text-left">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <CheckCircle2 size={28} />
                 </div>
                 <h2 className="mt-2 text-h3 text-neutral-900">Thanks, {form.name.split(" ")[0]}.</h2>
@@ -88,7 +88,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={(event) => update({ name: event.target.value })}
                     placeholder="Jane Rivera"
-                    className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -103,7 +103,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={(event) => update({ email: event.target.value })}
                     placeholder="jane@example.com"
-                    className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -118,7 +118,7 @@ export default function Contact() {
                     value={form.message}
                     onChange={(event) => update({ message: event.target.value })}
                     placeholder="How can we help?"
-                    className="mt-2 w-full rounded-md border border-neutral-300 bg-neutral-0 p-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                    className="mt-2 w-full rounded-lg border border-hairline-strong bg-neutral-0 p-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -136,9 +136,9 @@ export default function Contact() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 rounded-md border border-neutral-200 p-4 transition-colors duration-fast hover:border-teal-400 hover:bg-teal-50"
+                className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <MessageCircle size={20} />
                 </div>
                 <div>
@@ -149,9 +149,9 @@ export default function Contact() {
 
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="flex items-center gap-3 rounded-md border border-neutral-200 p-4 transition-colors duration-fast hover:border-teal-400 hover:bg-teal-50"
+                className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <Mail size={20} />
                 </div>
                 <div>
@@ -160,7 +160,7 @@ export default function Contact() {
                 </div>
               </a>
 
-              <div className="flex items-center gap-3 border-t border-neutral-200 pt-5">
+              <div className="flex items-center gap-3 border-t border-hairline pt-5">
                 <MapPin size={18} className="shrink-0 text-neutral-500" />
                 <p className="text-body text-neutral-700">
                   {market.city}, {market.state}
@@ -188,7 +188,7 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             */}
-            <div className="mt-4 flex h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-neutral-50 text-center">
+            <div className="mt-4 flex h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-hairline-strong bg-neutral-50 text-center">
               <MapIcon size={24} className="text-neutral-400" />
               <p className="text-small font-medium text-neutral-600">Map coming soon</p>
               <p className="max-w-[240px] text-caption text-neutral-500">
@@ -199,7 +199,7 @@ export default function Contact() {
         </Container>
       </section>
 
-      <section className="bg-neutral-50 py-section-sm">
+      <section className="border-t border-hairline py-section-sm">
         <Container className="flex flex-col items-center gap-3 text-center">
           <p className="text-body text-neutral-700">Looking to hire a pro instead of reaching out to us?</p>
           <Button as={Link} to="/request" variant="outline">

@@ -42,7 +42,7 @@ export default class ErrorBoundary extends Component {
 
     return (
       <Container className="flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
-        <p className="text-eyebrow uppercase tracking-widest text-teal-700">Something broke</p>
+        <p className="font-mono text-eyebrow uppercase text-neutral-500">Something broke</p>
         <h1 className="mt-3 text-h2 text-neutral-900">This page didn&apos;t load</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
           Sorry, something went wrong on our side rendering this page. Nothing you
