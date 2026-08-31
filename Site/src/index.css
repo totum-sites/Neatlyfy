@@ -42,4 +42,31 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Step transition for the /request wizard. Only `from` is declared, and
+     there is deliberately no animation-fill-mode: the resting state is the
+     element's own style, so if the animation never plays — a backgrounded tab
+     where rAF/CSS timers are throttled, an old browser, anything — the step
+     still renders fully visible and in place. A JS-driven fade would leave the
+     content parked at opacity 0 instead, which is the failure mode this page
+     can least afford. The reduced-motion block above already collapses these
+     to ~0ms. */
+  @keyframes wizard-step-in-forward {
+    from {
+      opacity: 0;
+      transform: translateX(32px);
+    }
+  }
+  @keyframes wizard-step-in-back {
+    from {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+  }
+  .wizard-step-forward {
+    animation: wizard-step-in-forward 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .wizard-step-back {
+    animation: wizard-step-in-back 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
