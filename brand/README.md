@@ -1,6 +1,30 @@
 # Neatlyfy · Kit de Marca
 
-**v1.0 · 2026-08-01** · Gerado a partir de `Logo/Logo oficial .svg`
+**v2.0 · 2026-08-30** · Gerado a partir de `Logo/Logo oficial .svg`, recolorido para o design system v2
+
+> **Mudanca de cor da marca (2026-08-30).** O sistema visual foi trocado pelo
+> Mintlify-inspired (ver `spec/design-tokens.json` v2.0.0) e o simbolo foi
+> recolorido junto, por decisao do dono da marca. A regra "nao trocar o teal
+> por outro verde" que existia na v1.0 foi explicitamente revogada.
+>
+> | | v1.0 | v2.0 |
+> |---|---|---|
+> | massa do simbolo | teal `#08A696` / `#169e8c` | verde profundo `#0fa76e` |
+> | acento do simbolo | azul `#2164aa` | verde assinatura `#18E299` |
+> | wordmark | carvao `#171E22` | ink `#0d0d0d` |
+> | simbolo na inverse | branco `#f3f3f4` | verde assinatura `#18E299` |
+>
+> Por que a massa ficou no verde PROFUNDO e nao no assinatura: `#18E299` mede
+> 1.70:1 sobre branco. Um simbolo solido nesse tom fica lavado na navbar. O
+> assinatura entra como acento, que e o papel que o sistema lhe da.
+>
+> Correcao de fato: a v1.0 afirmava que o vetor oficial "nao contem azul".
+> Contem — `#2164aa`, numa das tres formas do simbolo. A afirmacao vinha de
+> outro arquivo de logo, nao deste.
+>
+> **Pendencia:** `kit-contact-sheet.png` e um render e ainda mostra o teal da
+> v1.0. Precisa ser regerado em ferramenta de design — nao da para recolorir
+> um PNG achatado com confianca.
 
 ---
 
@@ -43,7 +67,7 @@ O empilhado fica para uso institucional: apresentação, papelaria, tela de carr
 
 Testei a marca em traço fino direto em 16px. **Some.** O traço fica com menos de um pixel de espessura e o antialias transforma a casa numa mancha cinza.
 
-A solução é a padrão da indústria: quadrado sólido `ink` com a marca em branco. A massa escura dá a silhueta que o olho reconhece na aba do navegador, e o teal do check ainda aparece.
+A solução é a padrão da indústria: quadrado sólido `ink` com a marca em branco. A massa escura dá a silhueta que o olho reconhece na aba do navegador, e o verde do check ainda aparece.
 
 Na folha de contato você vê os cinco tamanhos lado a lado. Em 16px é apertado mas funciona. Abaixo disso, nada funciona.
 
@@ -84,11 +108,11 @@ marca sozinha        20px
 favicon              16px, e só na versão com fundo sólido
 ```
 
-**Fundo.** Versão normal em `paper #FAFAF8` ou branco. Versão inverse em `ink #171E22` ou sobre fotografia com scrim. Nunca a versão normal direto sobre foto: o carvão some no escuro e o teal reprova contraste no claro.
+**Fundo.** Versão normal em branco (o sistema v2 não tem mais o `paper` bege). Versão inverse em `ink #0d0d0d` ou sobre fotografia com scrim. Nunca a versão normal direto sobre foto: o ink some no escuro e o verde reprova contraste no claro.
 
-**O check nunca muda de cor.** Ele é `teal #08A696` em toda variante, inclusive na inverse. É o único elemento constante da marca, e é o que faz o reconhecimento.
+**O check é sempre verde.** Na versão normal ele é o verde assinatura `#18E299` sobre a massa em `#0fa76e`; na inverse o símbolo inteiro é `#18E299`, que sobre o ink mede 11.7:1. É o único elemento constante da marca, e é o que faz o reconhecimento.
 
-**Proibido:** esticar, mudar a proporção entre marca e wordmark, trocar o teal por outro verde, aplicar sombra, contorno, gradiente ou brilho, girar, e usar a marca dentro de um círculo (a casa já tem silhueta própria, o círculo compete com ela).
+**Proibido:** esticar, mudar a proporção entre marca e wordmark, trocar os verdes por cores fora da escala `brand` de `spec/design-tokens.json`, aplicar sombra, contorno, gradiente ou brilho, girar, e usar a marca dentro de um círculo (a casa já tem silhueta própria, o círculo compete com ela).
 
 ---
 
