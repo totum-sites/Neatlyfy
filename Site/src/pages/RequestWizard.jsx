@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   Check,
@@ -14,9 +14,11 @@ import {
   User,
   Sparkles,
   ClipboardCheck,
+  AlertCircle,
 } from "lucide-react";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { WizardStepper } from "../components/ui/wizard-stepper";
 import { categories } from "../data/categories";
 import { cleaningServices } from "../data/cleaningServices";
@@ -60,6 +62,67 @@ const STEPS = [
 // the same way when checking for a real phone number.
 const digitsOnly = (value) => value.replace(/\D/g, "");
 
+// One validator per field, each returning either null or the sentence shown to
+// the user. Previously the wizard only computed a boolean per step and used it
+// to disable "Continue", which left anyone with a half-typed phone number
+// staring at a dead button with nothing explaining why: no message, no
+// aria-invalid, no border change. These messages say what to do, not what went
+// wrong.
+const FIELD_VALIDATORS = {
+  name: (f) => (f.name.trim() ? null : "Enter your name so a specialist knows who to ask for."),
+  phone: (f) =>
+    digitsOnly(f.phone).length >= 10 ? null : "Enter a phone number with at least 10 digits.",
+  categorySlug: (f) => {
+    const category = categories.find((c) => c.slug === f.categorySlug);
+    if (!category) return "Pick the category that matches your job.";
+    // Second line of defence. The tiles for these are disabled, but a
+    // hand-typed ?category= must not open a request we cannot fulfil.
+    if (category.status !== "active") return `${category.name} isn't available in Miami yet.`;
+    return null;
+  },
+  address: (f) => (f.address.trim().length > 2 ? null : "Enter the street address for the job."),
+  neighborhood: (f) => (f.neighborhood ? null : "Select the neighborhood so we can match local pros."),
+  timing: (f) => (f.timing ? null : "Choose when you need the job done."),
+  date: (f) =>
+    f.timing !== "specific-date" || f.date ? null : "Pick the date you have in mind.",
+};
+
+const STEP_FIELDS = {
+  1: ["name", "phone"],
+  2: ["categorySlug"],
+  3: ["address", "neighborhood"],
+  4: ["timing", "date"],
+  5: [],
+};
+
+// Where to send focus when a field fails. Steps 2 and 4 are choice grids with
+// no single input to focus, so they get an inline message instead.
+const FIELD_FOCUS_ID = {
+  name: "contact-name",
+  phone: "contact-phone",
+  address: "address",
+  neighborhood: "neighborhood",
+  date: "request-date",
+};
+
+const inputStateClasses = (invalid) =>
+  invalid
+    ? "border-danger focus:ring-danger"
+    : "border-neutral-300 focus:ring-teal-700";
+
+// role="alert" so the message is spoken the moment it appears, and the icon
+// carries the meaning for anyone who cannot separate the red from the body
+// text (WCAG 1.4.1: colour is never the only signal).
+function FieldError({ id, message }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-small text-danger">
+      <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
+
 // /request — composition-map.md "3 · Request wizard". No Navbar/Footer (see
 // App.jsx): the diptych ink panel is this page's own chrome. Fully local
 // state, no backend — on submit, contact info goes to
@@ -73,15 +136,22 @@ const digitsOnly = (value) => value.replace(/\D/g, "");
 // this the primary entry point since cleaning is the only live category.
 export default function RequestWizard() {
   const [searchParams] = useSearchParams();
-  const cleaningPreset = searchParams.get("category") === "cleaning";
+  // Only an active category can be preset. A hand-typed ?category=plumbing
+  // must fall through to the picker rather than silently arming the wizard
+  // with a service Neatlyfy cannot deliver.
+  const presetCategory = categories.find(
+    (c) => c.slug === searchParams.get("category") && c.status === "active"
+  );
+  const cleaningPreset = presetCategory?.slug === "cleaning";
 
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [touched, setTouched] = useState({});
   const [form, setForm] = useState(() => ({
     name: "",
     phone: "",
-    categorySlug: cleaningPreset ? "cleaning" : "",
+    categorySlug: presetCategory?.slug || "",
     serviceSlugs: [],
     jobDescription: "",
     address: "",
@@ -93,9 +163,29 @@ export default function RequestWizard() {
   }));
   const [photos, setPhotos] = useState([]);
 
+  const stepRef = useRef(null);
+  const skipFocus = useRef(true);
+
+  // Move focus to the new step so keyboard and screen reader users land on the
+  // fresh content instead of on a button that no longer exists. Skipped on the
+  // first render so arriving at /request doesn't yank focus out of the page.
+  useEffect(() => {
+    if (skipFocus.current) {
+      skipFocus.current = false;
+      return;
+    }
+    stepRef.current?.focus();
+  }, [step, submitted]);
+
   const stepAnimationClass = direction >= 0 ? "wizard-step-forward" : "wizard-step-back";
 
   const update = (patch) => setForm((f) => ({ ...f, ...patch }));
+
+  const errorFor = (field) => FIELD_VALIDATORS[field](form);
+  // An error only surfaces once the user has left the field or pressed
+  // Continue, so the form never scolds someone mid-typing.
+  const visibleError = (field) => (touched[field] ? errorFor(field) : null);
+  const markTouched = (field) => setTouched((t) => ({ ...t, [field]: true }));
 
   const toggleService = (slug) =>
     setForm((f) => ({
@@ -105,19 +195,29 @@ export default function RequestWizard() {
         : [...f.serviceSlugs, slug],
     }));
 
-  const stepValid = {
-    1: form.name.trim().length > 0 && digitsOnly(form.phone).length >= 10,
-    2: Boolean(form.categorySlug),
-    3: form.address.trim().length > 2 && Boolean(form.neighborhood),
-    4: Boolean(form.timing) && (form.timing !== "specific-date" || Boolean(form.date)),
-    5: true,
-  };
+  // Returns the fields on this step that are currently invalid, in the order
+  // they appear on screen.
+  const failingFields = (targetStep) => STEP_FIELDS[targetStep].filter((field) => errorFor(field));
 
+  // "Continue" is never disabled. A disabled button with no explanation is a
+  // dead end: it cannot be focused, announces nothing, and gives the user no
+  // way to find out what is missing. Pressing it now reveals the errors and
+  // jumps to the first one instead.
   function goNext() {
-    if (!stepValid[step]) return;
+    const failing = failingFields(step);
+    if (failing.length > 0) {
+      setTouched((t) => ({
+        ...t,
+        ...Object.fromEntries(STEP_FIELDS[step].map((field) => [field, true])),
+      }));
+      const focusId = FIELD_FOCUS_ID[failing[0]];
+      if (focusId) document.getElementById(focusId)?.focus();
+      return;
+    }
+
     if (step === 1) {
-      // Saved as soon as Contact is confirmed, not deferred to final submit
-      // — /client can greet a visitor by name even if they abandon the
+      // Saved as soon as Contact is confirmed, not deferred to final submit,
+      // so /client can greet a visitor by name even if they abandon the
       // wizard before finishing.
       storage.set("contact", { name: form.name.trim(), phone: form.phone.trim() });
     }
@@ -134,6 +234,23 @@ export default function RequestWizard() {
   }
 
   function handleSubmit() {
+    // Re-check every step, not just this one. Reaching the review screen is
+    // not proof the earlier answers are still valid, and "Your request has
+    // been sent! A specialist will contact you within 2 hours" must never go
+    // out for a category that has no pros behind it.
+    const brokenStep = Object.keys(STEP_FIELDS)
+      .map(Number)
+      .find((s) => failingFields(s).length > 0);
+    if (brokenStep) {
+      setTouched((t) => ({
+        ...t,
+        ...Object.fromEntries(STEP_FIELDS[brokenStep].map((field) => [field, true])),
+      }));
+      setDirection(-1);
+      setStep(brokenStep);
+      return;
+    }
+
     const category = categories.find((c) => c.slug === form.categorySlug);
     const selectedServices = cleaningServices.filter((s) => form.serviceSlugs.includes(s.slug));
     const timing = TIMING_OPTIONS.find((t) => t.id === form.timing);
@@ -177,9 +294,20 @@ export default function RequestWizard() {
   };
 
   return (
-    <div className="flex min-h-[600px] max-h-screen flex-col overflow-auto md:flex-row">
+    // min-h-screen, not min-h-[600px]. Capping the diptych at 600px left the
+    // ink panel floating as a band with 300px of bare background under it on a
+    // 900px viewport (480px at 1080p) and broke the full-bleed composition.
+    // Scrolling belongs to the paper panel below, not to this wrapper.
+    <div className="flex min-h-screen flex-col md:flex-row">
+      <Seo
+        title="Request a service"
+        description="Tell us what you need done and a Neatlyfy specialist will get back to you."
+        path="/request"
+        noindex
+      />
+
       {/* Ink panel — collapses to an 88px top strip below md per responsive-spec.yaml */}
-      <aside className="relative flex h-[88px] max-h-screen shrink-0 items-center justify-center overflow-hidden bg-neutral-900 px-6 md:h-auto md:w-[34%] md:flex-col md:items-start md:justify-between md:px-10 md:py-10 lg:w-[38%]">
+      <aside className="relative flex h-[88px] shrink-0 items-center justify-center overflow-hidden bg-neutral-900 px-6 md:h-auto md:w-[34%] md:flex-col md:items-start md:justify-between md:px-10 md:py-10 lg:w-[38%]">
         <Link to="/" className="md:mb-10">
           <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto md:h-8" />
         </Link>
@@ -217,13 +345,22 @@ export default function RequestWizard() {
       </aside>
 
       {/* Paper panel */}
-      <main className="flex flex-1 flex-col bg-neutral-25">
+      <main className="flex flex-1 flex-col overflow-y-auto bg-neutral-25">
         <div className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-6 py-8 md:px-10 md:py-14">
+          {/* Announced on every step change. The only other aria-live region on
+              the page belongs to the toast host, so without this a screen
+              reader user hears nothing when the form advances. */}
+          <p aria-live="polite" className="sr-only">
+            {submitted
+              ? "Your request has been sent."
+              : `Step ${step} of ${STEPS.length}: ${STEPS[step - 1].label}`}
+          </p>
+
           <div className="flex items-center justify-end">
             <button
               type="button"
               onClick={openTawkChat}
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5 text-caption font-semibold text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-neutral-300 px-4 text-caption font-semibold text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
             >
               <MessageCircle size={14} />
               Talk to a Specialist
@@ -236,7 +373,7 @@ export default function RequestWizard() {
                   icon stepper is the only way to see where you are. */}
               <div className="mt-5 md:hidden">
                 <WizardStepper steps={STEPS} currentStep={step} />
-                <p className="mt-3 text-small text-neutral-500">
+                <p className="mt-3 text-small text-neutral-600">
                   Step {step} of {STEPS.length} · {STEPS[step - 1].label}
                 </p>
               </div>
@@ -248,7 +385,7 @@ export default function RequestWizard() {
                     style={{ width: `${(step / STEPS.length) * 100}%` }}
                   />
                 </div>
-                <span className="shrink-0 text-small text-neutral-500">
+                <span className="shrink-0 text-small text-neutral-600">
                   Step {step} of {STEPS.length}
                 </span>
               </div>
@@ -305,7 +442,7 @@ export default function RequestWizard() {
                 </div>
               </div>
             ) : (
-              <div key={step} className={stepAnimationClass}>
+              <div key={step} ref={stepRef} tabIndex={-1} className={`${stepAnimationClass} focus:outline-none`}>
                 {step === 1 && (
                   <div>
                     <h1 className="text-h2 text-neutral-900">Let&apos;s start with you.</h1>
@@ -323,9 +460,15 @@ export default function RequestWizard() {
                           type="text"
                           value={form.name}
                           onChange={(event) => update({ name: event.target.value })}
-                          placeholder="Jane Rivera"
-                          className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          onBlur={() => markTouched("name")}
+                          aria-invalid={visibleError("name") ? true : undefined}
+                          aria-describedby={visibleError("name") ? "contact-name-error" : undefined}
+                          placeholder="Ex: Jane Rivera"
+                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
+                            visibleError("name")
+                          )}`}
                         />
+                        <FieldError id="contact-name-error" message={visibleError("name")} />
                       </div>
 
                       <div>
@@ -337,9 +480,15 @@ export default function RequestWizard() {
                           type="tel"
                           value={form.phone}
                           onChange={(event) => update({ phone: event.target.value })}
-                          placeholder="+1 (305) 000-0000"
-                          className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          onBlur={() => markTouched("phone")}
+                          aria-invalid={visibleError("phone") ? true : undefined}
+                          aria-describedby={visibleError("phone") ? "contact-phone-error" : undefined}
+                          placeholder="Ex: (305) 555 0123"
+                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
+                            visibleError("phone")
+                          )}`}
                         />
+                        <FieldError id="contact-phone-error" message={visibleError("phone")} />
                       </div>
                     </div>
                   </div>
@@ -364,27 +513,70 @@ export default function RequestWizard() {
                     )}
 
                     {!cleaningPreset && (
-                      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        {categories.map((cat) => {
-                          const Icon = getCategoryIcon(cat.icon);
-                          const selected = form.categorySlug === cat.slug;
-                          return (
-                            <button
-                              key={cat.slug}
-                              type="button"
-                              onClick={() => update({ categorySlug: cat.slug, serviceSlugs: [] })}
-                              className={`flex min-h-tap flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-fast ${
-                                selected
-                                  ? "border-emphasis border-teal-400 bg-teal-50"
-                                  : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
-                              }`}
-                            >
-                              <Icon size={18} className={selected ? "text-teal-700" : "text-neutral-500"} />
-                              <span className="text-small font-medium text-neutral-900">{cat.name}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                      <>
+                        {/* Categories that aren't live are disabled, not hidden.
+                            Hiding them would leave someone hunting for
+                            "Plumbing"; showing them as selectable let the whole
+                            wizard finish and promised a specialist call for a
+                            trade with no pros behind it. Same SOON treatment as
+                            the /categories tabs. */}
+                        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                          {categories.map((cat) => {
+                            const Icon = getCategoryIcon(cat.icon);
+                            const selected = form.categorySlug === cat.slug;
+                            const isSoon = cat.status !== "active";
+                            return (
+                              <button
+                                key={cat.slug}
+                                type="button"
+                                disabled={isSoon}
+                                onClick={() => {
+                                  update({ categorySlug: cat.slug, serviceSlugs: [] });
+                                  markTouched("categorySlug");
+                                }}
+                                className={`flex min-h-tap flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-fast ${
+                                  isSoon
+                                    ? "cursor-not-allowed border-neutral-200 bg-neutral-50"
+                                    : selected
+                                      ? "border-emphasis border-teal-400 bg-teal-50"
+                                      : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
+                                }`}
+                              >
+                                <Icon
+                                  size={18}
+                                  className={
+                                    isSoon ? "text-neutral-400" : selected ? "text-teal-700" : "text-neutral-500"
+                                  }
+                                />
+                                <span className="flex flex-wrap items-center gap-1.5">
+                                  <span
+                                    className={`text-small font-medium ${
+                                      isSoon ? "text-neutral-500" : "text-neutral-900"
+                                    }`}
+                                  >
+                                    {cat.name}
+                                  </span>
+                                  {isSoon && (
+                                    <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-600">
+                                      Soon
+                                    </span>
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <p className="mt-3 text-small text-neutral-600">
+                          Cleaning is the only category live in Miami today.{" "}
+                          <Link to="/categories" className="font-semibold text-teal-700 hover:underline">
+                            See what&apos;s opening next
+                          </Link>
+                          .
+                        </p>
+
+                        <FieldError id="category-error" message={visibleError("categorySlug")} />
+                      </>
                     )}
 
                     {form.categorySlug === "cleaning" && (
@@ -445,17 +637,25 @@ export default function RequestWizard() {
                         <label htmlFor="address" className="text-small font-medium text-neutral-700">
                           Street address
                         </label>
-                        <div className="mt-2 flex h-tap items-center gap-2 rounded-md border border-neutral-300 bg-neutral-0 px-4 focus-within:ring-2 focus-within:ring-teal-700">
+                        <div
+                          className={`mt-2 flex h-tap items-center gap-2 rounded-md border bg-neutral-0 px-4 focus-within:ring-2 ${inputStateClasses(
+                            visibleError("address")
+                          )}`}
+                        >
                           <MapPin size={18} className="shrink-0 text-neutral-500" />
                           <input
                             id="address"
                             type="text"
                             value={form.address}
                             onChange={(event) => update({ address: event.target.value })}
-                            placeholder="123 SW 8th St"
-                            className="h-full w-full bg-transparent text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
+                            onBlur={() => markTouched("address")}
+                            aria-invalid={visibleError("address") ? true : undefined}
+                            aria-describedby={visibleError("address") ? "address-error" : undefined}
+                            placeholder="Ex: 123 SW 8th St"
+                            className="h-full w-full bg-transparent text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none"
                           />
                         </div>
+                        <FieldError id="address-error" message={visibleError("address")} />
                       </div>
 
                       <div>
@@ -465,8 +665,16 @@ export default function RequestWizard() {
                         <select
                           id="neighborhood"
                           value={form.neighborhood}
-                          onChange={(event) => update({ neighborhood: event.target.value })}
-                          className="mt-2 h-tap w-full rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          onChange={(event) => {
+                            update({ neighborhood: event.target.value });
+                            markTouched("neighborhood");
+                          }}
+                          onBlur={() => markTouched("neighborhood")}
+                          aria-invalid={visibleError("neighborhood") ? true : undefined}
+                          aria-describedby={visibleError("neighborhood") ? "neighborhood-error" : undefined}
+                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
+                            visibleError("neighborhood")
+                          )}`}
                         >
                           <option value="">Select a neighborhood</option>
                           {NEIGHBORHOODS.map((n) => (
@@ -475,7 +683,8 @@ export default function RequestWizard() {
                             </option>
                           ))}
                         </select>
-                        <p className="mt-2 text-caption text-neutral-500">Neatlyfy currently serves Miami, FL.</p>
+                        <FieldError id="neighborhood-error" message={visibleError("neighborhood")} />
+                        <p className="mt-2 text-caption text-neutral-600">Neatlyfy currently serves Miami, FL.</p>
                       </div>
 
                       <div>
@@ -509,7 +718,10 @@ export default function RequestWizard() {
                           <button
                             key={id}
                             type="button"
-                            onClick={() => update({ timing: id })}
+                            onClick={() => {
+                              update({ timing: id });
+                              markTouched("timing");
+                            }}
                             className={`flex w-full min-h-[76px] items-center gap-4 rounded-md border p-4 text-left transition-colors duration-fast ${
                               selected
                                 ? "border-emphasis border-teal-400 bg-teal-50"
@@ -548,10 +760,18 @@ export default function RequestWizard() {
                             min={new Date().toISOString().slice(0, 10)}
                             value={form.date}
                             onChange={(event) => update({ date: event.target.value })}
-                            className="mt-2 h-tap w-full max-w-xs rounded-md border border-neutral-300 bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                            onBlur={() => markTouched("date")}
+                            aria-invalid={visibleError("date") ? true : undefined}
+                            aria-describedby={visibleError("date") ? "request-date-error" : undefined}
+                            className={`mt-2 h-tap w-full max-w-xs rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
+                              visibleError("date")
+                            )}`}
                           />
+                          <FieldError id="request-date-error" message={visibleError("date")} />
                         </div>
                       )}
+
+                      <FieldError id="timing-error" message={visibleError("timing")} />
                     </div>
                   </div>
                 )}
@@ -660,21 +880,28 @@ export default function RequestWizard() {
             )}
           </div>
 
+          {/* pr-20 below md keeps the primary action clear of the floating chat
+              launcher, which used to cover 46% of this button and swallow the
+              tap aimed at it. */}
           {!submitted && (
-            <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between border-t border-neutral-200 bg-neutral-25/95 px-6 py-4 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+            <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between gap-4 border-t border-neutral-200 bg-neutral-25/95 px-6 py-4 pr-20 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
               {step > 1 ? (
-                <button type="button" onClick={goBack} className="text-body font-semibold text-teal-700 hover:underline">
+                <button
+                  type="button"
+                  onClick={goBack}
+                  className="inline-flex h-11 items-center text-body font-semibold text-teal-700 hover:underline"
+                >
                   Back
                 </button>
               ) : (
                 <span />
               )}
               {step < STEPS.length ? (
-                <Button onClick={goNext} disabled={!stepValid[step]} className="w-auto">
+                <Button onClick={goNext} className="w-auto">
                   Continue
                 </Button>
               ) : (
-                <Button onClick={handleSubmit} disabled={!stepValid[STEPS.length]} className="w-auto">
+                <Button onClick={handleSubmit} className="w-auto">
                   Send to our team
                 </Button>
               )}
