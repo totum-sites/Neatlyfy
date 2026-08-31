@@ -22,8 +22,12 @@ const Button = forwardRef(function Button(
   { as: Component = "button", variant = "primary", size = "md", className = "", type, children, ...props },
   ref
 ) {
+  // `disabled:opacity-50` used to halve the whole button against the page,
+  // which measured 1.49:1 between label and fill — an unreadable smear rather
+  // than a button that reads as "off". An explicit disabled palette keeps it
+  // obviously inactive while staying legible (neutral-700 on neutral-200).
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-fast disabled:cursor-not-allowed disabled:border-neutral-200 disabled:bg-neutral-200 disabled:text-neutral-700 disabled:hover:bg-neutral-200";
   const variantClasses = VARIANTS[variant] || VARIANTS.primary;
   const sizeClasses = variant === "link" ? "h-auto px-0 text-body" : SIZES[size] || SIZES.md;
   const resolvedType = Component === "button" ? type || "button" : type;

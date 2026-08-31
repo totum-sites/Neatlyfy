@@ -88,6 +88,7 @@ const ROUTES_WITH_OWN_SEO = [
   "/pro",
   "/login",
   "/client",
+  "/request",
 ];
 
 function DefaultSeo() {
