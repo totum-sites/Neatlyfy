@@ -11,9 +11,13 @@ import {
   X,
   CheckCircle2,
   MessageCircle,
+  User,
+  Sparkles,
+  ClipboardCheck,
 } from "lucide-react";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import { WizardStepper } from "../components/ui/wizard-stepper";
 import { categories } from "../data/categories";
 import { cleaningServices } from "../data/cleaningServices";
 import { getCategoryIcon, getCleaningServiceIcon } from "../lib/icons";
@@ -34,12 +38,23 @@ const TIMING_OPTIONS = [
 ];
 
 const STEPS = [
-  { key: "contact", label: "Contact" },
-  { key: "service", label: "Service" },
-  { key: "location", label: "Location" },
-  { key: "timing", label: "Timing" },
-  { key: "details", label: "Details" },
+  { key: "contact", label: "Contact", Icon: User },
+  { key: "service", label: "Service", Icon: Sparkles },
+  { key: "location", label: "Location", Icon: MapPin },
+  { key: "timing", label: "Timing", Icon: CalendarClock },
+  { key: "details", label: "Details", Icon: ClipboardCheck },
 ];
+
+// Steps slide in from the side you came from. Deliberately a short offset
+// rather than a full-width translate: the panel isn't a clipping viewport, so
+// animating across 100% would push a horizontal scrollbar onto the page mid
+// transition. 280ms matches the `duration-base` design token.
+//
+// Enter-only, in CSS (see .wizard-step-* in index.css). Two reasons it isn't
+// framer-motion like the nav: a JS animation parks the element on opacity 0
+// until the frameloop runs, so anything that stalls rAF leaves the step
+// invisible — and the global prefers-reduced-motion rule in index.css only
+// reaches CSS animations. Remounting on `key={step}` is what replays it.
 
 // Strips everything but digits so "+1 (305) 000-0000" and "3050000000" count
 // the same way when checking for a real phone number.
@@ -61,6 +76,7 @@ export default function RequestWizard() {
   const cleaningPreset = searchParams.get("category") === "cleaning";
 
   const [step, setStep] = useState(1);
+  const [direction, setDirection] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState(() => ({
     name: "",
@@ -76,6 +92,8 @@ export default function RequestWizard() {
     notes: "",
   }));
   const [photos, setPhotos] = useState([]);
+
+  const stepAnimationClass = direction >= 0 ? "wizard-step-forward" : "wizard-step-back";
 
   const update = (patch) => setForm((f) => ({ ...f, ...patch }));
 
@@ -103,10 +121,16 @@ export default function RequestWizard() {
       // wizard before finishing.
       storage.set("contact", { name: form.name.trim(), phone: form.phone.trim() });
     }
-    if (step < STEPS.length) setStep(step + 1);
+    if (step < STEPS.length) {
+      setDirection(1);
+      setStep(step + 1);
+    }
   }
   function goBack() {
-    if (step > 1) setStep(step - 1);
+    if (step > 1) {
+      setDirection(-1);
+      setStep(step - 1);
+    }
   }
 
   function handleSubmit() {
@@ -164,10 +188,11 @@ export default function RequestWizard() {
           {STEPS.map((s, i) => {
             const num = i + 1;
             const state = num < step || submitted ? "done" : num === step ? "current" : "pending";
+            const StepIcon = s.Icon;
             return (
               <li key={s.key} className="flex items-start gap-3">
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-caption ${
+                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-base ${
                     state === "done"
                       ? "border-teal-400 bg-teal-400 text-neutral-900"
                       : state === "current"
@@ -175,7 +200,7 @@ export default function RequestWizard() {
                         : "border-neutral-700 text-neutral-500"
                   }`}
                 >
-                  {state === "done" ? <Check size={14} /> : num}
+                  {state === "done" ? <Check size={16} /> : <StepIcon size={16} />}
                 </span>
                 <div>
                   <p className={`text-body font-medium ${state === "pending" ? "text-neutral-500" : "text-neutral-0"}`}>
@@ -206,20 +231,31 @@ export default function RequestWizard() {
           </div>
 
           {!submitted && (
-            <div className="mt-4 flex items-center gap-3">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200">
-                <div
-                  className="h-full rounded-full bg-teal-600 transition-all duration-base"
-                  style={{ width: `${(step / STEPS.length) * 100}%` }}
-                />
+            <>
+              {/* Below md the ink panel's labelled rail is hidden, so the
+                  icon stepper is the only way to see where you are. */}
+              <div className="mt-5 md:hidden">
+                <WizardStepper steps={STEPS} currentStep={step} />
+                <p className="mt-3 text-small text-neutral-500">
+                  Step {step} of {STEPS.length} · {STEPS[step - 1].label}
+                </p>
               </div>
-              <span className="shrink-0 text-small text-neutral-500">
-                Step {step} of {STEPS.length}
-              </span>
-            </div>
+
+              <div className="mt-4 hidden items-center gap-3 md:flex">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200">
+                  <div
+                    className="h-full rounded-full bg-teal-600 transition-all duration-base"
+                    style={{ width: `${(step / STEPS.length) * 100}%` }}
+                  />
+                </div>
+                <span className="shrink-0 text-small text-neutral-500">
+                  Step {step} of {STEPS.length}
+                </span>
+              </div>
+            </>
           )}
 
-          <div className="mt-8 flex-1">
+          <div className="mt-8 flex-1 overflow-x-hidden">
             {submitted ? (
               <div className="flex flex-col items-center py-8 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-teal-700">
@@ -269,7 +305,7 @@ export default function RequestWizard() {
                 </div>
               </div>
             ) : (
-              <>
+              <div key={step} className={stepAnimationClass}>
                 {step === 1 && (
                   <div>
                     <h1 className="text-h2 text-neutral-900">Let&apos;s start with you.</h1>
@@ -620,7 +656,7 @@ export default function RequestWizard() {
                     </div>
                   </div>
                 )}
-              </>
+              </div>
             )}
           </div>
 
