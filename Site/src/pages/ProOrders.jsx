@@ -34,7 +34,7 @@ export default function ProOrders() {
     <Container className="py-section-md">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
           <h1 className="mt-3 text-h2 text-neutral-900">Orders</h1>
         </div>
         <Button as={Link} to="/pro/orders/new">
@@ -54,8 +54,8 @@ export default function ProOrders() {
             onClick={() => setFilter(f)}
             className={`shrink-0 rounded-full border px-4 py-2 text-small font-semibold transition-colors duration-instant ${
               filter === f
-                ? "border-teal-700 bg-teal-50 text-teal-700"
-                : "border-neutral-200 text-neutral-600 hover:border-neutral-300"
+                ? "border-brand-700 bg-brand-50 text-brand-700"
+                : "border-hairline text-neutral-600 hover:border-hairline-strong"
             }`}
           >
             {f === "all" ? "All" : STATUS_LABELS[f]}
@@ -72,9 +72,9 @@ export default function ProOrders() {
         </Card>
       ) : (
         <>
-          <div className="mt-6 hidden overflow-x-auto rounded-lg border border-neutral-200 md:block">
+          <div className="mt-6 hidden overflow-x-auto rounded-lg border border-hairline md:block">
             <table className="w-full text-left text-small">
-              <thead className="bg-neutral-50 text-caption uppercase tracking-widest text-neutral-500">
+              <thead className="bg-neutral-50 font-mono text-eyebrow uppercase text-neutral-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Customer</th>
                   <th className="px-4 py-3 font-semibold">Service</th>
@@ -84,7 +84,7 @@ export default function ProOrders() {
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 bg-neutral-0">
+              <tbody className="divide-y divide-hairline bg-neutral-0">
                 {visible.map((order) => (
                   <tr key={order.id} className="hover:bg-neutral-50">
                     <td className="px-4 py-3 font-semibold text-neutral-900">{order.customerName}</td>
@@ -95,7 +95,7 @@ export default function ProOrders() {
                       <StatusBadge status={order.status} />
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <Link to={`/pro/orders/${order.id}`} className="font-semibold text-teal-700 hover:underline">
+                      <Link to={`/pro/orders/${order.id}`} className="font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
                         View
                       </Link>
                     </td>

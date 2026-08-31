@@ -57,6 +57,15 @@ function buildMonthlySeries(orders) {
   });
 }
 
+// Cores do grafico. O recharts recebe cor por prop, entao estes valores NAO
+// sao alcancados pela troca de tokens do Tailwind — ao mexer em
+// spec/design-tokens.json, atualize aqui tambem.
+//   bar   verde assinatura: uso 100% grafico, que e para o que ele serve
+//   line  ink: distingue a linha das barras por MATIZ, nao so por luminancia
+//   tick  neutral-600, 7.81:1 sobre branco
+//   label neutral-700, 12.63:1 — rotulo de legenda e de tooltip
+const CHART = { grid: "#e5e5e5", tick: "#525252", label: "#333333", bar: "#18E299", line: "#0d0d0d" };
+
 export default function ProDashboard() {
   const leads = get("leads", []);
   const orders = get("orders", []);
@@ -100,7 +109,7 @@ export default function ProDashboard() {
         noindex
       />
 
-      <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
+      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-h2 text-neutral-900">Welcome back, {CURRENT_PRO?.name.split(" ")[0] || "Pro"}</h1>
@@ -142,11 +151,11 @@ export default function ProDashboard() {
         <div className="mt-6 h-72">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-              <CartesianGrid stroke="#E2E7E6" vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#5C6B6E" }} axisLine={{ stroke: "#E2E7E6" }} tickLine={false} />
+              <CartesianGrid stroke={CHART.grid} vertical={false} />
+              <XAxis dataKey="label" tick={{ fontSize: 12, fill: CHART.tick }} axisLine={{ stroke: CHART.grid }} tickLine={false} />
               <YAxis
                 yAxisId="revenue"
-                tick={{ fontSize: 12, fill: "#5C6B6E" }}
+                tick={{ fontSize: 12, fill: CHART.tick }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) => `$${v}`}
@@ -155,22 +164,27 @@ export default function ProDashboard() {
                 yAxisId="orders"
                 orientation="right"
                 allowDecimals={false}
-                tick={{ fontSize: 12, fill: "#5C6B6E" }}
+                tick={{ fontSize: 12, fill: CHART.tick }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
                 formatter={(value, name) => [name === "Revenue" ? formatCurrency(value) : value, name]}
-                contentStyle={{ borderRadius: 8, borderColor: "#E2E7E6", fontSize: 13 }}
+                contentStyle={{ borderRadius: 8, borderColor: CHART.grid, fontSize: 13 }}
+                itemStyle={{ color: CHART.label }}
+                labelStyle={{ color: CHART.label }}
               />
-              <Legend wrapperStyle={{ fontSize: 13 }} />
-              <Bar yAxisId="revenue" dataKey="revenue" name="Revenue" fill="#88DCD4" radius={[4, 4, 0, 0]} />
+              {/* O recharts pinta o rotulo da legenda com a cor da SERIE. Com a serie no
+                  verde assinatura o rotulo cairia para 1.70:1. O formatter separa as
+                  duas coisas: o quadradinho continua verde, o texto fica legivel. */}
+              <Legend wrapperStyle={{ fontSize: 13 }} formatter={(value) => <span style={{ color: CHART.label }}>{value}</span>} />
+              <Bar yAxisId="revenue" dataKey="revenue" name="Revenue" fill={CHART.bar} radius={[4, 4, 0, 0]} />
               <Line
                 yAxisId="orders"
                 type="monotone"
                 dataKey="orders"
                 name="Orders"
-                stroke="#057267"
+                stroke={CHART.line}
                 strokeWidth={2}
                 dot={{ r: 3 }}
               />
@@ -185,7 +199,7 @@ export default function ProDashboard() {
             <h2 className="text-h4 text-neutral-900">Recent leads</h2>
             <Link
               to="/pro/leads"
-              className="inline-flex items-center gap-1 text-small font-semibold text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               View all <ArrowRight size={14} />
             </Link>
@@ -193,7 +207,7 @@ export default function ProDashboard() {
           {recentLeads.length === 0 ? (
             <p className="mt-4 text-small text-neutral-600">No leads yet.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-neutral-200">
+            <ul className="mt-4 divide-y divide-hairline">
               {recentLeads.map((lead) => (
                 <li key={lead.id} className="flex items-center justify-between gap-3 py-3 text-small">
                   <span className="min-w-0 truncate text-neutral-900">
@@ -211,7 +225,7 @@ export default function ProDashboard() {
             <h2 className="text-h4 text-neutral-900">Upcoming orders</h2>
             <Link
               to="/pro/orders"
-              className="inline-flex items-center gap-1 text-small font-semibold text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               View all <ArrowRight size={14} />
             </Link>
@@ -219,7 +233,7 @@ export default function ProDashboard() {
           {upcomingOrders.length === 0 ? (
             <p className="mt-4 text-small text-neutral-600">No orders yet.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-neutral-200">
+            <ul className="mt-4 divide-y divide-hairline">
               {upcomingOrders.map((order) => (
                 <li key={order.id} className="flex items-center justify-between gap-3 py-3 text-small">
                   <span className="min-w-0 truncate text-neutral-900">

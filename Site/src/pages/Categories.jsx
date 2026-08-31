@@ -58,7 +58,7 @@ export default function Categories() {
               </p>
             </div>
 
-            <div className="flex h-tap w-full items-center gap-2 rounded-md border border-neutral-300 bg-neutral-0 px-4 md:w-72">
+            <div className="flex h-tap w-full items-center gap-2 rounded-full border border-hairline-strong bg-neutral-0 px-4 md:w-72">
               <Search size={18} className="shrink-0 text-neutral-500" />
               <label htmlFor="category-search" className="sr-only">
                 Search a service
@@ -80,7 +80,7 @@ export default function Categories() {
               "soon" tab is a disabled pill with a SOON badge instead of a
               link, since there's nowhere real to send it yet. */}
           <div className="scroll-row mt-6">
-            <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-teal-400 bg-teal-50 px-4 text-small font-semibold text-teal-700">
+            <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-brand-400 bg-brand-50 px-4 text-small font-semibold text-brand-700">
               All
             </span>
             {categories.map((cat) =>
@@ -88,7 +88,7 @@ export default function Categories() {
                 <Link
                   key={cat.slug}
                   to={`/categories/${cat.slug}`}
-                  className="inline-flex h-10 shrink-0 items-center rounded-full border border-neutral-300 px-4 text-small font-medium text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
+                  className="inline-flex h-10 shrink-0 items-center rounded-full border border-hairline-strong px-4 text-small font-medium text-neutral-700 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-900"
                 >
                   {cat.name}
                 </Link>
@@ -96,10 +96,10 @@ export default function Categories() {
                 <span
                   key={cat.slug}
                   aria-disabled="true"
-                  className="inline-flex h-10 shrink-0 cursor-default items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-4 text-small font-medium text-neutral-400"
+                  className="inline-flex h-10 shrink-0 cursor-default items-center gap-1.5 rounded-full border border-hairline bg-neutral-50 px-4 text-small font-medium text-neutral-400"
                 >
                   {cat.name}
-                  <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                  <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
                     Soon
                   </span>
                 </span>
@@ -119,7 +119,7 @@ export default function Categories() {
               />
               <div className="absolute inset-0 bg-scrim-tile" aria-hidden="true" />
               <div className="relative flex h-full flex-col justify-end p-6">
-                <span className="inline-flex w-fit items-center rounded-sm bg-teal-400 px-2 py-1 text-caption text-neutral-900">
+                <span className="inline-flex w-fit items-center rounded-sm bg-brand-400 px-2 py-1 text-caption text-neutral-900">
                   Live now
                 </span>
                 <h2 className="mt-3 text-h3 text-neutral-0">Cleaning</h2>
@@ -138,7 +138,7 @@ export default function Categories() {
                   <Link
                     key={cat.slug}
                     to={`/categories/${cat.slug}`}
-                    className="flex min-h-[112px] flex-col justify-between rounded-lg border border-neutral-200 bg-neutral-0 p-5 transition-colors duration-fast hover:border-teal-400"
+                    className="flex min-h-[112px] flex-col justify-between rounded-lg border border-hairline bg-neutral-0 p-5 transition-colors duration-fast hover:border-brand-400"
                   >
                     <Icon size={20} className="text-neutral-500" />
                     <div className="mt-4">

@@ -130,12 +130,12 @@ export default function Home() {
 
             <form
               onSubmit={handleSearch}
-              className="mt-8 flex w-full max-w-xl flex-col gap-2 md:flex-row md:items-center md:gap-1.5 md:rounded-md md:bg-neutral-0 md:p-1.5 md:shadow-md"
+              className="mt-8 flex w-full max-w-xl flex-col gap-2 md:flex-row md:items-center md:gap-1.5 md:rounded-full md:bg-neutral-0 md:p-1.5 md:shadow-md"
             >
               <label htmlFor="hero-search" className="sr-only">
                 What do you need done?
               </label>
-              <div className="flex h-tap items-center gap-2 rounded-md bg-neutral-0 px-4 shadow-md md:h-11 md:flex-1 md:rounded-sm md:shadow-none">
+              <div className="flex h-tap items-center gap-2 rounded-full bg-neutral-0 px-4 shadow-md md:h-11 md:flex-1 md:rounded-full md:shadow-none">
                 <Search size={20} className="shrink-0 text-neutral-500" />
                 <input
                   id="hero-search"
@@ -178,11 +178,11 @@ export default function Home() {
       </section>
 
       {/* TrustStrip — honest structural claims only, no invented aggregate stats (CI-01) */}
-      <section className="border-y border-neutral-200 bg-neutral-0 py-section-sm">
-        <Container className="grid gap-6 divide-y divide-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="border-y border-hairline bg-neutral-0 py-section-sm">
+        <Container className="grid gap-6 divide-y divide-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {TRUST_ITEMS.map(({ Icon, label }) => (
             <div key={label} className="flex items-center gap-3 pt-6 first:pt-0 sm:justify-center sm:px-6 sm:pt-0">
-              <Icon size={20} className="shrink-0 text-teal-400" />
+              <Icon size={20} className="shrink-0 text-brand-400" />
               <span className="text-body text-neutral-700">{label}</span>
             </div>
           ))}
@@ -196,10 +196,10 @@ export default function Home() {
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
             {HOW_IT_WORKS.map(({ Icon, step, title, text }) => (
               <div key={step}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <Icon size={22} />
                 </div>
-                <p className="mt-4 text-eyebrow uppercase tracking-widest text-teal-700">Step {step}</p>
+                <p className="mt-4 font-mono text-eyebrow uppercase text-neutral-500">Step {step}</p>
                 <h3 className="mt-1 text-h4 text-neutral-900">{title}</h3>
                 <p className="mt-2 text-body text-neutral-700">{text}</p>
               </div>
@@ -213,12 +213,12 @@ export default function Home() {
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-eyebrow uppercase tracking-widest text-teal-700">Categories</p>
+              <p className="font-mono text-eyebrow uppercase text-neutral-500">Categories</p>
               <h2 className="mt-2 text-h2 text-neutral-900">One place for every home service.</h2>
             </div>
             <Link
               to="/categories"
-              className="inline-flex items-center gap-1 text-body font-semibold text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all {categories.length} categories
               <ArrowRight size={16} />
@@ -236,7 +236,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-scrim-tile" aria-hidden="true" />
             <div className="relative flex h-full flex-col justify-end p-6">
-              <span className="inline-flex w-fit items-center rounded-sm bg-teal-400 px-2 py-1 text-caption text-neutral-900">
+              <span className="inline-flex w-fit items-center rounded-sm bg-brand-400 px-2 py-1 text-caption text-neutral-900">
                 Live now
               </span>
               <h3 className="mt-3 text-h3 text-neutral-0">Cleaning</h3>
@@ -251,7 +251,7 @@ export default function Home() {
                 <Link
                   key={cat.slug}
                   to={`/categories/${cat.slug}`}
-                  className="flex min-h-[112px] flex-col justify-between rounded-lg border border-neutral-200 bg-neutral-0 p-5 transition-colors duration-fast hover:border-teal-400"
+                  className="flex min-h-[112px] flex-col justify-between rounded-lg border border-hairline bg-neutral-0 p-5 transition-colors duration-fast hover:border-brand-400"
                 >
                   <Icon size={20} className="text-neutral-500" />
                   <div className="mt-4">
@@ -270,12 +270,12 @@ export default function Home() {
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-eyebrow uppercase tracking-widest text-teal-700">Cleaning</p>
+              <p className="font-mono text-eyebrow uppercase text-neutral-500">Cleaning</p>
               <h2 className="mt-2 text-h2 text-neutral-900">14 ways we keep your place spotless.</h2>
             </div>
             <Link
               to="/categories/cleaning"
-              className="inline-flex items-center gap-1 text-body font-semibold text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               View all cleaning services
               <ArrowRight size={16} />
@@ -287,7 +287,7 @@ export default function Home() {
               const Icon = getCleaningServiceIcon(service.slug);
               return (
                 <Card key={service.slug} className="flex flex-col gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                     <Icon size={20} />
                   </div>
                   <div>
@@ -311,12 +311,12 @@ export default function Home() {
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-eyebrow uppercase tracking-widest text-teal-700">Building our community</p>
+              <p className="font-mono text-eyebrow uppercase text-neutral-500">Building our community</p>
               <h2 className="mt-2 text-h2 text-neutral-900">Meet a few of our cleaning pros.</h2>
             </div>
             <Link
               to="/pros"
-              className="inline-flex items-center gap-1 text-body font-semibold text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
             >
               See all pros
               <ArrowRight size={16} />
@@ -351,7 +351,7 @@ export default function Home() {
       <section className="bg-neutral-900 py-section-md">
         <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <p className="text-eyebrow uppercase tracking-widest text-teal-400">For pros</p>
+            <p className="font-mono text-eyebrow uppercase text-muted-inverse">For pros</p>
             <h2 className="mt-2 text-h2 text-neutral-0">Are you a cleaning pro? Work is waiting.</h2>
             <p className="mt-3 text-bodyLarge text-neutral-0/80">
               Set your trades, set your weekly budget, and get matched with real jobs near you. No subscription, no

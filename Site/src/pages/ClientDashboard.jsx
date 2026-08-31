@@ -45,10 +45,10 @@ export default function ClientDashboard() {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">My projects</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">My projects</p>
           <h1 className="mt-1 text-h2 text-neutral-900">Hi, {firstName}</h1>
         </div>
-        <Link to="/" className="text-small font-semibold text-teal-700 hover:underline">
+        <Link to="/" className="text-small font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
           Sign out
         </Link>
       </div>
@@ -81,7 +81,7 @@ export default function ClientDashboard() {
         </Card>
       ) : (
         <Card className="mt-8 flex flex-col items-start gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+          <div className="flex h-12 w-12 items-center justify-center rounded-md bg-brand-50 text-brand-700">
             <Sparkles size={22} />
           </div>
           <h2 className="text-h4 text-neutral-900">Get quotes faster</h2>
@@ -116,12 +116,12 @@ export default function ClientDashboard() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+      <section className="mt-10 rounded-lg border border-hairline bg-neutral-50 p-6">
         <h2 className="text-h4 text-neutral-900">How it works</h2>
         <div className="mt-4 grid gap-6 sm:grid-cols-3">
           {HOW_IT_WORKS.map(({ Icon, step, title }) => (
             <div key={step} className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                 <Icon size={18} />
               </div>
               <p className="text-small font-medium text-neutral-900">{title}</p>
@@ -130,7 +130,7 @@ export default function ClientDashboard() {
         </div>
         <Link
           to="/about"
-          className="mt-4 inline-flex items-center gap-1 text-small font-semibold text-teal-700 hover:underline"
+          className="mt-4 inline-flex items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
         >
           Learn more
         </Link>

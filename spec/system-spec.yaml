@@ -1,3 +1,27 @@
+# ===========================================================================
+# AVISO DE VERSAO — LER ANTES DE USAR ESTE ARQUIVO
+#
+# A camada de UI descrita aqui (cores teal, Montserrat, radius 8px em botao,
+# focus ring teal-700, regras de botao/chip/card) foi SUBSTITUIDA em
+# 2026-08-30 pelo sistema Mintlify-inspired. A fonte de verdade dos tokens
+# passou a ser spec/design-tokens.json v2.0.0 — e so ela.
+#
+# O que neste arquivo CONTINUA valendo:
+#   - autoridade, escopo e metodo
+#   - identidade de MARCA: anatomia do logo, wordmark minusculo, "sem azul"
+#   - estrutura de navegacao, rotas, anatomia dos componentes e dos fluxos
+#   - regras de conteudo e de dado (CI-01: zero dado inventado)
+#
+# O que NAO vale mais — consulte design-tokens.json v2:
+#   - qualquer valor de cor, incluindo toda mencao a teal-*
+#   - familia e escala tipografica (era Montserrat, agora Inter + Geist Mono)
+#   - radius (botao e input agora sao pill 9999px), sombra, borda
+#
+# CONFLITO EM ABERTO: o logo oficial e teal #08A696 (medido do vetor) e o
+# sistema novo e verde #18E299. Sao matizes diferentes — 174 contra 158. O
+# codigo nao recolore o logo; essa decisao e do dono da marca.
+# ===========================================================================
+
 ID: neatlyfy-system-spec
 version: 1.0.0
 date: 2026-08-01

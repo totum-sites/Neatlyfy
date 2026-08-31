@@ -3,11 +3,11 @@
 // collide, so one map + one component covers ProInbox, ProOrders, and
 // OrderDetail.
 const STYLES = {
-  new: "bg-teal-50 text-teal-700",
+  new: "bg-brand-50 text-brand-700",
   contacted: "bg-warning/10 text-warning",
   won: "bg-success/10 text-success",
   lost: "bg-neutral-100 text-neutral-600",
-  scheduled: "bg-teal-50 text-teal-700",
+  scheduled: "bg-brand-50 text-brand-700",
   in_progress: "bg-warning/10 text-warning",
   completed: "bg-success/10 text-success",
   cancelled: "bg-danger/10 text-danger",

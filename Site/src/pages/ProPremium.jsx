@@ -45,7 +45,7 @@ function handleUpgradeClick() {
 export default function ProPremium() {
   return (
     <Container className="py-section-md">
-      <p className="text-eyebrow uppercase tracking-widest text-teal-700">Pro workspace</p>
+      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">Premium</h1>
       <p className="mt-2 max-w-prose68 text-body text-neutral-600">
         Stand out in a market where every quote is a real cost. Premium doesn't change the pay-per-lead model. It
@@ -62,7 +62,7 @@ export default function ProPremium() {
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {BENEFITS.map(({ icon: Icon, title, desc }) => (
               <Card key={title} className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <div>
@@ -75,17 +75,17 @@ export default function ProPremium() {
         </div>
 
         <Card className="h-fit bg-neutral-900 text-neutral-0">
-          <p className="text-eyebrow uppercase tracking-widest text-teal-400">Premium plan</p>
+          <p className="font-mono text-eyebrow uppercase text-muted-inverse">Premium plan</p>
           <p className="mt-4 flex items-baseline gap-1">
             <span className="text-display text-neutral-0">$29</span>
             <span className="text-body text-neutral-300">/month</span>
           </p>
-          <p className="mt-2 text-small text-neutral-400">Cancel anytime. Lead credits are still billed per quote.</p>
+          <p className="mt-2 text-small text-muted-inverse">Cancel anytime. Lead credits are still billed per quote.</p>
 
           <ul className="mt-6 space-y-3 text-small text-neutral-200">
             {PLAN_FEATURES.map((f) => (
               <li key={f} className="flex items-center gap-2">
-                <Check size={16} className="shrink-0 text-teal-400" aria-hidden="true" /> {f}
+                <Check size={16} className="shrink-0 text-brand-400" aria-hidden="true" /> {f}
               </li>
             ))}
           </ul>
@@ -93,7 +93,7 @@ export default function ProPremium() {
           <Button onClick={handleUpgradeClick} className="mt-6 w-full">
             Upgrade to Premium
           </Button>
-          <p className="mt-3 text-caption text-neutral-500">Pricing shown is illustrative for this preview.</p>
+          <p className="mt-3 text-caption text-muted-inverse">Pricing shown is illustrative for this preview.</p>
         </Card>
       </div>
     </Container>

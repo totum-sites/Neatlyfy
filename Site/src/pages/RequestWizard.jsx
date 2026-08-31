@@ -108,7 +108,7 @@ const FIELD_FOCUS_ID = {
 const inputStateClasses = (invalid) =>
   invalid
     ? "border-danger focus:ring-danger"
-    : "border-neutral-300 focus:ring-teal-700";
+    : "border-hairline-strong focus:ring-brand-700";
 
 // role="alert" so the message is spoken the moment it appears, and the icon
 // carries the meaning for anyone who cannot separate the red from the body
@@ -322,26 +322,26 @@ export default function RequestWizard() {
                 <span
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-base ${
                     state === "done"
-                      ? "border-teal-400 bg-teal-400 text-neutral-900"
+                      ? "border-brand-400 bg-brand-400 text-neutral-900"
                       : state === "current"
-                        ? "border-teal-400 text-teal-400"
-                        : "border-neutral-700 text-neutral-500"
+                        ? "border-brand-400 text-brand-400"
+                        : "border-neutral-700 text-muted-inverse"
                   }`}
                 >
                   {state === "done" ? <Check size={16} /> : <StepIcon size={16} />}
                 </span>
                 <div>
-                  <p className={`text-body font-medium ${state === "pending" ? "text-neutral-500" : "text-neutral-0"}`}>
+                  <p className={`text-body font-medium ${state === "pending" ? "text-muted-inverse" : "text-neutral-0"}`}>
                     {s.label}
                   </p>
-                  {railValues[s.key] && <p className="mt-0.5 text-small text-neutral-400">{railValues[s.key]}</p>}
+                  {railValues[s.key] && <p className="mt-0.5 text-small text-muted-inverse">{railValues[s.key]}</p>}
                 </div>
               </li>
             );
           })}
         </ol>
 
-        <p className="hidden text-caption text-neutral-500 md:block">Takes about 90 seconds</p>
+        <p className="hidden text-caption text-muted-inverse md:block">Takes about 90 seconds</p>
       </aside>
 
       {/* Paper panel */}
@@ -360,7 +360,7 @@ export default function RequestWizard() {
             <button
               type="button"
               onClick={openTawkChat}
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-neutral-300 px-4 text-caption font-semibold text-neutral-700 transition-colors duration-fast hover:border-teal-400 hover:text-neutral-900"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-hairline-strong px-4 text-caption font-semibold text-neutral-700 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-900"
             >
               <MessageCircle size={14} />
               Talk to a Specialist
@@ -381,7 +381,7 @@ export default function RequestWizard() {
               <div className="mt-4 hidden items-center gap-3 md:flex">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200">
                   <div
-                    className="h-full rounded-full bg-teal-600 transition-all duration-base"
+                    className="h-full rounded-full bg-neutral-900 transition-all duration-base"
                     style={{ width: `${(step / STEPS.length) * 100}%` }}
                   />
                 </div>
@@ -395,7 +395,7 @@ export default function RequestWizard() {
           <div className="mt-8 flex-1 overflow-x-hidden">
             {submitted ? (
               <div className="flex flex-col items-center py-8 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <CheckCircle2 size={32} />
                 </div>
                 <h1 className="mt-6 text-h2 text-neutral-900">Your request has been sent!</h1>
@@ -429,7 +429,7 @@ export default function RequestWizard() {
                   <button
                     type="button"
                     onClick={openTawkChat}
-                    className="font-semibold text-teal-700 hover:underline"
+                    className="font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700"
                   >
                     Chat with a specialist
                   </button>
@@ -464,7 +464,7 @@ export default function RequestWizard() {
                           aria-invalid={visibleError("name") ? true : undefined}
                           aria-describedby={visibleError("name") ? "contact-name-error" : undefined}
                           placeholder="Ex: Jane Rivera"
-                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
+                          className={`mt-2 h-tap w-full rounded-full border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
                             visibleError("name")
                           )}`}
                         />
@@ -484,7 +484,7 @@ export default function RequestWizard() {
                           aria-invalid={visibleError("phone") ? true : undefined}
                           aria-describedby={visibleError("phone") ? "contact-phone-error" : undefined}
                           placeholder="Ex: (305) 555 0123"
-                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
+                          className={`mt-2 h-tap w-full rounded-full border bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-600 focus:outline-none focus:ring-2 ${inputStateClasses(
                             visibleError("phone")
                           )}`}
                         />
@@ -534,18 +534,18 @@ export default function RequestWizard() {
                                   update({ categorySlug: cat.slug, serviceSlugs: [] });
                                   markTouched("categorySlug");
                                 }}
-                                className={`flex min-h-tap flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-fast ${
+                                className={`flex min-h-tap flex-col items-start gap-2 rounded-lg border p-3 text-left transition-colors duration-fast ${
                                   isSoon
-                                    ? "cursor-not-allowed border-neutral-200 bg-neutral-50"
+                                    ? "cursor-not-allowed border-hairline bg-neutral-50"
                                     : selected
-                                      ? "border-emphasis border-teal-400 bg-teal-50"
-                                      : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
+                                      ? "border-emphasis border-brand-400 bg-brand-50"
+                                      : "border-hairline-strong bg-neutral-0 hover:border-brand-400"
                                 }`}
                               >
                                 <Icon
                                   size={18}
                                   className={
-                                    isSoon ? "text-neutral-400" : selected ? "text-teal-700" : "text-neutral-500"
+                                    isSoon ? "text-neutral-400" : selected ? "text-brand-700" : "text-neutral-500"
                                   }
                                 />
                                 <span className="flex flex-wrap items-center gap-1.5">
@@ -557,7 +557,7 @@ export default function RequestWizard() {
                                     {cat.name}
                                   </span>
                                   {isSoon && (
-                                    <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-neutral-600">
+                                    <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-600">
                                       Soon
                                     </span>
                                   )}
@@ -569,7 +569,7 @@ export default function RequestWizard() {
 
                         <p className="mt-3 text-small text-neutral-600">
                           Cleaning is the only category live in Miami today.{" "}
-                          <Link to="/categories" className="font-semibold text-teal-700 hover:underline">
+                          <Link to="/categories" className="font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
                             See what&apos;s opening next
                           </Link>
                           .
@@ -596,8 +596,8 @@ export default function RequestWizard() {
                                 onClick={() => toggleService(service.slug)}
                                 className={`inline-flex h-tap items-center gap-2 whitespace-nowrap rounded-full border px-4 text-small font-medium transition-colors duration-fast ${
                                   selected
-                                    ? "border-teal-400 bg-teal-50 text-teal-700"
-                                    : "border-neutral-300 text-neutral-700 hover:border-teal-400"
+                                    ? "border-brand-400 bg-brand-50 text-brand-700"
+                                    : "border-hairline-strong text-neutral-700 hover:border-brand-400"
                                 }`}
                               >
                                 {selected ? <Check size={16} /> : <Icon size={16} />}
@@ -619,7 +619,7 @@ export default function RequestWizard() {
                         value={form.jobDescription}
                         onChange={(event) => update({ jobDescription: event.target.value })}
                         placeholder="Ex: Deep clean for a 2-bedroom apartment before move-in."
-                        className="mt-2 w-full rounded-md border border-neutral-300 bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                        className="mt-2 w-full rounded-lg border border-hairline-strong bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                       />
                     </div>
                   </div>
@@ -638,7 +638,7 @@ export default function RequestWizard() {
                           Street address
                         </label>
                         <div
-                          className={`mt-2 flex h-tap items-center gap-2 rounded-md border bg-neutral-0 px-4 focus-within:ring-2 ${inputStateClasses(
+                          className={`mt-2 flex h-tap items-center gap-2 rounded-full border bg-neutral-0 px-4 focus-within:ring-2 ${inputStateClasses(
                             visibleError("address")
                           )}`}
                         >
@@ -672,7 +672,7 @@ export default function RequestWizard() {
                           onBlur={() => markTouched("neighborhood")}
                           aria-invalid={visibleError("neighborhood") ? true : undefined}
                           aria-describedby={visibleError("neighborhood") ? "neighborhood-error" : undefined}
-                          className={`mt-2 h-tap w-full rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
+                          className={`mt-2 h-tap w-full rounded-full border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
                             visibleError("neighborhood")
                           )}`}
                         >
@@ -697,7 +697,7 @@ export default function RequestWizard() {
                           value={form.accessNotes}
                           onChange={(event) => update({ accessNotes: event.target.value })}
                           placeholder="Gate code, parking, pets, anything a pro should know before arriving."
-                          className="mt-2 w-full rounded-md border border-neutral-300 bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          className="mt-2 w-full rounded-lg border border-hairline-strong bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                         />
                       </div>
                     </div>
@@ -722,15 +722,15 @@ export default function RequestWizard() {
                               update({ timing: id });
                               markTouched("timing");
                             }}
-                            className={`flex w-full min-h-[76px] items-center gap-4 rounded-md border p-4 text-left transition-colors duration-fast ${
+                            className={`flex w-full min-h-[76px] items-center gap-4 rounded-lg border p-4 text-left transition-colors duration-fast ${
                               selected
-                                ? "border-emphasis border-teal-400 bg-teal-50"
-                                : "border-neutral-300 bg-neutral-0 hover:border-teal-400"
+                                ? "border-emphasis border-brand-400 bg-brand-50"
+                                : "border-hairline-strong bg-neutral-0 hover:border-brand-400"
                             }`}
                           >
                             <span
                               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                                selected ? "bg-teal-400 text-neutral-900" : "bg-neutral-50 text-neutral-500"
+                                selected ? "bg-brand-400 text-neutral-900" : "bg-neutral-50 text-neutral-500"
                               }`}
                             >
                               <Icon size={18} />
@@ -741,7 +741,7 @@ export default function RequestWizard() {
                             </span>
                             <span
                               className={`h-5 w-5 shrink-0 rounded-full border-2 ${
-                                selected ? "border-teal-600 bg-teal-600" : "border-neutral-300"
+                                selected ? "border-neutral-900 bg-neutral-900" : "border-hairline-strong"
                               }`}
                               aria-hidden="true"
                             />
@@ -763,7 +763,7 @@ export default function RequestWizard() {
                             onBlur={() => markTouched("date")}
                             aria-invalid={visibleError("date") ? true : undefined}
                             aria-describedby={visibleError("date") ? "request-date-error" : undefined}
-                            className={`mt-2 h-tap w-full max-w-xs rounded-md border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
+                            className={`mt-2 h-tap w-full max-w-xs rounded-full border bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 ${inputStateClasses(
                               visibleError("date")
                             )}`}
                           />
@@ -784,7 +784,7 @@ export default function RequestWizard() {
                     </p>
 
                     <Card className="mt-6">
-                      <dl className="divide-y divide-neutral-200">
+                      <dl className="divide-y divide-hairline">
                         <div className="flex items-start justify-between gap-4 py-3 first:pt-0">
                           <dt className="text-small text-neutral-500">Contact</dt>
                           <dd className="text-right text-small font-medium text-neutral-900">
@@ -830,7 +830,7 @@ export default function RequestWizard() {
                         value={form.notes}
                         onChange={(event) => update({ notes: event.target.value })}
                         placeholder="Budget in mind, preferred time of day, must-haves..."
-                        className="mt-2 w-full rounded-md border border-neutral-300 bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                        className="mt-2 w-full rounded-lg border border-hairline-strong bg-neutral-0 p-3 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                       />
                     </div>
 
@@ -840,7 +840,7 @@ export default function RequestWizard() {
                       </p>
                       <label
                         htmlFor="photo-upload"
-                        className="mt-2 flex min-h-[96px] cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-neutral-300 bg-neutral-0 p-4 text-center transition-colors duration-fast hover:border-teal-400"
+                        className="mt-2 flex min-h-[96px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-hairline-strong bg-neutral-0 p-4 text-center transition-colors duration-fast hover:border-brand-400"
                       >
                         <ImagePlus size={20} className="text-neutral-500" />
                         <span className="text-small text-neutral-600">Tap to add a photo of the space</span>
@@ -884,12 +884,12 @@ export default function RequestWizard() {
               launcher, which used to cover 46% of this button and swallow the
               tap aimed at it. */}
           {!submitted && (
-            <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between gap-4 border-t border-neutral-200 bg-neutral-25/95 px-6 py-4 pr-20 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+            <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between gap-4 border-t border-hairline bg-neutral-25/95 px-6 py-4 pr-20 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={goBack}
-                  className="inline-flex h-11 items-center text-body font-semibold text-teal-700 hover:underline"
+                  className="inline-flex h-11 items-center text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
                 >
                   Back
                 </button>

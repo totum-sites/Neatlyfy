@@ -14,7 +14,7 @@ const TABS = [
 
 export default function ProNav() {
   return (
-    <nav aria-label="Pro workspace" className="flex gap-1 overflow-x-auto border-b border-neutral-200">
+    <nav aria-label="Pro workspace" className="flex gap-1 overflow-x-auto border-b border-hairline">
       {TABS.map(({ to, label, icon: Icon, end }) => (
         <NavLink
           key={to}
@@ -23,7 +23,7 @@ export default function ProNav() {
           className={({ isActive }) =>
             `flex shrink-0 items-center gap-2 border-b-emphasis px-4 py-3 text-small font-semibold transition-colors duration-instant ${
               isActive
-                ? "border-teal-700 text-teal-700"
+                ? "border-brand-700 text-brand-700"
                 : "border-transparent text-neutral-600 hover:text-neutral-900"
             }`
           }

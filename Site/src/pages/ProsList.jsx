@@ -63,9 +63,9 @@ export default function ProsList() {
         path="/pros"
       />
 
-      <section className="border-b border-neutral-200 bg-neutral-0 py-section-sm">
+      <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
-          <p className="text-eyebrow uppercase tracking-widest text-teal-700">Cleaning pros</p>
+          <p className="font-mono text-eyebrow uppercase text-neutral-500">Cleaning pros</p>
           <h1 className="mt-2 text-h2 text-neutral-900">
             {filtered.length} {filtered.length === 1 ? "pro" : "pros"} in Miami, FL
           </h1>
@@ -76,14 +76,14 @@ export default function ProsList() {
       </section>
 
       {/* FilterBar — sticky per composition-map.md, real client-side filters */}
-      <div className="sticky top-navbar-mobile z-sticky border-b border-neutral-200 bg-neutral-0 md:top-navbar">
+      <div className="sticky top-navbar-mobile z-sticky border-b border-hairline bg-neutral-0 md:top-navbar">
         <Container className="flex flex-wrap items-center gap-3 py-4">
           <label className="flex items-center gap-2 text-small text-neutral-700">
             Service
             <select
               value={serviceFilter}
               onChange={(event) => setServiceFilter(event.target.value)}
-              className="h-10 rounded-md border border-neutral-300 bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All services</option>
               {cleaningServices.map((s) => (
@@ -99,7 +99,7 @@ export default function ProsList() {
             <select
               value={areaFilter}
               onChange={(event) => setAreaFilter(event.target.value)}
-              className="h-10 rounded-md border border-neutral-300 bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All areas</option>
               {NEIGHBORHOODS.map((n) => (
@@ -114,7 +114,7 @@ export default function ProsList() {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 text-small font-medium text-teal-700 hover:underline"
+              className="inline-flex items-center gap-1 text-small font-medium text-neutral-900 hover:text-brand-700 hover:underline"
             >
               <X size={14} />
               Clear filters
@@ -126,7 +126,7 @@ export default function ProsList() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-md border border-neutral-300 bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="best_match">Best match</option>
               <option value="top_rated">Top rated</option>
@@ -141,7 +141,7 @@ export default function ProsList() {
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             {filtered.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-neutral-300 p-10 text-center">
+              <div className="rounded-lg border border-dashed border-hairline-strong p-10 text-center">
                 <p className="text-h4 text-neutral-900">No pros match those filters</p>
                 <p className="mt-2 text-body text-neutral-600">Try a different service or area.</p>
                 <Button variant="outline" className="mt-4" onClick={clearFilters}>
@@ -162,7 +162,7 @@ export default function ProsList() {
                         <div className="flex items-center gap-1.5">
                           <p className="truncate text-h4 text-neutral-900">{pro.name}</p>
                           {pro.credentials.includes("background_checked") && (
-                            <ShieldCheck size={16} className="shrink-0 text-teal-600" aria-label="Background checked" />
+                            <ShieldCheck size={16} className="shrink-0 text-brand-600" aria-label="Background checked" />
                           )}
                         </div>
                         <p className="truncate text-small text-neutral-600">{pro.business}</p>
@@ -190,7 +190,7 @@ export default function ProsList() {
                       )}
                     </div>
 
-                    <div className="mt-auto flex items-center justify-between border-t border-neutral-200 pt-3 text-small text-neutral-600">
+                    <div className="mt-auto flex items-center justify-between border-t border-hairline pt-3 text-small text-neutral-600">
                       <span className="inline-flex items-center gap-1">
                         <MapPin size={14} />
                         {pro.neighborhood}
@@ -213,7 +213,7 @@ export default function ProsList() {
                 {request ? (
                   <>
                     <h2 className="text-h4 text-neutral-900">Your request</h2>
-                    <dl className="mt-4 space-y-3 border-t border-neutral-200 pt-4 text-small">
+                    <dl className="mt-4 space-y-3 border-t border-hairline pt-4 text-small">
                       <div className="flex justify-between gap-3">
                         <dt className="text-neutral-500">Service</dt>
                         <dd className="text-right font-medium text-neutral-900">
