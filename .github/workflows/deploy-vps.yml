@@ -54,7 +54,7 @@ jobs:
           TOKEN: ${{ secrets.COOLIFY_TOKEN }}
         run: |
           if [ -z "$HOOK" ]; then echo "COOLIFY_WEBHOOK nao configurado, so a imagem foi publicada"; exit 0; fi
-          curl -fsS -m 60 -H "Authorization: Bearer $TOKEN" "$HOOK"
+          curl -fsS -m 60 -X POST -H "Authorization: Bearer $TOKEN" "$HOOK"
 
       - name: Limpar imagens antigas (fica com as 3 mais novas)
         uses: actions/delete-package-versions@v5
