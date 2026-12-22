@@ -48,6 +48,18 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Fixar a versao no Coolify
+        env:
+          HOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then echo "Secrets do Coolify ausentes"; exit 0; fi
+          BASE="${HOOK%%/api/*}"
+          UUID=$(printf '%s' "$HOOK" | sed -n 's/.*uuid=\([a-z0-9]*\).*/\1/p')
+          if [ -z "$UUID" ]; then echo "UUID do app nao encontrado no webhook"; exit 1; fi
+          curl -fsS -m 60 -o /dev/null -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            -d "{\"docker_registry_image_tag\":\"sha-$GITHUB_SHA\"}" "$BASE/api/v1/applications/$UUID"
+
       - name: Avisar o Coolify
         env:
           HOOK: ${{ secrets.COOLIFY_WEBHOOK }}
