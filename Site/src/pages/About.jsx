@@ -14,12 +14,9 @@ import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Seo from "../components/shared/Seo";
 import { market } from "../data/market";
-
-// Unsplash, keyword "residential cleaner" — already validated for the Home
-// hero (see AUTOLOOP_LOG.md Fase 2). Reused here rather than guessing a new
-// photo id, per NEATLYFY-AUTOLOOP-PROMPT.md's instruction to reuse validated
-// assets from earlier phases.
-const HERO_IMAGE = "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80";
+import Photo from "../components/shared/Photo";
+import { windowPhoto } from "../lib/photos";
+import { DEFAULT_OG_IMAGE } from "../lib/seo";
 
 const HOW_IT_WORKS = [
   { Icon: ClipboardList, step: "1", title: "Tell us the job", text: "Pick a category, add a few details about what you need done and when." },
@@ -73,13 +70,15 @@ export default function About() {
         title="About Neatlyfy"
         description="We're building Neatlyfy to make hiring trusted service pros simple: background-checked pros, capped quotes, and no cost to ask."
         path="/about"
-        image={HERO_IMAGE}
+        image={DEFAULT_OG_IMAGE}
       />
 
       {/* Hero */}
       <section className="relative flex min-h-[360px] items-end overflow-hidden py-section-sm md:min-h-[440px]">
-        <img
-          src={HERO_IMAGE}
+        <Photo
+          photo={windowPhoto}
+          sizes="(max-width: 639px) 170vw, 100vw"
+          priority
           alt="A cleaning professional wiping down a window"
           className="absolute inset-0 h-full w-full object-cover"
         />

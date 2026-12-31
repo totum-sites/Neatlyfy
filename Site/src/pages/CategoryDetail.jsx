@@ -9,6 +9,9 @@ import { pros } from "../data/pros";
 import { getCleaningServiceIcon } from "../lib/icons";
 import { market } from "../data/market";
 import { SITE_URL } from "../lib/seo";
+import Photo from "../components/shared/Photo";
+import Avatar from "../components/shared/Avatar";
+import { sprayPhoto, kitchenPhoto, officePhoto } from "../lib/photos";
 
 // Schema.org Service — describes the one live category (Cleaning), not an
 // individual pro or a specific job. provider mirrors the LocalBusiness used
@@ -34,15 +37,8 @@ const SERVICE_JSON_LD = {
   },
 };
 
-// Unsplash, keyword "cleaning service" — a gloved hand spraying a wood
-// surface. Verified to resolve (see AUTOLOOP_LOG.md); distinct from the
-// Home hero photo so the two pages don't repeat an image.
-const HERO_IMAGE = "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80";
-// Unsplash, keyword "residential cleaner" — a bright, freshly cleaned kitchen.
-const RESIDENTIAL_IMAGE =
-  "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80";
-// Unsplash, keyword "commercial cleaning" — a tidy, well-lit modern office.
-const COMMERCIAL_IMAGE = "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80";
+// Social preview only. The page itself uses the local copy of this photo.
+const OG_IMAGE = "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80";
 
 const TRUST_ROWS = [
   { Icon: ShieldCheck, label: "Background checked & insured" },
@@ -60,15 +56,17 @@ export default function CategoryDetail() {
         title="Cleaning services in Miami, FL"
         description="14 cleaning services, from window washing to move-out cleans. Every pro is background checked before they ever see your address."
         path="/categories/cleaning"
-        image={HERO_IMAGE}
+        image={OG_IMAGE}
       >
         <script type="application/ld+json">{JSON.stringify(SERVICE_JSON_LD)}</script>
       </Seo>
 
       {/* Hero band */}
       <section className="relative flex min-h-[320px] items-end overflow-hidden py-section-sm md:min-h-[420px]">
-        <img
-          src={HERO_IMAGE}
+        <Photo
+          photo={sprayPhoto}
+          sizes="(max-width: 639px) 160vw, 100vw"
+          priority
           alt="A gloved hand spraying cleaning solution on a wood surface"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -171,8 +169,9 @@ export default function CategoryDetail() {
         <Container>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="overflow-hidden rounded-lg">
-              <img
-                src={RESIDENTIAL_IMAGE}
+              <Photo
+                photo={kitchenPhoto}
+                sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
                 alt="A bright, freshly cleaned residential kitchen"
                 className="h-56 w-full object-cover"
               />
@@ -184,8 +183,9 @@ export default function CategoryDetail() {
               </div>
             </div>
             <div className="overflow-hidden rounded-lg">
-              <img
-                src={COMMERCIAL_IMAGE}
+              <Photo
+                photo={officePhoto}
+                sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
                 alt="A tidy, well-lit modern office space"
                 className="h-56 w-full object-cover"
               />
@@ -220,11 +220,7 @@ export default function CategoryDetail() {
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {cleaningPros.map((pro) => (
               <Card key={pro.id} className="flex flex-col items-center gap-3 text-center">
-                <img
-                  src={pro.avatar}
-                  alt={`${pro.name}, ${pro.business}`}
-                  className="h-avatarMd w-avatarMd rounded-full object-cover"
-                />
+                <Avatar pro={pro} className="h-avatarMd w-avatarMd text-[32px]" />
                 <div>
                   <p className="text-h4 text-neutral-900">{pro.name}</p>
                   <p className="text-small text-neutral-600">{pro.business}</p>

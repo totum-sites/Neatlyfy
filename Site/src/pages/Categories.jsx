@@ -6,12 +6,8 @@ import Button from "../components/shared/Button";
 import Seo from "../components/shared/Seo";
 import { categories } from "../data/categories";
 import { getCategoryIcon } from "../lib/icons";
-
-// Unsplash, keyword "residential cleaner" — same validated, content-checked
-// photo already used for the Home CategoriesPreview tile (see Home.jsx /
-// AUTOLOOP_LOG.md Fase 2). Reused here so the featured Cleaning tile matches
-// what a visitor already saw on the homepage.
-const CLEANING_TILE_IMAGE = "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=900&q=80";
+import Photo from "../components/shared/Photo";
+import { bedroomPhoto } from "../lib/photos";
 
 // /categories — composition-map.md "2 · Categories". The mockup's grid was
 // specced for 7 categories (1 featured + 6 standard); the shipped data set
@@ -112,8 +108,10 @@ export default function Categories() {
               to="/categories/cleaning"
               className="group relative mt-8 block h-56 overflow-hidden rounded-lg sm:h-64"
             >
-              <img
-                src={CLEANING_TILE_IMAGE}
+              <Photo
+                photo={bedroomPhoto}
+                sizes="(min-width: 1200px) 1136px, 100vw"
+                eager
                 alt="A bright, freshly cleaned bedroom"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-base group-hover:scale-105"
               />

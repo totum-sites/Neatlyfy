@@ -3,7 +3,7 @@
 // precedent set in spec/seed-data.json (pros carry mock per-profile numbers;
 // only *aggregate/site-wide* stats are blocked by CI-01 until real data
 // exists — see src/data/reviews.js and spec/seed-data.json `socialProof`).
-// Avatars are generated placeholders (ui-avatars.com), not photos of anyone.
+// Avatars are initials drawn by components/shared/Avatar, not photos of anyone.
 // Neighborhoods are drawn from spec/seed-data.json `market.neighborhoods` so
 // they stay consistent with the rest of the Miami seed data.
 export const pros = [
@@ -12,7 +12,6 @@ export const pros = [
     slug: "sofia-reyes",
     name: "Sofia Reyes",
     business: "Reyes Home Care",
-    avatar: "https://ui-avatars.com/api/?name=Sofia+Reyes&background=08A696&color=fff&size=256",
     neighborhood: "Kendall",
     yearsExperience: 5,
     services: ["residential-cleaning", "floor-cleaning", "short-term-rental"],
@@ -29,7 +28,6 @@ export const pros = [
     slug: "marcus-bell",
     name: "Marcus Bell",
     business: "Bell Bright Cleaning",
-    avatar: "https://ui-avatars.com/api/?name=Marcus+Bell&background=057267&color=fff&size=256",
     neighborhood: "Coral Gables",
     yearsExperience: 8,
     services: ["window-cleaning", "gutter-cleaning", "pressure-washing"],
@@ -46,7 +44,6 @@ export const pros = [
     slug: "ana-ferreira",
     name: "Ana Ferreira",
     business: "Ferreira Clean Co.",
-    avatar: "https://ui-avatars.com/api/?name=Ana+Ferreira&background=08A696&color=fff&size=256",
     neighborhood: "Brickell",
     yearsExperience: 6,
     services: ["commercial-cleaning", "floor-cleaning", "residential-cleaning"],
@@ -63,7 +60,6 @@ export const pros = [
     slug: "devon-walsh",
     name: "Devon Walsh",
     business: "Walsh Solar & Roof Care",
-    avatar: "https://ui-avatars.com/api/?name=Devon+Walsh&background=057267&color=fff&size=256",
     neighborhood: "Coconut Grove",
     yearsExperience: 4,
     services: ["solar-panel-cleaning", "gutter-cleaning", "pressure-washing"],
@@ -80,7 +76,6 @@ export const pros = [
     slug: "priya-nair",
     name: "Priya Nair",
     business: "Nair Property Services",
-    avatar: "https://ui-avatars.com/api/?name=Priya+Nair&background=08A696&color=fff&size=256",
     neighborhood: "Wynwood",
     yearsExperience: 3,
     services: ["short-term-rental", "residential-cleaning", "junk-removal"],
@@ -97,7 +92,6 @@ export const pros = [
     slug: "carlos-medina",
     name: "Carlos Medina",
     business: "Medina Restoration",
-    avatar: "https://ui-avatars.com/api/?name=Carlos+Medina&background=057267&color=fff&size=256",
     neighborhood: "Little Havana",
     yearsExperience: 10,
     services: ["water-damage-cleanup", "basement-cleaning", "attic-cleaning"],
@@ -114,7 +108,6 @@ export const pros = [
     slug: "tasha-owens",
     name: "Tasha Owens",
     business: "Owens Clear Spaces",
-    avatar: "https://ui-avatars.com/api/?name=Tasha+Owens&background=08A696&color=fff&size=256",
     neighborhood: "Hialeah",
     yearsExperience: 5,
     services: ["garage-cleaning", "junk-removal", "attic-cleaning"],
@@ -131,7 +124,6 @@ export const pros = [
     slug: "ben-okafor",
     name: "Ben Okafor",
     business: "Okafor Facilities Group",
-    avatar: "https://ui-avatars.com/api/?name=Ben+Okafor&background=057267&color=fff&size=256",
     neighborhood: "Kendall",
     yearsExperience: 9,
     services: ["management", "commercial-cleaning", "floor-cleaning"],

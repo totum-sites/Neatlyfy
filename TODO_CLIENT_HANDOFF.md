@@ -3,7 +3,7 @@
 Coisas que funcionam hoje mas estão apontando para contas/dados do Totum, não do
 cliente. Cada uma precisa ser trocada antes do handoff.
 
-- [ ] **Tawk.to property ID** — `Site/index.html`. Property atual
+- [ ] **Tawk.to property ID**: `Site/src/lib/tawk.js`, constante `EMBED_URL`. Property atual
       (`6a94114679e6f6344bbeafda` / widget `1k1966vbi`) é temporária, do Rael.
       As conversas do chat caem na inbox dele. Criar a property do cliente
       (tawk.to > Admin > Overview > "Get Chat Code") e trocar os dois IDs.

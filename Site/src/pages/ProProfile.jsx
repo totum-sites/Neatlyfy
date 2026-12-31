@@ -9,26 +9,28 @@ import { reviews } from "../data/reviews";
 import { cleaningServices } from "../data/cleaningServices";
 import { getCleaningServiceIcon } from "../lib/icons";
 import { formatPriceFrom, formatDaysAgo } from "../lib/format";
+import Photo from "../components/shared/Photo";
+import Avatar from "../components/shared/Avatar";
+import { sprayPhoto, kitchenPhoto, bathroomPhoto, bedroomPhoto } from "../lib/photos";
 
 // Unsplash — all three content-verified for this phase (see AUTOLOOP_LOG.md
 // Fase 3): a gloved hand mid-job for the cover strip, plus a kitchen,
 // bathroom, and bedroom for "Recent work" — three distinct finished spaces,
 // not three copies of the same photo. Captions describe the stock photo,
 // they are not a claim about any specific pro's job history.
-const COVER_IMAGE = "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80";
 const RECENT_WORK = [
   {
-    src: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80",
+    photo: kitchenPhoto,
     alt: "A bright, freshly cleaned kitchen",
     caption: "Kitchen deep clean",
   },
   {
-    src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
+    photo: bathroomPhoto,
     alt: "A bright, freshly cleaned bathroom with a glass shower",
     caption: "Bathroom refresh",
   },
   {
-    src: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80",
+    photo: bedroomPhoto,
     alt: "A bright, freshly made bedroom",
     caption: "Bedroom clean",
   },
@@ -71,18 +73,21 @@ export default function ProProfile() {
     <div>
       {/* CoverStrip */}
       <div className="relative h-[140px] overflow-hidden md:h-[22vh] md:min-h-[220px]">
-        <img src={COVER_IMAGE} alt="" className="h-full w-full object-cover" aria-hidden="true" />
+        <Photo
+          photo={sprayPhoto}
+          sizes="100vw"
+          priority
+          alt=""
+          className="h-full w-full object-cover"
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-neutral-900/25" aria-hidden="true" />
       </div>
 
       {/* IdentityBar — floating card over the cover, per composition-map.md */}
       <Container>
         <Card className="relative -mt-16 flex flex-col items-center gap-4 text-center shadow-md sm:-mt-12 sm:flex-row sm:text-left">
-          <img
-            src={pro.avatar}
-            alt={`${pro.name}, ${pro.business}`}
-            className="h-avatarLg w-avatarLg shrink-0 rounded-full border-4 border-neutral-0 object-cover"
-          />
+          <Avatar pro={pro} className="h-avatarLg w-avatarLg border-4 border-neutral-0 text-[49px]" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <h1 className="text-h2 text-neutral-900">{pro.name}</h1>
@@ -142,10 +147,15 @@ export default function ProProfile() {
             <section className="mt-10">
               <h2 className="text-h3 text-neutral-900">Recent work</h2>
               <div className="scroll-row mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
-                {RECENT_WORK.map((photo) => (
-                  <div key={photo.caption} className="w-[70%] shrink-0 sm:w-auto">
-                    <img src={photo.src} alt={photo.alt} className="h-40 w-full rounded-lg object-cover" />
-                    <p className="mt-2 text-caption text-neutral-500">{photo.caption}</p>
+                {RECENT_WORK.map((item) => (
+                  <div key={item.caption} className="w-[70%] shrink-0 sm:w-auto">
+                    <Photo
+                      photo={item.photo}
+                      sizes="(min-width: 640px) 220px, 70vw"
+                      alt={item.alt}
+                      className="h-40 w-full rounded-lg object-cover"
+                    />
+                    <p className="mt-2 text-caption text-neutral-500">{item.caption}</p>
                   </div>
                 ))}
               </div>
