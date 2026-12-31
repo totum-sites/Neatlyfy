@@ -31,7 +31,7 @@ export default function Categories() {
     <div>
       <Seo
         title="Browse service categories"
-        description="Cleaning is live today in Miami, FL. 15 more categories, from plumbing to pet care, are on the way."
+        description="Cleaning is live today in Miami, FL. 15 more categories, from plumbing to pet care, are planned."
         path="/categories"
       />
 
@@ -49,8 +49,7 @@ export default function Categories() {
             <div>
               <h1 className="text-h2 text-neutral-900">Every job around the house.</h1>
               <p className="mt-2 max-w-prose68 text-body text-neutral-700">
-                Cleaning is live today. Every other category is on its way. Join the list and we&apos;ll let you
-                know the moment it opens in Miami.
+                Cleaning is live today. The rest are planned for later.
               </p>
             </div>
 

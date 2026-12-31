@@ -8,12 +8,14 @@ export const SITE_URL = "https://neatlyfy.grupototum.com";
 
 export const SITE_NAME = "Neatlyfy";
 
-// Reuses the Home hero photo — already validated (HTTP 200 + visually
-// content-checked, see AUTOLOOP_LOG.md Fase 2) — as the site-wide default OG
-// image. Per Fase 6 scope: "pode reaproveitar uma imagem já validada nas
-// fases anteriores como OG image padrão se não houver uma dedicada."
-export const DEFAULT_OG_IMAGE =
-  "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80";
+// Link preview image for every page: public/og-image.jpg, 1200x630. WhatsApp can
+// crop it to a centred square, so what matters sits in the middle 630px.
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const DEFAULT_OG_IMAGE_ALT = "Neatlyfy prototype: Find a pro, not a headache.";
+
+export const DEFAULT_TITLE = `${SITE_NAME}: A cleaner home, without the hassle.`;
+export const DEFAULT_DESCRIPTION =
+  "Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami.";
 
 export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

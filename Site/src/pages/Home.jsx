@@ -104,7 +104,6 @@ export default function Home() {
         title="Neatlyfy: Find a pro, not a headache."
         description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami, FL."
         path="/"
-        image={DEFAULT_OG_IMAGE}
       >
         <script type="application/ld+json">{JSON.stringify(LOCAL_BUSINESS_JSON_LD)}</script>
       </Seo>

@@ -16,7 +16,6 @@ import Seo from "../components/shared/Seo";
 import { market } from "../data/market";
 import Photo from "../components/shared/Photo";
 import { windowPhoto } from "../lib/photos";
-import { DEFAULT_OG_IMAGE } from "../lib/seo";
 
 const HOW_IT_WORKS = [
   { Icon: ClipboardList, step: "1", title: "Tell us the job", text: "Pick a category, add a few details about what you need done and when." },
@@ -70,7 +69,6 @@ export default function About() {
         title="About Neatlyfy"
         description="We're building Neatlyfy to make hiring trusted service pros simple: background-checked pros, capped quotes, and no cost to ask."
         path="/about"
-        image={DEFAULT_OG_IMAGE}
       />
 
       {/* Hero */}

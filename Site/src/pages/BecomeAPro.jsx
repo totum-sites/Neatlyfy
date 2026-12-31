@@ -16,6 +16,7 @@ import Card from "../components/shared/Card";
 import { categories } from "../data/categories";
 import { market } from "../data/market";
 import Photo from "../components/shared/Photo";
+import Seo from "../components/shared/Seo";
 import { sprayPhoto } from "../lib/photos";
 
 // $0-to-join and the 48h verification SLA are real (spec/seed-data.json
@@ -86,6 +87,12 @@ export default function BecomeAPro() {
 
   return (
     <div>
+      <Seo
+        title="Become a pro"
+        description="How Neatlyfy plans to work for service pros in Miami: $0 to join, and you pay only for leads you choose to answer. Prototype, applications aren't sent."
+        path="/become-a-pro"
+      />
+
       {/* Hero. Grayscale photo so the pro side reads apart from the customer side,
           with brand green as the only accent. */}
       <section className="relative flex min-h-[520px] items-end overflow-hidden py-section-md md:min-h-[68vh]">

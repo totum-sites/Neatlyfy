@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronRight, Mail, Info, Sparkles } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 import { categories } from "../data/categories";
 import { getCategoryIcon } from "../lib/icons";
 import NotFound from "./NotFound";
@@ -31,6 +32,12 @@ export default function CategorySoon() {
 
   return (
     <div>
+      <Seo
+        title={`${name} is not live yet`}
+        description={`${name} is planned for Neatlyfy in Miami. Cleaning is the only category taking requests today.`}
+        path={`/categories/${category.slug}`}
+      />
+
       <section className="border-t border-hairline py-section-lg">
         <Container className="max-w-2xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">
