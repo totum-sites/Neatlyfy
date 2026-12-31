@@ -108,7 +108,7 @@ export default function ProDashboard() {
         noindex
       />
 
-      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
+      <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-h2 text-neutral-900">Welcome back, {CURRENT_PRO?.name.split(" ")[0] || "Pro"}</h1>

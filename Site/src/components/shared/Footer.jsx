@@ -11,107 +11,86 @@ const SOCIAL_LINKS = [
   { label: "LinkedIn", href: null, Icon: LinkedInIcon },
 ].filter(({ href }) => href);
 
-// Kept intentionally light in Fase 1 — social icons, OG-driven copy, and the
-// Unsplash attribution line (once Fase 2 adds photography) land in later
-// phases per NEATLYFY-AUTOLOOP-PROMPT.md. Footer bg uses neutral.950, the
-// "one step darker than ink" token measured from the approved mockup.
+const COLUMNS = [
+  {
+    title: "Services",
+    links: [
+      { to: "/categories/cleaning", label: "Cleaning" },
+      { to: "/catalog/cleaning", label: "Cleaning catalog" },
+      { to: "/categories", label: "All categories" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { to: "/about", label: "About" },
+      { to: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "For pros",
+    links: [
+      { to: "/pro", label: "Dashboard" },
+      { to: "/become-a-pro", label: "Become a pro" },
+      { to: "/pro/premium", label: "Premium" },
+    ],
+  },
+];
+
 export default function Footer() {
   // The prerendered HTML carries the build year until the browser takes over.
   const year = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
 
   return (
-    <footer className="bg-neutral-950 text-neutral-0">
-      <Container className="grid gap-10 py-section-md sm:grid-cols-2 md:grid-cols-4">
-        <div>
-          <img src="/brand/neatlyfy-logo-inverse.svg" alt="Neatlyfy" className="h-7 w-auto" />
-          <p className="mt-4 font-mono text-eyebrow uppercase text-muted-inverse">Find. Trust. Hire.</p>
-          <Link to="/pro" className="mt-3 inline-block text-small font-semibold text-brand-400 hover:text-brand-200">
-            Pro Area
-          </Link>
+    <footer className="border-t border-hairline bg-neutral-0 pt-8 md:pt-14">
+      <Container>
+        <div className="grid grid-cols-3 gap-x-2.5 gap-y-6 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="col-span-3 md:col-span-1">
+            <Link to="/" aria-label="Neatlyfy home" className="inline-flex min-h-[44px] items-center">
+              <img src="/brand/neatlyfy-logo.svg" alt="" width="129" height="32" loading="lazy" className="h-8 w-auto" />
+            </Link>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-4 flex items-center gap-3">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={`Neatlyfy on ${label}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-tap w-tap items-center justify-center rounded-md border border-hairline text-neutral-600 hover:text-brand-700"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
 
-          {SOCIAL_LINKS.length > 0 && (
-            <div className="mt-5 flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={`Neatlyfy on ${label}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-tap w-tap items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
-          )}
+          {COLUMNS.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="text-caption font-bold md:text-body md:font-bold">{title}</h2>
+              <ul className="mt-2">
+                {links.map(({ to, label }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      className="inline-flex min-h-[36px] items-center text-caption font-normal text-neutral-600 hover:text-brand-700 hover:underline md:text-[15px]"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div>
-          <h4 className="text-h4 text-neutral-0">Services</h4>
-          <ul className="mt-4 space-y-2 text-small text-neutral-300">
-            <li>
-              <Link to="/categories/cleaning" className="hover:text-neutral-0">
-                Cleaning
-              </Link>
-            </li>
-            <li>
-              <Link to="/catalog/cleaning" className="hover:text-neutral-0">
-                Cleaning catalog
-              </Link>
-            </li>
-            <li>
-              <Link to="/categories" className="hover:text-neutral-0">
-                All categories
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-h4 text-neutral-0">Company</h4>
-          <ul className="mt-4 space-y-2 text-small text-neutral-300">
-            <li>
-              <Link to="/about" className="hover:text-neutral-0">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="hover:text-neutral-0">
-                Contact
-              </Link>
-            </li>
-            <li>
-              <Link to="/become-a-pro" className="hover:text-neutral-0">
-                Become a pro
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-h4 text-neutral-0">For pros</h4>
-          <ul className="mt-4 space-y-2 text-small text-neutral-300">
-            <li>
-              <Link to="/pro" className="hover:text-neutral-0">
-                Pro dashboard
-              </Link>
-            </li>
-            <li>
-              <Link to="/pro/premium" className="hover:text-neutral-0">
-                Premium
-              </Link>
-            </li>
-          </ul>
+        <div className="mt-8 flex flex-col gap-1 border-t border-hairline pb-24 pt-6 text-caption font-normal text-neutral-500 md:mt-10 md:flex-row md:justify-between md:pb-8">
+          <p>&copy; {year} Neatlyfy · Miami, FL</p>
+          <p>Prototype · Sample profiles and reviews. Forms don&apos;t send data.</p>
         </div>
       </Container>
-
-      <div className="border-t border-neutral-800">
-        <Container className="flex flex-col gap-2 py-6 text-caption text-muted-inverse sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {year} Neatlyfy. All rights reserved.</p>
-          <p>Miami, FL</p>
-        </Container>
-      </div>
     </footer>
   );
 }

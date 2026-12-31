@@ -81,7 +81,7 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <Container className="py-section-md">
-        <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
+        <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
         <h1 className="mt-3 text-h2 text-neutral-900">Order not found</h1>
         <p className="mt-4 max-w-prose68 text-body text-neutral-600">
           There's no order with id "{id}" in this browser. It may already have been deleted, or the link is wrong.
@@ -104,7 +104,7 @@ export default function OrderDetail() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">Order {order.id}</p>
+          <p className="text-eyebrow uppercase text-brand-700">Order {order.id}</p>
           <h1 className="mt-1 text-h2 text-neutral-900">{order.customerName}</h1>
         </div>
         <StatusBadge status={order.status} />
@@ -119,27 +119,27 @@ export default function OrderDetail() {
           <>
             <dl className="grid gap-5 sm:grid-cols-2">
               <div>
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Service</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Service</dt>
                 <dd className="mt-1 text-body text-neutral-900">{serviceName(order.service)}</dd>
               </div>
               <div>
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Neighborhood</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Neighborhood</dt>
                 <dd className="mt-1 text-body text-neutral-900">{order.neighborhood}</dd>
               </div>
               <div>
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Date</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Date</dt>
                 <dd className="mt-1 text-body text-neutral-900">{formatDate(order.date)}</dd>
               </div>
               <div>
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Price</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Price</dt>
                 <dd className="mt-1 text-body text-neutral-900">{formatCurrency(order.price)}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Notes</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Notes</dt>
                 <dd className="mt-1 text-body text-neutral-700">{order.notes || "No notes"}</dd>
               </div>
               <div>
-                <dt className="font-mono text-eyebrow uppercase text-neutral-500">Created</dt>
+                <dt className="text-eyebrow uppercase text-brand-700">Created</dt>
                 <dd className="mt-1 text-small text-neutral-600">{formatDate(order.createdAt)}</dd>
               </div>
             </dl>
@@ -174,7 +174,7 @@ export default function OrderDetail() {
                   type="text"
                   value={form.customerName}
                   onChange={(e) => update("customerName", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
                 />
                 {formErrors.customerName && <span className="text-small text-danger">{formErrors.customerName}</span>}
               </label>
@@ -184,7 +184,7 @@ export default function OrderDetail() {
                 <select
                   value={form.service}
                   onChange={(e) => update("service", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
                 >
                   {cleaningServices.map((s) => (
                     <option key={s.slug} value={s.slug}>
@@ -199,7 +199,7 @@ export default function OrderDetail() {
                 <select
                   value={form.neighborhood}
                   onChange={(e) => update("neighborhood", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
                 >
                   {market.neighborhoods.map((n) => (
                     <option key={n} value={n}>
@@ -215,7 +215,7 @@ export default function OrderDetail() {
                   type="date"
                   value={form.date}
                   onChange={(e) => update("date", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
                 />
                 {formErrors.date && <span className="text-small text-danger">{formErrors.date}</span>}
               </label>
@@ -228,7 +228,7 @@ export default function OrderDetail() {
                   step="1"
                   value={form.price}
                   onChange={(e) => update("price", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong px-3 text-body focus:border-brand-700 focus:outline-none"
                 />
                 {formErrors.price && <span className="text-small text-danger">{formErrors.price}</span>}
               </label>
@@ -238,7 +238,7 @@ export default function OrderDetail() {
                 <select
                   value={form.status}
                   onChange={(e) => update("status", e.target.value)}
-                  className="h-tap rounded-full border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
+                  className="h-tap rounded-md border border-hairline-strong bg-neutral-0 px-3 text-body focus:border-brand-700 focus:outline-none"
                 >
                   {ORDER_STATUSES.map((s) => (
                     <option key={s} value={s}>

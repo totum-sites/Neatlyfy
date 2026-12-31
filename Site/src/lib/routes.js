@@ -1,3 +1,4 @@
+import { areas } from "../data/areas.js";
 import { categories } from "../data/categories.js";
 import { pros } from "../data/pros.js";
 
@@ -6,6 +7,7 @@ export const PUBLIC_ROUTES = [
   "/",
   "/categories",
   ...categories.map((category) => `/categories/${category.slug}`),
+  ...areas.map((area) => `/categories/cleaning/${area.slug}`),
   "/catalog/cleaning",
   "/pros",
   ...pros.map((pro) => `/pros/${pro.slug}`),

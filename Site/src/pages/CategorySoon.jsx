@@ -39,7 +39,7 @@ export default function CategorySoon() {
       />
 
       <section className="border-t border-hairline py-section-lg">
-        <Container className="max-w-2xl">
+        <Container narrow="max-w-2xl">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">
             <Link to="/" className="hover:text-neutral-900">
               Home
@@ -56,7 +56,7 @@ export default function CategorySoon() {
             <Icon size={28} />
           </div>
 
-          <p className="mt-6 font-mono text-eyebrow uppercase text-neutral-500">Coming soon</p>
+          <p className="mt-6 text-eyebrow uppercase text-brand-700">Coming soon</p>
           <h1 className="mt-2 text-h2 text-neutral-900">{name} isn't live yet.</h1>
           <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-700">
             Cleaning is the only category taking requests today. {name} is on our roadmap, and every pro who joins
@@ -77,7 +77,7 @@ export default function CategorySoon() {
               <label htmlFor="notify-email" className="sr-only">
                 Email address
               </label>
-              <div className="flex h-tap flex-1 items-center gap-2 rounded-full border border-hairline-strong bg-neutral-0 px-4">
+              <div className="flex h-tap flex-1 items-center gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4">
                 <Mail size={18} className="shrink-0 text-neutral-500" />
                 <input
                   id="notify-email"

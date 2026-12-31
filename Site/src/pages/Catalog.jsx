@@ -77,7 +77,7 @@ export default function Catalog() {
                 key={f.id}
                 type="button"
                 onClick={() => setUnitFilter(f.id)}
-                className={`inline-flex h-10 items-center rounded-full border px-4 text-small font-medium transition-colors duration-fast ${
+                className={`inline-flex h-10 items-center rounded-md border px-4 text-small font-medium transition-colors duration-fast ${
                   unitFilter === f.id
                     ? "border-brand-400 bg-brand-50 text-brand-700"
                     : "border-hairline-strong text-neutral-700 hover:border-brand-400"
@@ -94,7 +94,7 @@ export default function Catalog() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="default">Featured</option>
               <option value="price_asc">Price: low to high</option>
@@ -153,7 +153,7 @@ export default function Catalog() {
                             {formatPriceFrom(service.priceFrom, service.unit)}
                           </td>
                           <td className="px-5 py-4 text-right">
-                            <Button as={Link} to="/request" variant="ghost" size="sm">
+                            <Button as={Link} to={`/request?service=${service.slug}`} variant="ghost" size="sm">
                               Request
                             </Button>
                           </td>
@@ -184,7 +184,7 @@ export default function Catalog() {
                           <p className="mt-1 text-small text-neutral-600">{service.short}</p>
                         </div>
                       </div>
-                      <Button as={Link} to="/request" variant="outline" className="mt-3 w-full">
+                      <Button as={Link} to={`/request?service=${service.slug}`} variant="outline" className="mt-3 w-full">
                         Request this service
                       </Button>
                     </div>

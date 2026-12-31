@@ -1,9 +1,9 @@
 // Media queries and sizes of the home hero.
 
-// Upright phones get a 4:5 centre crop: object-cover would cut the sides anyway.
+// Upright phones get their own crop: the photo fills the top of the card there.
 export const PORTRAIT_MEDIA = "(max-width: 639px) and (orientation: portrait)";
-export const LANDSCAPE_MEDIA = "(min-width: 640px), (orientation: landscape)";
-
 export const PORTRAIT_SIZES = "100vw";
-// On upright tablets object-cover draws the photo wider than the screen.
-export const HOME_HERO_SIZES = "(orientation: portrait) 160vw, 100vw";
+
+// Below 1280px the card is taller than the photo's ratio, so object-cover draws
+// the photo wider than the screen.
+export const HOME_HERO_SIZES = "(max-width: 1279px) 1280px, 100vw";

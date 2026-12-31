@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, Timer, Wallet, Star, ChevronRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
-import Card from "../components/shared/Card";
+import CategoryHero from "../components/shared/CategoryHero";
+import PackageBuilder from "../components/shared/PackageBuilder";
+import ProStrip from "../components/shared/ProStrip";
 import Seo from "../components/shared/Seo";
-import { cleaningServices } from "../data/cleaningServices";
-import { pros } from "../data/pros";
-import { getCleaningServiceIcon } from "../lib/icons";
+import TrustStrip from "../components/shared/TrustStrip";
+import { areas } from "../data/areas";
 import { market } from "../data/market";
+import { pros } from "../data/pros";
+import { servicePhotos } from "../lib/photos";
 import { SITE_URL } from "../lib/seo";
-import Photo from "../components/shared/Photo";
-import Avatar from "../components/shared/Avatar";
-import { sprayPhoto, kitchenPhoto, officePhoto } from "../lib/photos";
 
-// Schema.org Service — describes the one live category (Cleaning), not an
+// Schema.org Service: describes the one live category (Cleaning), not an
 // individual pro or a specific job. provider mirrors the LocalBusiness used
 // on Home.jsx by name/url only (no duplicate address block, no invented
 // rating). offers/priceRange intentionally omitted: the 14 sub-services have
@@ -37,16 +37,13 @@ const SERVICE_JSON_LD = {
   },
 };
 
-const TRUST_ROWS = [
-  { Icon: ShieldCheck, label: "Background checked & insured" },
-  { Icon: Timer, label: "Verified within 48 hours" },
-  { Icon: Wallet, label: "Pros pay to quote. You never do." },
+const CRUMBS = [
+  { to: "/", label: "Home" },
+  { to: "/categories", label: "Categories" },
 ];
 
-// /categories/cleaning — the only active category in the MVP.
+// /categories/cleaning: the only active category in the MVP.
 export default function CategoryDetail() {
-  const cleaningPros = pros.slice(0, 3);
-
   return (
     <div>
       <Seo
@@ -57,196 +54,53 @@ export default function CategoryDetail() {
         <script type="application/ld+json">{JSON.stringify(SERVICE_JSON_LD)}</script>
       </Seo>
 
-      {/* Hero band */}
-      <section className="relative flex min-h-[320px] items-end overflow-hidden py-section-sm md:min-h-[420px]">
-        <Photo
-          photo={sprayPhoto}
-          sizes="(max-width: 639px) 160vw, 100vw"
-          priority
-          alt="A gloved hand spraying cleaning solution on a wood surface"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
+      <CategoryHero
+        crumbs={CRUMBS}
+        current="Cleaning"
+        title="Cleaning services"
+        text="From window washing to move-out cleans. Compare quotes from background-checked pros in Miami."
+        photo={servicePhotos["residential-cleaning"]}
+        alt="A bright, freshly cleaned living room"
+      >
+        <Button as={Link} to="/request">
+          Post a cleaning job
+          <ArrowRight size={17} aria-hidden="true" />
+        </Button>
+      </CategoryHero>
 
-        <Container className="relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-0/80">
-            <Link to="/" className="hover:text-neutral-0">
-              Home
-            </Link>
-            <ChevronRight size={14} />
-            <Link to="/categories" className="hover:text-neutral-0">
-              Categories
-            </Link>
-            <ChevronRight size={14} />
-            <span className="text-neutral-0">Cleaning</span>
-          </nav>
+      <TrustStrip />
 
-          <h1 className="mt-4 text-display text-neutral-0">Cleaning</h1>
-          <p className="mt-3 max-w-prose68 text-bodyLarge text-neutral-0/[.88]">
-            14 services, from window washing to move-out cleans. Every pro is background checked before they ever
-            see your address.
-          </p>
-          <Button as={Link} to="/request?category=cleaning" size="lg" className="mt-6">
-            Post a cleaning job
-          </Button>
-        </Container>
-      </section>
-
-      {/* Sub-nav — Catalog is a sub-page of this category, not a top-level
-          nav item (see Navbar.jsx); this is the only place it's linked from.
-          "Overview" is this page itself. */}
-      <div className="border-b border-hairline bg-neutral-0">
-        <Container className="flex items-center gap-6 py-3 text-small font-medium">
-          <span className="text-brand-700">Overview</span>
-          <Link to="/catalog/cleaning" className="text-neutral-600 hover:text-neutral-900">
-            Catalog
-          </Link>
-          <Link to="/pros" className="text-neutral-600 hover:text-neutral-900">
-            Pros
-          </Link>
-        </Container>
-      </div>
-
-      {/* Trust row */}
-      <section className="border-b border-hairline bg-neutral-0 py-section-sm">
-        <Container className="grid gap-6 divide-y divide-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {TRUST_ROWS.map(({ Icon, label }) => (
-            <div key={label} className="flex items-center gap-3 pt-6 first:pt-0 sm:justify-center sm:px-6 sm:pt-0">
-              <Icon size={20} className="shrink-0 text-brand-400" />
-              <span className="text-body text-neutral-700">{label}</span>
-            </div>
-          ))}
-        </Container>
-      </section>
-
-      {/* All 14 sub-services */}
-      <section className="py-section-md">
+      <section id="catalog" className="pb-section-md pt-[46px] sm:pt-[62px]">
         <Container>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">What we cover</p>
-          <h2 className="mt-2 text-h2 text-neutral-900">Every cleaning service, one request away.</h2>
-          <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-            Pick a service below or describe the job in your own words. Either way, pros who cover it can send you
-            a quote.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {cleaningServices.map((service) => {
-              const Icon = getCleaningServiceIcon(service.slug);
-              return (
-                <Card
-                  key={service.slug}
-                  as={Link}
-                  to="/request?category=cleaning"
-                  className="flex flex-col gap-3 hover:border-brand-400"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-50 text-brand-700">
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <h3 className="text-h4 text-neutral-900">{service.name}</h3>
-                    <p className="mt-1 text-small text-neutral-600">{service.short}</p>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            <Button as={Link} to="/request?category=cleaning" size="lg">
-              Build your cleaning package
-              <ArrowRight size={16} />
-            </Button>
-          </div>
+          <p className="text-eyebrow uppercase text-brand-700">Service catalog</p>
+          <h2 className="mt-3 text-h2">Build your cleaning package</h2>
+          <p className="mt-3 text-neutral-500">Choose one or more services to request a quote.</p>
+          <PackageBuilder />
         </Container>
       </section>
 
-      {/* Residential vs commercial photo strip */}
-      <section className="border-t border-hairline py-section-md">
+      <section>
         <Container>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="overflow-hidden rounded-lg">
-              <Photo
-                photo={kitchenPhoto}
-                sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
-                alt="A bright, freshly cleaned residential kitchen"
-                className="h-56 w-full object-cover"
-              />
-              <div className="bg-neutral-0 p-5">
-                <h3 className="text-h4 text-neutral-900">Residential</h3>
-                <p className="mt-1 text-small text-neutral-600">
-                  Standard, deep, and move-in/out cleaning for houses, condos, and apartments.
-                </p>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-lg">
-              <Photo
-                photo={officePhoto}
-                sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
-                alt="A tidy, well-lit modern office space"
-                className="h-56 w-full object-cover"
-              />
-              <div className="bg-neutral-0 p-5">
-                <h3 className="text-h4 text-neutral-900">Commercial</h3>
-                <p className="mt-1 text-small text-neutral-600">
-                  Reliable janitorial service for offices, retail, and short-term rentals.
-                </p>
-              </div>
-            </div>
+          <div className="border-t border-hairline py-section-md">
+            <h2 className="text-h2">Cleaning by neighborhood</h2>
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {areas.map((area) => (
+                <li key={area.slug}>
+                  <Link
+                    to={`/categories/cleaning/${area.slug}`}
+                    className="flex min-h-[54px] items-center gap-3 rounded-md border border-hairline px-4 text-[15px] font-bold tracking-[-0.012em] transition-colors duration-fast hover:border-brand-700 hover:text-brand-700"
+                  >
+                    <MapPin size={18} className="shrink-0 text-brand-600" aria-hidden="true" />
+                    {area.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
-      {/* Featured cleaning pros */}
-      <section className="py-section-md">
-        <Container>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-eyebrow uppercase text-neutral-500">Building our community</p>
-              <h2 className="mt-2 text-h2 text-neutral-900">Cleaning pros on Neatlyfy.</h2>
-            </div>
-            <Link
-              to="/pros"
-              className="inline-flex min-h-tap items-center gap-1 text-body font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
-            >
-              See all pros
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {cleaningPros.map((pro) => (
-              <Card key={pro.id} className="flex flex-col items-center gap-3 text-center">
-                <Avatar pro={pro} className="h-avatarMd w-avatarMd text-[32px]" />
-                <div>
-                  <p className="text-h4 text-neutral-900">{pro.name}</p>
-                  <p className="text-small text-neutral-600">{pro.business}</p>
-                </div>
-                <div className="flex items-center gap-1 text-small text-neutral-700">
-                  <Star size={14} className="fill-star text-star" />
-                  <span className="font-semibold">{pro.rating.toFixed(1)}</span>
-                  <span className="text-neutral-500">({pro.reviewCount})</span>
-                </div>
-                <p className="text-caption text-neutral-500">{pro.neighborhood}</p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* CTA band */}
-      <section className="bg-neutral-900 py-section-md">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-h2 text-neutral-0">Ready to get it done?</h2>
-            <p className="mt-3 text-bodyLarge text-neutral-0/80">
-              Tell us the job. We cap it at five pros so they actually reply.
-            </p>
-          </div>
-          <Button as={Link} to="/request?category=cleaning" size="lg" className="w-full md:w-auto">
-            Post a cleaning job
-          </Button>
-        </Container>
-      </section>
+      <ProStrip pros={pros.slice(0, 4)} title="Meet Miami’s cleaning pros" divider />
     </div>
   );
 }

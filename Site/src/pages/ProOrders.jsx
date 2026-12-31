@@ -35,7 +35,7 @@ export default function ProOrders() {
     <Container className="py-section-md">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
+          <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
           <h1 className="mt-3 text-h2 text-neutral-900">Orders</h1>
         </div>
         <Button as={Link} to="/pro/orders/new">
@@ -75,7 +75,7 @@ export default function ProOrders() {
         <>
           <div className="mt-6 hidden overflow-x-auto rounded-lg border border-hairline md:block">
             <table className="w-full text-left text-small">
-              <thead className="bg-neutral-50 font-mono text-eyebrow uppercase text-neutral-500">
+              <thead className="bg-neutral-50 text-eyebrow uppercase text-brand-700">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Customer</th>
                   <th className="px-4 py-3 font-semibold">Service</th>

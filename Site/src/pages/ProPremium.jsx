@@ -45,7 +45,7 @@ function handleUpgradeClick() {
 export default function ProPremium() {
   return (
     <Container className="py-section-md">
-      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
+      <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">Premium</h1>
       <p className="mt-2 max-w-prose68 text-body text-neutral-600">
         Stand out in a market where every quote is a real cost. Premium doesn't change the pay-per-lead model. It
@@ -75,7 +75,7 @@ export default function ProPremium() {
         </div>
 
         <Card className="h-fit bg-neutral-900 text-neutral-0">
-          <p className="font-mono text-eyebrow uppercase text-muted-inverse">Premium plan</p>
+          <p className="text-eyebrow uppercase text-muted-inverse">Premium plan</p>
           <p className="mt-4 flex items-baseline gap-1">
             <span className="text-display text-neutral-0">$29</span>
             <span className="text-body text-neutral-300">/month</span>

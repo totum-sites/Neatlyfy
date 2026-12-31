@@ -9,6 +9,7 @@ import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
 import Seo from "./components/shared/Seo";
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./lib/seo";
 import { normalizePath } from "./lib/routes";
+import { areas } from "./data/areas";
 
 // Home stays eagerly imported: it's the landing route, and lazy-loading it
 // would add a second round trip before anything paints. Every other page is
@@ -19,6 +20,7 @@ import Home from "./pages/Home";
 
 const Categories = lazy(() => import("./pages/Categories"));
 const CategoryDetail = lazy(() => import("./pages/CategoryDetail"));
+const CleaningArea = lazy(() => import("./pages/CleaningArea"));
 const CategorySoon = lazy(() => import("./pages/CategorySoon"));
 const RequestWizard = lazy(() => import("./pages/RequestWizard"));
 const ProsList = lazy(() => import("./pages/ProsList"));
@@ -125,6 +127,14 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/categories" element={<Categories />} />
               <Route path="/categories/cleaning" element={<CategoryDetail />} />
+              {/* One route per known area, so an unknown one falls through to NotFound. */}
+              {areas.map((area) => (
+                <Route
+                  key={area.slug}
+                  path={`/categories/cleaning/${area.slug}`}
+                  element={<CleaningArea area={area} />}
+                />
+              ))}
               <Route path="/categories/:slug" element={<CategorySoon />} />
               <Route path="/pros" element={<ProsList />} />
               <Route path="/pros/:id" element={<ProProfile />} />

@@ -8,8 +8,8 @@ export default function NotFound() {
   return (
     <section className="border-t border-hairline py-section-lg">
       <Seo title="Page not found" description="This address does not match a page on Neatlyfy." noindex />
-      <Container className="max-w-2xl">
-        <p className="font-mono text-eyebrow uppercase text-neutral-500">Error 404</p>
+      <Container narrow="max-w-2xl">
+        <p className="text-eyebrow uppercase text-brand-700">Error 404</p>
         <h1 className="mt-2 text-h2 text-neutral-900">Page not found.</h1>
         <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-700">
           The address may be mistyped, or the page may have moved.

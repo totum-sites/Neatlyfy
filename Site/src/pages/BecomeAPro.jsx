@@ -108,7 +108,7 @@ export default function BecomeAPro() {
 
         <Container className="relative z-10">
           <div className="max-w-[560px]">
-            <p className="font-mono text-eyebrow uppercase text-neutral-500">For pros</p>
+            <p className="text-eyebrow uppercase text-brand-700">For pros</p>
             <h1 className="mt-3 text-display text-neutral-0">Stop chasing work. Let it come to you.</h1>
             <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-0/85">
               Set your trades and your service area. Only pay for the leads you choose to answer.
@@ -168,7 +168,7 @@ export default function BecomeAPro() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <Icon size={22} />
                 </div>
-                <p className="mt-4 font-mono text-eyebrow uppercase text-neutral-500">Step {step}</p>
+                <p className="mt-4 text-eyebrow uppercase text-brand-700">Step {step}</p>
                 <h3 className="mt-1 text-h4 text-neutral-900">{title}</h3>
                 <p className="mt-2 text-body text-neutral-700">{text}</p>
               </div>
@@ -182,8 +182,8 @@ export default function BecomeAPro() {
           rejected "a credit costs less than a coffee" line per
           composition-map.md's delta table. */}
       <section id="pricing" className="bg-neutral-900 py-section-md">
-        <Container className="max-w-3xl">
-          <p className="font-mono text-eyebrow uppercase text-muted-inverse">How pricing works</p>
+        <Container narrow="max-w-3xl">
+          <p className="text-eyebrow uppercase text-muted-inverse">How pricing works</p>
           <h2 className="mt-2 text-h2 text-neutral-0">Straight pricing, no surprise line items.</h2>
           <p className="mt-4 text-bodyLarge text-neutral-0/85">
             Most jobs cost between $8 and $30 to answer, depending on the trade. If the customer picks someone else,
@@ -198,7 +198,7 @@ export default function BecomeAPro() {
 
       {/* Application form */}
       <section id="apply" className="py-section-lg">
-        <Container className="max-w-xl">
+        <Container narrow="max-w-xl">
           {submitted ? (
             <div ref={scrollToConfirmation} className="flex flex-col items-center text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
@@ -230,7 +230,7 @@ export default function BecomeAPro() {
                     value={form.name}
                     onChange={(event) => update({ name: event.target.value })}
                     placeholder="Jane Rivera"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -243,7 +243,7 @@ export default function BecomeAPro() {
                     required
                     value={form.category}
                     onChange={(event) => update({ category: event.target.value })}
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   >
                     {categories.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -263,7 +263,7 @@ export default function BecomeAPro() {
                     required
                     value={form.area}
                     onChange={(event) => update({ area: event.target.value })}
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   >
                     <option value="">Select a neighborhood</option>
                     {market.neighborhoods.map((n) => (
@@ -286,7 +286,7 @@ export default function BecomeAPro() {
                     value={form.years}
                     onChange={(event) => update({ years: event.target.value })}
                     placeholder="5"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -300,7 +300,7 @@ export default function BecomeAPro() {
                     value={form.email}
                     onChange={(event) => update({ email: event.target.value })}
                     placeholder="jane@example.com"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -315,7 +315,7 @@ export default function BecomeAPro() {
                     value={form.phone}
                     onChange={(event) => update({ phone: event.target.value })}
                     placeholder="+1 (305) 000-0000"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 

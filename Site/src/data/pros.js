@@ -3,7 +3,8 @@
 // precedent set in spec/seed-data.json (pros carry mock per-profile numbers;
 // only *aggregate/site-wide* stats are blocked by CI-01 until real data
 // exists — see src/data/reviews.js and spec/seed-data.json `socialProof`).
-// Avatars are initials drawn by components/shared/Avatar, not photos of anyone.
+// Four have an illustrative portrait (lib/photos.js `proPhotos`), the rest show
+// initials.
 // Neighborhoods are drawn from spec/seed-data.json `market.neighborhoods` so
 // they stay consistent with the rest of the Miami seed data.
 export const pros = [

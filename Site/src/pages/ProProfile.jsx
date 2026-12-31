@@ -56,7 +56,7 @@ export default function ProProfile() {
     return (
       <Container className="flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
         <Seo title="Pro not found" description="This address does not match a pro profile on Neatlyfy." noindex />
-        <p className="font-mono text-eyebrow uppercase text-neutral-500">404</p>
+        <p className="text-eyebrow uppercase text-brand-700">404</p>
         <h1 className="mt-3 text-h2 text-neutral-900">Pro not found</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
           We couldn&apos;t find a pro at &ldquo;{id}&rdquo;. They may have moved, or the link might be off.
@@ -222,10 +222,10 @@ export default function ProProfile() {
           <aside className="lg:col-span-4 lg:col-start-9">
             <div className="lg:sticky lg:top-[96px]">
               <Card>
-                <p className="font-mono text-eyebrow uppercase text-neutral-500">Free to ask</p>
+                <p className="text-eyebrow uppercase text-brand-700">Free to ask</p>
                 <h2 className="mt-2 text-h4 text-neutral-900">Tell {firstName} about your job</h2>
 
-                <Button as={Link} to="/request" className="mt-5 w-full">
+                <Button as={Link} to={`/request?pro=${pro.slug}`} className="mt-5 w-full">
                   Request a quote
                 </Button>
                 <Button variant="outline" className="mt-3 w-full" onClick={() => setMessageNotice(true)}>

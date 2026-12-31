@@ -45,7 +45,7 @@ export default function ProInbox() {
 
   return (
     <Container className="py-section-md">
-      <p className="font-mono text-eyebrow uppercase text-neutral-500">Pro workspace</p>
+      <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
       <h1 className="mt-3 text-h2 text-neutral-900">Leads</h1>
       <p className="mt-2 max-w-prose68 text-body text-neutral-600">
         Requests from customers who want a quote.{" "}
