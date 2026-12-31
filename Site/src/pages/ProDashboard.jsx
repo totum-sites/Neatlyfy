@@ -8,6 +8,7 @@ import CustomerAvatar from "../components/pro/CustomerAvatar";
 import ProHeader from "../components/pro/ProHeader";
 import RevenueChart from "../components/pro/RevenueChart";
 import StatusBadge from "../components/pro/StatusBadge";
+import { market } from "../data/market";
 import { serviceName } from "../data/cleaningServices";
 import { currentPro } from "../data/currentPro";
 import { parseDate } from "../lib/date";
@@ -99,7 +100,7 @@ export default function ProDashboard() {
           </Button>
         }
       >
-        {longDate.format(now)} · {currentPro.neighborhood}, FL
+        {longDate.format(now)} · {currentPro.city}, {market.state}
       </ProHeader>
 
       <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-8 lg:grid-cols-4 lg:gap-4">
@@ -189,7 +190,7 @@ export default function ProDashboard() {
                     <span className="block truncate text-neutral-500 lg:hidden">{serviceName(lead.service)}</span>
                   </span>
                   <span className="hidden text-neutral-500 lg:block">{serviceName(lead.service)}</span>
-                  <span className="hidden text-neutral-500 lg:block">{lead.neighborhood}</span>
+                  <span className="hidden text-neutral-500 lg:block">{lead.city}</span>
                   <span>
                     <StatusBadge status={lead.status} />
                   </span>

@@ -15,7 +15,7 @@ export const DEFAULT_OG_IMAGE_ALT = "Neatlyfy prototype: Find a pro, not a heada
 
 export const DEFAULT_TITLE = `${SITE_NAME}: A cleaner home, without the hassle.`;
 export const DEFAULT_DESCRIPTION =
-  "Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami.";
+  "Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in the Bay Area.";
 
 export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

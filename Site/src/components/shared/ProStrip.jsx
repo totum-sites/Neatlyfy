@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Star } from "lucide-react";
 import Container from "./Container";
 import Avatar from "./Avatar";
 
-// "Meet Miami's cleaning pros". Names, ratings and counts are the sample data of
+// "Meet Bay Area cleaning pros". Names, ratings and counts are the sample data of
 // src/data/pros.js, disclosed by PrototypeBanner and the footer.
 export default function ProStrip({ pros, title, divider = false }) {
   return (
@@ -40,7 +40,7 @@ export default function ProStrip({ pros, title, divider = false }) {
                       <span className="sr-only">Rated </span>
                       <span className="font-bold text-neutral-900">{pro.rating.toFixed(1)}</span>
                       <span>
-                        ({pro.reviewCount}) · {pro.neighborhood}
+                        ({pro.reviewCount}) · {pro.city}
                       </span>
                     </span>
                   </span>

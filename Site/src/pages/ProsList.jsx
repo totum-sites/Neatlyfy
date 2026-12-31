@@ -12,7 +12,7 @@ import { market } from "../data/market";
 import Avatar from "../components/shared/Avatar";
 import { useHydrated } from "../lib/useHydrated";
 
-const NEIGHBORHOODS = [...new Set(pros.map((p) => p.neighborhood))].sort();
+const CITIES = [...new Set(pros.map((p) => p.city))].sort();
 
 const SORTERS = {
   best_match: () => 0,
@@ -23,7 +23,7 @@ const SORTERS = {
 
 // /pros — composition-map.md "4 · Pros list". All pros in src/data/pros.js
 // are cleaning pros (the only live category), so this list is effectively
-// "cleaning pros in Miami" until a second category ships. Filters run
+// "cleaning pros in the Bay Area" until a second category ships. Filters run
 // client-side over the real local array — no fake pagination, no invented
 // counts.
 export default function ProsList() {
@@ -38,7 +38,7 @@ export default function ProsList() {
   const filtered = useMemo(() => {
     let list = pros.filter((pro) => {
       const matchesService = serviceFilter === "all" || pro.services.includes(serviceFilter);
-      const matchesArea = areaFilter === "all" || pro.neighborhood === areaFilter;
+      const matchesArea = areaFilter === "all" || pro.city === areaFilter;
       return matchesService && matchesArea;
     });
     const sorter = SORTERS[sort] || SORTERS.best_match;
@@ -58,7 +58,7 @@ export default function ProsList() {
           describe the page's stable purpose, not whatever client-side filter
           state happens to be active on a given visit. */}
       <Seo
-        title={`Cleaning pros in ${market.city}, ${market.state}`}
+        title={`Cleaning pros in the ${market.region}`}
         description="Browse background-checked cleaning pros. Filter by service and area, compare ratings and experience, and view full profiles."
         path="/pros"
       />
@@ -67,7 +67,7 @@ export default function ProsList() {
         <Container>
           <p className="text-eyebrow uppercase text-brand-700">Cleaning pros</p>
           <h1 className="mt-2 text-h2 text-neutral-900">
-            {filtered.length} {filtered.length === 1 ? "pro" : "pros"} in Miami, FL
+            {filtered.length} {filtered.length === 1 ? "pro" : "pros"} in the {market.region}
           </h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
             Every pro is background checked before they ever see your address.
@@ -102,7 +102,7 @@ export default function ProsList() {
               className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All areas</option>
-              {NEIGHBORHOODS.map((n) => (
+              {CITIES.map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
@@ -189,7 +189,7 @@ export default function ProsList() {
                     <div className="mt-auto flex items-center justify-between border-t border-hairline pt-3 text-small text-neutral-600">
                       <span className="inline-flex items-center gap-1">
                         <MapPin size={14} />
-                        {pro.neighborhood}
+                        {pro.city}
                       </span>
                       <span>{pro.yearsExperience} yrs experience</span>
                     </div>
@@ -219,7 +219,7 @@ export default function ProsList() {
                       </div>
                       <div className="flex justify-between gap-3">
                         <dt className="text-neutral-500">Area</dt>
-                        <dd className="text-right font-medium text-neutral-900">{request.neighborhood}</dd>
+                        <dd className="text-right font-medium text-neutral-900">{request.city}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
                         <dt className="text-neutral-500">Timing</dt>

@@ -36,7 +36,7 @@ export default function Contact() {
     <div>
       <Seo
         title="Contact Neatlyfy"
-        description={`Contact page for Neatlyfy in ${market.city}, ${market.state}. This is a prototype, so messages aren't delivered yet.`}
+        description={`Contact page for Neatlyfy in the ${market.region}. This is a prototype, so messages aren't delivered yet.`}
         path="/contact"
       />
 
@@ -161,7 +161,7 @@ export default function Contact() {
               <div className="flex items-center gap-3">
                 <MapPin size={18} className="shrink-0 text-neutral-500" />
                 <p className="text-body text-neutral-700">
-                  {market.city}, {market.state}
+                  San Francisco Bay Area
                 </p>
               </div>
             </Card>

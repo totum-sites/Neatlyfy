@@ -38,7 +38,7 @@ const VALUES = [
   {
     Icon: MapPin,
     title: "Local first",
-    text: `We're starting in ${market.city}, ${market.state}, one neighborhood at a time, instead of spreading thin nationwide.`,
+    text: `We're starting in the ${market.region}, one city at a time, instead of spreading thin nationwide.`,
   },
   {
     Icon: Handshake,
@@ -108,7 +108,7 @@ export default function About() {
             <p>
               Neatlyfy exists to fix that. We background check every pro before they can quote a job, we match
               each request with one pro who fits instead of a pile of quotes, and we never charge the person posting
-              the job. It&apos;s early (we&apos;re a small, Miami-based platform, not a national brand yet), but the
+              the job. It&apos;s early (we&apos;re a small platform starting in the Bay Area, not a national brand yet), but the
               rules above are built into the product from day one, not bolted on later.
             </p>
           </div>

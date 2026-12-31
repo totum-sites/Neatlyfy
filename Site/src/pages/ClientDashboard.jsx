@@ -32,7 +32,7 @@ export default function ClientDashboard() {
   const serviceLabel = request?.serviceNames?.length
     ? request.serviceNames.join(", ")
     : request?.categoryName || "Cleaning service";
-  const locationLabel = [request?.address, request?.neighborhood].filter(Boolean).join(", ");
+  const locationLabel = [request?.address, request?.city].filter(Boolean).join(", ");
 
   return (
     <Container className="py-section-md">

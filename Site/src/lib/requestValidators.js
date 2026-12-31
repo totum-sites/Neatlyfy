@@ -1,7 +1,7 @@
 import { isZip } from "../data/areas.js";
 import { isDateOnly } from "./date.js";
 
-// Strips everything but digits so "+1 (305) 000-0000" and "3050000000" count
+// Strips everything but digits so "+1 (415) 000-0000" and "4150000000" count
 // the same way when checking for a real phone number.
 export const digitsOnly = (value) => value.replace(/\D/g, "");
 
@@ -11,7 +11,7 @@ export const FIELD_VALIDATORS = {
   serviceSlugs: (f) =>
     f.serviceSlugs.length > 0 || f.jobDescription.trim() ? null : "Pick at least one service, or describe the job.",
   zip: (f) => (isZip(f.zip) ? null : "Enter the 5-digit ZIP code of the job."),
-  neighborhood: (f) => (f.neighborhood ? null : "Select the neighborhood so we can match a local pro."),
+  city: (f) => (f.city ? null : "Select the city so we can match a local pro."),
   timing: (f) => (f.timing ? null : "Choose when you need the job done."),
   date: (f) =>
     f.timing !== "specific-date" || isDateOnly(f.date) ? null : "Pick the date you have in mind.",
@@ -25,7 +25,7 @@ export const FIELD_VALIDATORS = {
 export const STEPS = [
   { key: "service", label: "Service", fields: ["serviceSlugs"] },
   { key: "details", label: "Job details", fields: [] },
-  { key: "location", label: "Location", fields: ["zip", "neighborhood"] },
+  { key: "location", label: "Location", fields: ["zip", "city"] },
   { key: "timing", label: "Timing", fields: ["timing", "date"] },
   { key: "contact", label: "Contact", fields: ["name", "phone"] },
 ];

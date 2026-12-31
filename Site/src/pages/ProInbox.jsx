@@ -7,6 +7,7 @@ import CustomerAvatar from "../components/pro/CustomerAvatar";
 import FilterTabs from "../components/pro/FilterTabs";
 import ProHeader from "../components/pro/ProHeader";
 import StatusBadge from "../components/pro/StatusBadge";
+import { market } from "../data/market";
 import { serviceName } from "../data/cleaningServices";
 import { LEAD_STATUSES, STATUS_LABELS } from "../lib/erpSeed";
 import { formatDate, formatShortDate } from "../lib/format";
@@ -18,7 +19,7 @@ function LeadActions({ lead, onStatus }) {
     const params = new URLSearchParams({
       customer: lead.customerName,
       service: lead.service,
-      neighborhood: lead.neighborhood,
+      city: lead.city,
     });
     return (
       <Button as={Link} to={`/pro/orders/new?${params}`} className="w-full">
@@ -69,7 +70,7 @@ export default function ProInbox() {
   const visible = leads
     .filter((l) => filter === "all" || l.status === filter)
     .filter((l) =>
-      [l.customerName, serviceName(l.service), l.neighborhood, l.message].join(" ").toLowerCase().includes(text)
+      [l.customerName, serviceName(l.service), l.city, l.message].join(" ").toLowerCase().includes(text)
     )
     .sort((a, b) => (new Date(b.receivedAt) - new Date(a.receivedAt)) * (newestFirst ? 1 : -1));
 
@@ -157,7 +158,7 @@ export default function ProInbox() {
                         </span>
                       </span>
                       <span className="mt-0.5 block text-small text-neutral-500">
-                        {serviceName(lead.service)} · {lead.neighborhood}
+                        {serviceName(lead.service)} · {lead.city}
                       </span>
                       <span className="mt-2 block sm:hidden">
                         <StatusBadge status={lead.status} />
@@ -199,7 +200,7 @@ export default function ProInbox() {
                     <h3 className="text-[24px] font-bold leading-tight tracking-[-0.045em]">{current.customerName}</h3>
                     <p className="mt-1 flex items-center gap-1.5 text-small text-neutral-500">
                       <MapPin size={16} aria-hidden="true" />
-                      {current.neighborhood}, FL
+                      {current.city}, {market.state}
                     </p>
                   </div>
                 </div>

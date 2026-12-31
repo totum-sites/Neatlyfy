@@ -45,7 +45,7 @@ const BENEFITS = [
   {
     Icon: CalendarClock,
     title: "Work on your schedule",
-    text: "Set the trades and neighborhoods you cover. Pause anytime: no contract, no penalty.",
+    text: "Set the trades and cities you cover. Pause anytime: no contract, no penalty.",
   },
   {
     Icon: Users,
@@ -89,7 +89,7 @@ export default function BecomeAPro() {
     <div>
       <Seo
         title="Become a pro"
-        description="How Neatlyfy plans to work for service pros in Miami: $0 to join, and you pay only for leads you choose to answer. Prototype, applications aren't sent."
+        description="How Neatlyfy plans to work for service pros in the Bay Area: $0 to join, and you pay only for leads you choose to answer. Prototype, applications aren't sent."
         path="/become-a-pro"
       />
 
@@ -265,8 +265,8 @@ export default function BecomeAPro() {
                     onChange={(event) => update({ area: event.target.value })}
                     className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   >
-                    <option value="">Select a neighborhood</option>
-                    {market.neighborhoods.map((n) => (
+                    <option value="">Select a city</option>
+                    {market.cities.map((n) => (
                       <option key={n} value={n}>
                         {n}
                       </option>
@@ -314,7 +314,7 @@ export default function BecomeAPro() {
                     required
                     value={form.phone}
                     onChange={(event) => update({ phone: event.target.value })}
-                    placeholder="+1 (305) 000-0000"
+                    placeholder="+1 (415) 000-0000"
                     className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>

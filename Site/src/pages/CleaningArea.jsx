@@ -8,6 +8,7 @@ import ProStrip from "../components/shared/ProStrip";
 import Seo from "../components/shared/Seo";
 import TrustStrip from "../components/shared/TrustStrip";
 import { cleaningServices } from "../data/cleaningServices";
+import { market } from "../data/market";
 import { pros } from "../data/pros";
 import { formatPriceFrom } from "../lib/format";
 import { getCleaningServiceIcon } from "../lib/icons";
@@ -23,13 +24,14 @@ const CRUMBS = [
 // sample data.
 export default function CleaningArea({ area }) {
   const services = area.services.map((slug) => cleaningServices.find((s) => s.slug === slug));
-  const localPros = pros.filter((pro) => pro.neighborhood === area.name);
-  const requestUrl = `/request?zip=${area.zips[0]}`;
+  const localPros = pros.filter((pro) => pro.city === area.name);
+  // The city only: any ZIP picked here would be wrong for most of the city.
+  const requestUrl = `/request?city=${area.slug}`;
 
   return (
     <div>
       <Seo
-        title={`House cleaning in ${area.name}, Miami`}
+        title={`House cleaning in ${area.name}, ${market.state}`}
         description={`Cleaning in ${area.name}, matched to the right local pro: ${services.map((s) => s.name.toLowerCase()).join(", ")}. ${area.homes}`}
         path={`/categories/cleaning/${area.slug}`}
       />
