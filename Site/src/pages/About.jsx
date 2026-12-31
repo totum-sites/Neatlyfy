@@ -83,7 +83,7 @@ export default function About() {
         <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
 
         <Container className="relative z-10">
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">About Neatlyfy</p>
+          <p className="text-eyebrow uppercase text-brand-200">About Neatlyfy</p>
           <h1 className="mt-3 max-w-[720px] text-display text-neutral-0">
             We&apos;re building Neatlyfy to make hiring trusted service pros simple.
           </h1>
@@ -95,8 +95,8 @@ export default function About() {
 
       {/* Mission */}
       <section className="py-section-md">
-        <Container className="max-w-3xl">
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">Why we started</p>
+        <Container narrow="max-w-3xl">
+          <p className="text-eyebrow uppercase text-brand-700">Why we started</p>
           <h2 className="mt-2 text-h2 text-neutral-900">Hiring help shouldn&apos;t feel like a gamble.</h2>
           <div className="mt-5 space-y-4 text-body text-neutral-700">
             <p>
@@ -118,7 +118,7 @@ export default function About() {
       {/* How it works */}
       <section className="border-t border-hairline py-section-md">
         <Container>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">How the platform works</p>
+          <p className="text-eyebrow uppercase text-brand-700">How the platform works</p>
           <h2 className="mt-2 text-h2 text-neutral-900">From job to done in four steps.</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map(({ Icon, step, title, text }) => (
@@ -126,7 +126,7 @@ export default function About() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <Icon size={22} />
                 </div>
-                <p className="mt-4 font-mono text-eyebrow uppercase text-neutral-500">Step {step}</p>
+                <p className="mt-4 text-eyebrow uppercase text-brand-700">Step {step}</p>
                 <h3 className="mt-1 text-h4 text-neutral-900">{title}</h3>
                 <p className="mt-2 text-body text-neutral-700">{text}</p>
               </div>
@@ -138,7 +138,7 @@ export default function About() {
       {/* Values */}
       <section className="py-section-md">
         <Container>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">What we hold to</p>
+          <p className="text-eyebrow uppercase text-brand-700">What we hold to</p>
           <h2 className="mt-2 text-h2 text-neutral-900">The rules we build the product around.</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {VALUES.map(({ Icon, title, text }) => (
@@ -157,11 +157,11 @@ export default function About() {
       </section>
 
       {/* Honest facts band — real values only, see comment above HONEST_FACTS */}
-      <section className="bg-neutral-900 py-section-md">
+      <section className="bg-forest py-section-md">
         <Container>
           <div className="flex items-center gap-2 text-brand-400">
             <Timer size={18} />
-            <p className="font-mono text-eyebrow uppercase">Real numbers, not projections</p>
+            <p className="text-eyebrow uppercase">Real numbers, not projections</p>
           </div>
           <div className="mt-6 grid gap-6 divide-y divide-neutral-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {HONEST_FACTS.map((fact) => (

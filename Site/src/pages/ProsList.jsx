@@ -6,7 +6,7 @@ import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
 import { pros } from "../data/pros";
-import { cleaningServices } from "../data/cleaningServices";
+import { cleaningServices, serviceName } from "../data/cleaningServices";
 import * as storage from "../lib/localStorage";
 import { market } from "../data/market";
 import Avatar from "../components/shared/Avatar";
@@ -20,10 +20,6 @@ const SORTERS = {
   most_experienced: (a, b) => b.yearsExperience - a.yearsExperience,
   most_reviewed: (a, b) => b.reviewCount - a.reviewCount,
 };
-
-function serviceName(slug) {
-  return cleaningServices.find((s) => s.slug === slug)?.name || slug;
-}
 
 // /pros — composition-map.md "4 · Pros list". All pros in src/data/pros.js
 // are cleaning pros (the only live category), so this list is effectively
@@ -69,7 +65,7 @@ export default function ProsList() {
 
       <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">Cleaning pros</p>
+          <p className="text-eyebrow uppercase text-brand-700">Cleaning pros</p>
           <h1 className="mt-2 text-h2 text-neutral-900">
             {filtered.length} {filtered.length === 1 ? "pro" : "pros"} in Miami, FL
           </h1>
@@ -87,7 +83,7 @@ export default function ProsList() {
             <select
               value={serviceFilter}
               onChange={(event) => setServiceFilter(event.target.value)}
-              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All services</option>
               {cleaningServices.map((s) => (
@@ -103,7 +99,7 @@ export default function ProsList() {
             <select
               value={areaFilter}
               onChange={(event) => setAreaFilter(event.target.value)}
-              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All areas</option>
               {NEIGHBORHOODS.map((n) => (
@@ -130,7 +126,7 @@ export default function ProsList() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="best_match">Best match</option>
               <option value="top_rated">Top rated</option>
@@ -208,7 +204,7 @@ export default function ProsList() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-[136px]">
+            <div className="lg:sticky lg:top-[172px]">
               <Card>
                 {request ? (
                   <>

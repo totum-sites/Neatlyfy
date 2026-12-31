@@ -45,7 +45,7 @@ export default function ClientDashboard() {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">My projects</p>
+          <p className="text-eyebrow uppercase text-brand-700">My projects</p>
           <h1 className="mt-1 text-h2 text-neutral-900">Hi, {firstName}</h1>
         </div>
         <Link to="/" className="text-small font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">

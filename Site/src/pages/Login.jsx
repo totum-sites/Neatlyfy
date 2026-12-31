@@ -52,7 +52,7 @@ export default function Login() {
   const chatLoading = useSyncExternalStore(subscribeTawk, isTawkLoading);
 
   return (
-    <main className="flex min-h-[calc(100dvh-37px)] flex-col gap-6 overflow-x-clip bg-neutral-0 p-6 font-['DM_Sans','Inter_Fallback',sans-serif] md:grid md:grid-cols-2 md:gap-0 md:p-0">
+    <main className="flex min-h-[calc(100dvh-37px)] flex-col gap-6 overflow-x-clip bg-neutral-0 p-6 md:grid md:grid-cols-2 md:gap-0 md:p-0">
       <Seo title="Sign in" description="Sign in to your Neatlyfy account." path="/login" noindex />
 
       <div className="contents md:mx-auto md:flex md:w-full md:max-w-[640px] md:flex-col md:justify-between md:px-8 md:py-8 lg:px-10 lg:py-10">

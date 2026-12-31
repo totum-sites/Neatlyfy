@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, ArrowUpDown } from "lucide-react";
+import CtaBanner from "../components/shared/CtaBanner";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Seo from "../components/shared/Seo";
@@ -70,14 +71,14 @@ export default function Catalog() {
 
       {/* Filter bar */}
       <div className="sticky top-navbar-mobile z-sticky border-b border-hairline bg-neutral-0 md:top-navbar">
-        <Container className="flex flex-wrap items-center gap-2 py-4">
-          <div className="flex flex-1 flex-wrap gap-2">
+        <Container className="flex flex-col gap-3 py-3 md:flex-row md:items-center md:py-4">
+          <div className="flex gap-2 overflow-x-auto md:flex-1 md:flex-wrap">
             {UNIT_FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setUnitFilter(f.id)}
-                className={`inline-flex h-10 items-center rounded-full border px-4 text-small font-medium transition-colors duration-fast ${
+                className={`inline-flex h-10 shrink-0 items-center rounded-md border px-4 text-small font-medium transition-colors duration-fast ${
                   unitFilter === f.id
                     ? "border-brand-400 bg-brand-50 text-brand-700"
                     : "border-hairline-strong text-neutral-700 hover:border-brand-400"
@@ -94,7 +95,7 @@ export default function Catalog() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-full border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="default">Featured</option>
               <option value="price_asc">Price: low to high</option>
@@ -129,7 +130,7 @@ export default function Catalog() {
                       <th className="px-5 py-3 font-semibold">Description</th>
                       <th className="px-5 py-3 font-semibold">Unit</th>
                       <th className="px-5 py-3 text-right font-semibold">Starting price</th>
-                      <th className="px-5 py-3" />
+                      <th className="px-5 py-3"><span className="sr-only">Actions</span></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-hairline">
@@ -153,7 +154,7 @@ export default function Catalog() {
                             {formatPriceFrom(service.priceFrom, service.unit)}
                           </td>
                           <td className="px-5 py-4 text-right">
-                            <Button as={Link} to="/request" variant="ghost" size="sm">
+                            <Button as={Link} to={`/request?service=${service.slug}`} variant="ghost" size="sm">
                               Request
                             </Button>
                           </td>
@@ -176,7 +177,7 @@ export default function Catalog() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="text-h4 text-neutral-900">{service.name}</h3>
+                            <h2 className="text-h4 text-neutral-900">{service.name}</h2>
                             <span className="shrink-0 text-small font-semibold text-neutral-900">
                               {formatPriceFrom(service.priceFrom, service.unit)}
                             </span>
@@ -184,7 +185,7 @@ export default function Catalog() {
                           <p className="mt-1 text-small text-neutral-600">{service.short}</p>
                         </div>
                       </div>
-                      <Button as={Link} to="/request" variant="outline" className="mt-3 w-full">
+                      <Button as={Link} to={`/request?service=${service.slug}`} variant="outline" className="mt-3 w-full">
                         Request this service
                       </Button>
                     </div>
@@ -201,19 +202,14 @@ export default function Catalog() {
         </Container>
       </section>
 
-      <section className="bg-neutral-900 py-section-md">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-h2 text-neutral-0">Not sure which service you need?</h2>
-            <p className="mt-3 text-bodyLarge text-neutral-0/80">
-              Describe the job in your own words and we&apos;ll match you with pros who cover it.
-            </p>
-          </div>
-          <Button as={Link} to="/request" size="lg" className="w-full md:w-auto">
-            Describe my job
-          </Button>
-        </Container>
-      </section>
+      <CtaBanner
+        title="Not sure which service you need?"
+        text="Describe the job in your own words and we'll match you with pros who cover it."
+      >
+        <Button as={Link} to="/request" variant="accent" size="lg" className="w-full shrink-0 md:w-auto">
+          Describe my job
+        </Button>
+      </CtaBanner>
     </div>
   );
 }

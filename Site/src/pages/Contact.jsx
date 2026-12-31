@@ -42,7 +42,7 @@ export default function Contact() {
 
       <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
-          <p className="font-mono text-eyebrow uppercase text-neutral-500">Get in touch</p>
+          <p className="text-eyebrow uppercase text-brand-700">Get in touch</p>
           <h1 className="mt-2 text-h2 text-neutral-900">We&apos;d like to hear from you.</h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
             Question about a job, a pro application, or just feedback on the product? This form is part
@@ -82,7 +82,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={(event) => update({ name: event.target.value })}
                     placeholder="Jane Rivera"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 
@@ -97,7 +97,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={(event) => update({ email: event.target.value })}
                     placeholder="jane@example.com"
-                    className="mt-2 h-tap w-full rounded-full border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                 </div>
 

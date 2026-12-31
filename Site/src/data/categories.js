@@ -13,7 +13,7 @@ export const categories = [
   { slug: "carpentry",         name: "Carpentry",         icon: "Ruler",      status: "soon" },
   { slug: "roofing",           name: "Roofing",           icon: "Home",       status: "soon" },
   { slug: "pest-control",      name: "Pest Control",      icon: "Bug",        status: "soon" },
-  { slug: "appliance-repair",  name: "Appliance Repair",  icon: "Cog",        status: "soon" },
+  { slug: "appliance-repair",  name: "Appliance Repair",  icon: "Refrigerator",       status: "soon" },
   { slug: "interior-design",   name: "Interior Design",   icon: "Palette",    status: "soon" },
   { slug: "photography",       name: "Photography",       icon: "Camera",     status: "soon" },
   { slug: "tutoring",          name: "Tutoring",          icon: "BookOpen",   status: "soon" },
