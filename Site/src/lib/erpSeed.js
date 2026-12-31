@@ -16,6 +16,17 @@ import { toLocalIsoDate } from "./date.js";
 export const LEAD_STATUSES = ["new", "contacted", "won", "lost"];
 export const ORDER_STATUSES = ["scheduled", "in_progress", "completed", "cancelled"];
 
+export const STATUS_LABELS = {
+  new: "New",
+  contacted: "Contacted",
+  won: "Won",
+  lost: "Lost",
+  scheduled: "Scheduled",
+  in_progress: "In progress",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
 function daysAgo(days) {
   const d = new Date();
   d.setDate(d.getDate() - days);

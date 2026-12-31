@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, ChevronRight } from "lucide-react";
+import CtaBanner from "../components/shared/CtaBanner";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Seo from "../components/shared/Seo";
@@ -156,17 +157,11 @@ export default function Categories() {
         </Container>
       </section>
 
-      {/* DescribeCta — "faixa ink full-bleed" per composition-map.md */}
-      <section className="bg-neutral-900 py-section-md">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-xl text-h3 text-neutral-0">
-            Not sure which one you need? Tell us the job and we&apos;ll match you with the right pro.
-          </p>
-          <Button as={Link} to="/request" variant="outline_inverse" size="lg" className="w-full md:w-auto">
-            Describe my job
-          </Button>
-        </Container>
-      </section>
+      <CtaBanner title="Not sure which one you need?" text="Tell us the job and we'll match you with the right pro.">
+        <Button as={Link} to="/request" variant="accent" size="lg" className="w-full shrink-0 md:w-auto">
+          Describe my job
+        </Button>
+      </CtaBanner>
     </div>
   );
 }

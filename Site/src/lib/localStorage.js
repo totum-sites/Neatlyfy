@@ -5,6 +5,22 @@
 // no backend.
 const PREFIX = "neatlyfy:";
 
+// Told about every set() in this tab, so two components can show the same data.
+const listeners = new Set();
+export function subscribe(notify) {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+}
+
+// The stored text, for change detection. Use get() for the value.
+export function getRaw(key) {
+  try {
+    return window.localStorage.getItem(PREFIX + key);
+  } catch {
+    return null;
+  }
+}
+
 function isBrowser() {
   return typeof window !== "undefined" && !!window.localStorage;
 }
@@ -25,6 +41,7 @@ export function set(key, value) {
   if (!isBrowser()) return false;
   try {
     window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    listeners.forEach((notify) => notify());
     return true;
   } catch (err) {
     console.warn(`neatlyfy:localStorage set("${key}") failed`, err);

@@ -108,13 +108,13 @@ export default function BecomeAPro() {
 
         <Container className="relative z-10">
           <div className="max-w-[560px]">
-            <p className="text-eyebrow uppercase text-brand-700">For pros</p>
+            <p className="text-eyebrow uppercase text-brand-200">For pros</p>
             <h1 className="mt-3 text-display text-neutral-0">Stop chasing work. Let it come to you.</h1>
             <p className="mt-4 max-w-prose68 text-bodyLarge text-neutral-0/85">
               Set your trades and your service area. Only pay for the leads you choose to answer.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button as="a" href="#apply" size="lg" className="w-full sm:w-auto">
+              <Button as="a" href="#apply" size="lg" variant="accent" className="w-full sm:w-auto">
                 Create your profile
               </Button>
               <a href="#pricing" className="text-body font-semibold text-neutral-0 underline-offset-4 hover:underline">
@@ -181,7 +181,7 @@ export default function BecomeAPro() {
           spec/seed-data.json `leadPricing.approvedCopy`, replacing the
           rejected "a credit costs less than a coffee" line per
           composition-map.md's delta table. */}
-      <section id="pricing" className="bg-neutral-900 py-section-md">
+      <section id="pricing" className="bg-forest py-section-md">
         <Container narrow="max-w-3xl">
           <p className="text-eyebrow uppercase text-muted-inverse">How pricing works</p>
           <h2 className="mt-2 text-h2 text-neutral-0">Straight pricing, no surprise line items.</h2>

@@ -154,7 +154,7 @@ export default function ProProfile() {
 
             <section className="mt-10">
               <h2 className="text-h3 text-neutral-900">Recent work</h2>
-              <div className="scroll-row mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
+              <div tabIndex={0} role="group" aria-label="Recent work photos" className="scroll-row mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
                 {RECENT_WORK.map((item) => (
                   <div key={item.caption} className="w-[70%] shrink-0 sm:w-auto">
                     <Photo
@@ -172,7 +172,7 @@ export default function ProProfile() {
             <section className="mt-10 space-y-3">
               {TRUST_ROWS.map(({ Icon, label }) => (
                 <div key={label} className="flex items-center gap-3 text-body text-neutral-700">
-                  <Icon size={18} className="shrink-0 text-brand-400" />
+                  <Icon size={18} className="shrink-0 text-brand-700" />
                   {label}
                 </div>
               ))}
@@ -220,7 +220,7 @@ export default function ProProfile() {
 
           {/* StickyPanel */}
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="lg:sticky lg:top-[96px]">
+            <div className="lg:sticky lg:top-[108px]">
               <Card>
                 <p className="text-eyebrow uppercase text-brand-700">Free to ask</p>
                 <h2 className="mt-2 text-h4 text-neutral-900">Tell {firstName} about your job</h2>

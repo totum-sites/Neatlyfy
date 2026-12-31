@@ -83,7 +83,7 @@ export default function About() {
         <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
 
         <Container className="relative z-10">
-          <p className="text-eyebrow uppercase text-brand-700">About Neatlyfy</p>
+          <p className="text-eyebrow uppercase text-brand-200">About Neatlyfy</p>
           <h1 className="mt-3 max-w-[720px] text-display text-neutral-0">
             We&apos;re building Neatlyfy to make hiring trusted service pros simple.
           </h1>
@@ -157,7 +157,7 @@ export default function About() {
       </section>
 
       {/* Honest facts band — real values only, see comment above HONEST_FACTS */}
-      <section className="bg-neutral-900 py-section-md">
+      <section className="bg-forest py-section-md">
         <Container>
           <div className="flex items-center gap-2 text-brand-400">
             <Timer size={18} />

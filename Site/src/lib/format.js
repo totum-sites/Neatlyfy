@@ -50,3 +50,10 @@ export function formatDate(value) {
   if (Number.isNaN(d.getTime())) return "Not set";
   return dateFormatter.format(d);
 }
+
+// "Dec 30", for lists where the year is obvious.
+const shortDateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+export function formatShortDate(value) {
+  const d = parseDate(value);
+  return Number.isNaN(d.getTime()) ? "Not set" : shortDateFormatter.format(d);
+}

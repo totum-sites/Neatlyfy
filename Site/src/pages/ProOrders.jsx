@@ -1,30 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
-import Container from "../components/shared/Container";
 import Card from "../components/shared/Card";
 import Button from "../components/shared/Button";
-import ProNav from "../components/pro/ProNav";
+import FilterTabs from "../components/pro/FilterTabs";
+import ProHeader from "../components/pro/ProHeader";
 import StatusBadge from "../components/pro/StatusBadge";
-import { get } from "../lib/localStorage";
+import { useStoredList } from "../lib/useStored";
 import { formatCurrency, formatDate } from "../lib/format";
 import { parseDate } from "../lib/date";
-import { cleaningServices } from "../data/cleaningServices";
+import { serviceName } from "../data/cleaningServices";
 import { ORDER_STATUSES } from "../lib/erpSeed";
 
-const STATUS_LABELS = {
-  scheduled: "Scheduled",
-  in_progress: "In progress",
-  completed: "Completed",
-  cancelled: "Cancelled",
-};
-
-function serviceName(slug) {
-  return cleaningServices.find((s) => s.slug === slug)?.name || slug;
-}
-
 export default function ProOrders() {
-  const [orders] = useState(() => get("orders", []));
+  const [orders] = useStoredList("orders");
   const [filter, setFilter] = useState("all");
 
   const visible = (filter === "all" ? orders : orders.filter((o) => o.status === filter))
@@ -32,37 +21,19 @@ export default function ProOrders() {
     .sort((a, b) => parseDate(b.date) - parseDate(a.date));
 
   return (
-    <Container className="py-section-md">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-eyebrow uppercase text-brand-700">Pro workspace</p>
-          <h1 className="mt-3 text-h2 text-neutral-900">Orders</h1>
-        </div>
-        <Button as={Link} to="/pro/orders/new">
-          <Plus size={16} /> New order
-        </Button>
-      </div>
+    <>
+      <ProHeader
+        title="Orders"
+        action={
+          <Button as={Link} to="/pro/orders/new">
+            <Plus size={17} aria-hidden="true" /> New order
+          </Button>
+        }
+      >
+        Scheduled, in progress and finished jobs.
+      </ProHeader>
 
-      <div className="mt-8">
-        <ProNav />
-      </div>
-
-      <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
-        {["all", ...ORDER_STATUSES].map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => setFilter(f)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-small font-semibold transition-colors duration-instant ${
-              filter === f
-                ? "border-brand-700 bg-brand-50 text-brand-700"
-                : "border-hairline text-neutral-600 hover:border-hairline-strong"
-            }`}
-          >
-            {f === "all" ? "All" : STATUS_LABELS[f]}
-          </button>
-        ))}
-      </div>
+      <FilterTabs label="Filter orders" items={orders} statuses={ORDER_STATUSES} value={filter} onChange={setFilter} />
 
       {visible.length === 0 ? (
         <Card className="mt-6 text-center">
@@ -73,31 +44,31 @@ export default function ProOrders() {
         </Card>
       ) : (
         <>
-          <div className="mt-6 hidden overflow-x-auto rounded-lg border border-hairline md:block">
+          <div className="mt-5 hidden overflow-x-auto rounded-lg border border-hairline bg-neutral-0 md:block">
             <table className="w-full text-left text-small">
-              <thead className="bg-neutral-50 text-eyebrow uppercase text-brand-700">
+              <thead className="border-b border-hairline text-neutral-600">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Customer</th>
-                  <th className="px-4 py-3 font-semibold">Service</th>
-                  <th className="px-4 py-3 font-semibold">Date</th>
-                  <th className="px-4 py-3 font-semibold">Price</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3" />
+                  <th className="px-5 py-3.5 font-normal">Customer</th>
+                  <th className="px-5 py-3.5 font-normal">Service</th>
+                  <th className="px-5 py-3.5 font-normal">Date</th>
+                  <th className="px-5 py-3.5 font-normal">Price</th>
+                  <th className="px-5 py-3.5 font-normal">Status</th>
+                  <th className="px-5 py-4"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline bg-neutral-0">
                 {visible.map((order) => (
                   <tr key={order.id} className="hover:bg-neutral-50">
-                    <td className="px-4 py-3 font-semibold text-neutral-900">{order.customerName}</td>
-                    <td className="px-4 py-3 text-neutral-700">{serviceName(order.service)}</td>
-                    <td className="px-4 py-3 text-neutral-700">{formatDate(order.date)}</td>
-                    <td className="px-4 py-3 text-neutral-700">{formatCurrency(order.price)}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-4 font-semibold text-neutral-900">{order.customerName}</td>
+                    <td className="px-5 py-4 text-neutral-700">{serviceName(order.service)}</td>
+                    <td className="px-5 py-4 text-neutral-700">{formatDate(order.date)}</td>
+                    <td className="px-5 py-4 text-neutral-700">{formatCurrency(order.price)}</td>
+                    <td className="px-5 py-4">
                       <StatusBadge status={order.status} />
                     </td>
-                    <td className="px-4 py-3 text-right">
-                      <Link to={`/pro/orders/${order.id}`} className="font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
-                        View
+                    <td className="px-5 py-4 text-right">
+                      <Link to={`/pro/orders/${order.id}`} className="font-bold text-brand-700 hover:underline">
+                        View<span className="sr-only"> order for {order.customerName}</span>
                       </Link>
                     </td>
                   </tr>
@@ -127,6 +98,6 @@ export default function ProOrders() {
           </div>
         </>
       )}
-    </Container>
+    </>
   );
 }

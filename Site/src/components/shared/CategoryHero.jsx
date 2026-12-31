@@ -6,7 +6,7 @@ import Photo from "./Photo";
 // Mint card with the photo cut by a curve. `crumbs` are the links before `current`.
 export default function CategoryHero({ crumbs, current, title, text, photo, alt, children }) {
   return (
-    <section className="relative mx-3 flex flex-col-reverse overflow-hidden rounded-[19px] bg-brand-50 sm:mx-7 sm:min-h-[386px] sm:flex-row sm:items-center sm:rounded-[26px]">
+    <section className="relative mx-3 flex flex-col overflow-hidden rounded-[19px] bg-brand-50 sm:mx-7 sm:min-h-[386px] sm:flex-row sm:items-center sm:rounded-[26px]">
       <Photo
         photo={photo}
         sizes="(min-width: 640px) 46vw, 100vw"

@@ -77,7 +77,7 @@ export default function CategorySoon() {
               <label htmlFor="notify-email" className="sr-only">
                 Email address
               </label>
-              <div className="flex h-tap flex-1 items-center gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4">
+              <div className="flex h-tap shrink-0 items-center sm:flex-1 gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4">
                 <Mail size={18} className="shrink-0 text-neutral-500" />
                 <input
                   id="notify-email"
@@ -97,7 +97,7 @@ export default function CategorySoon() {
 
           <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-2 text-small text-neutral-600">
-              <Sparkles size={16} className="text-brand-400" />
+              <Sparkles size={16} className="shrink-0 text-brand-700" />
               Cleaning is live right now, with 14 services covered.
             </p>
             <Button as={Link} to="/categories/cleaning" variant="outline" size="sm">

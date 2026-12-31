@@ -24,3 +24,7 @@ export const cleaningServices = [
   { slug: "water-damage-cleanup", name: "Water Damage Cleanup",       short: "Cleanup and drying after a leak or flood",  priceFrom: 350,  unit: "job",    group: "specialty" },
   { slug: "management",           name: "Property Management",        short: "Recurring cleaning for managed properties", priceFrom: null, unit: "custom", group: "business" },
 ];
+
+export function serviceName(slug) {
+  return cleaningServices.find((s) => s.slug === slug)?.name || slug;
+}

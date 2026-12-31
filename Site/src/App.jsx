@@ -13,9 +13,7 @@ import { areas } from "./data/areas";
 
 // Home stays eagerly imported: it's the landing route, and lazy-loading it
 // would add a second round trip before anything paints. Every other page is
-// split into its own chunk, fetched when its route is first visited. The
-// biggest win is ProDashboard — it pulls in recharts, which was roughly a
-// third of the single bundle and is only ever needed on /pro.
+// split into its own chunk, fetched when its route is first visited.
 import Home from "./pages/Home";
 
 const Categories = lazy(() => import("./pages/Categories"));
@@ -29,6 +27,7 @@ const BecomeAPro = lazy(() => import("./pages/BecomeAPro"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Catalog = lazy(() => import("./pages/Catalog"));
+const ProLayout = lazy(() => import("./components/pro/ProLayout"));
 const ProDashboard = lazy(() => import("./pages/ProDashboard"));
 const ProInbox = lazy(() => import("./pages/ProInbox"));
 const ProOrders = lazy(() => import("./pages/ProOrders"));
@@ -86,8 +85,9 @@ export default function App() {
       <ScrollToTop />
       <DefaultSeo />
       <PrototypeBanner />
-      {/* /request and /login have their own chat button. */}
-      {!["/request", "/login"].includes(normalizePath(pathname)) && <ChatButton />}
+      {/* /request and /login have their own chat button; in the pro workspace it
+          would cover the data, and the sidebar links to help. */}
+      {!/^\/(request|login|pro(\/.*)?)$/.test(normalizePath(pathname)) && <ChatButton />}
 
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}
@@ -143,13 +143,17 @@ export default function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/catalog/cleaning" element={<Catalog />} />
               <Route path="/client" element={<ClientDashboard />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+
+            {/* Pro workspace: sidebar and top bar instead of navbar and footer. */}
+            <Route element={<ProLayout />}>
               <Route path="/pro" element={<ProDashboard />} />
               <Route path="/pro/leads" element={<ProInbox />} />
               <Route path="/pro/orders" element={<ProOrders />} />
               <Route path="/pro/orders/new" element={<OrderNew />} />
               <Route path="/pro/orders/:id" element={<OrderDetail />} />
               <Route path="/pro/premium" element={<ProPremium />} />
-              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </Suspense>

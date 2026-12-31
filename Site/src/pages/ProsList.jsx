@@ -6,7 +6,7 @@ import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
 import { pros } from "../data/pros";
-import { cleaningServices } from "../data/cleaningServices";
+import { cleaningServices, serviceName } from "../data/cleaningServices";
 import * as storage from "../lib/localStorage";
 import { market } from "../data/market";
 import Avatar from "../components/shared/Avatar";
@@ -20,10 +20,6 @@ const SORTERS = {
   most_experienced: (a, b) => b.yearsExperience - a.yearsExperience,
   most_reviewed: (a, b) => b.reviewCount - a.reviewCount,
 };
-
-function serviceName(slug) {
-  return cleaningServices.find((s) => s.slug === slug)?.name || slug;
-}
 
 // /pros — composition-map.md "4 · Pros list". All pros in src/data/pros.js
 // are cleaning pros (the only live category), so this list is effectively
@@ -208,7 +204,7 @@ export default function ProsList() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-[136px]">
+            <div className="lg:sticky lg:top-[172px]">
               <Card>
                 {request ? (
                   <>
