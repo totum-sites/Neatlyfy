@@ -5,6 +5,7 @@ import Layout from "./components/shared/Layout";
 import ErrorBoundary from "./components/shared/ErrorBoundary";
 import PrototypeBanner from "./components/shared/PrototypeBanner";
 import ChatButton from "./components/shared/ChatButton";
+import ChatNotice from "./components/shared/ChatNotice";
 import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
 import Seo from "./components/shared/Seo";
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./lib/seo";
@@ -26,6 +27,7 @@ const ProProfile = lazy(() => import("./pages/ProProfile"));
 const BecomeAPro = lazy(() => import("./pages/BecomeAPro"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const Catalog = lazy(() => import("./pages/Catalog"));
 const ProLayout = lazy(() => import("./components/pro/ProLayout"));
 const ProDashboard = lazy(() => import("./pages/ProDashboard"));
@@ -88,6 +90,7 @@ export default function App() {
       {/* /request and /login have their own chat button; in the pro workspace it
           would cover the data, and the sidebar links to help. */}
       {!/^\/(request|login|pro(\/.*)?)$/.test(normalizePath(pathname)) && <ChatButton />}
+      <ChatNotice />
 
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}
@@ -141,6 +144,7 @@ export default function App() {
               <Route path="/become-a-pro" element={<BecomeAPro />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/catalog/cleaning" element={<Catalog />} />
               <Route path="/client" element={<ClientDashboard />} />
               <Route path="*" element={<NotFound />} />

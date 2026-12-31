@@ -27,3 +27,7 @@ cliente. Cada uma precisa ser trocada antes do handoff.
       `Site/public/robots.txt` e `Site/public/sitemap.xml`. Hoje apontam para
       `https://neatlyfy.grupototum.com`. Se o cliente for para domínio próprio,
       os três mudam juntos.
+
+- [ ] **Página de privacidade**: `Site/src/pages/Privacy.jsx`. Hoje descreve só o protótipo e diz
+      que a Totum é a responsável. Trocar pela política completa, revisada por advogado, antes de o
+      site receber pedidos reais. Atualizar também se entrar formulário, pixel ou ferramenta nova.
