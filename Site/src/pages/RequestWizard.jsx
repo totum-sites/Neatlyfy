@@ -62,8 +62,8 @@ const STEPS = [
 // animating across 100% would push a horizontal scrollbar onto the page mid
 // transition. 280ms matches the `duration-base` design token.
 //
-// Enter-only, in CSS (see .wizard-step-* in index.css). Two reasons it isn't
-// framer-motion like the nav: a JS animation parks the element on opacity 0
+// Enter-only, in CSS (see .wizard-step-* in index.css). Two reasons it isn't a
+// JS animation library: a JS animation parks the element on opacity 0
 // until the frameloop runs, so anything that stalls rAF leaves the step
 // invisible — and the global prefers-reduced-motion rule in index.css only
 // reaches CSS animations. Remounting on `key={step}` is what replays it.
@@ -890,11 +890,8 @@ export default function RequestWizard() {
             )}
           </div>
 
-          {/* pr-20 below md keeps the primary action clear of the floating chat
-              launcher, which used to cover 46% of this button and swallow the
-              tap aimed at it. */}
           {!submitted && (
-            <div className="fixed inset-x-0 bottom-0 z-mobileBar mt-8 flex items-center justify-between gap-4 border-t border-hairline bg-neutral-25/95 px-6 py-4 pr-20 backdrop-blur md:static md:z-auto md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+            <div className="fixed inset-x-0 bottom-0 z-mobileBar mt-8 flex items-center justify-between gap-4 border-t border-hairline bg-neutral-25/95 px-6 py-4 backdrop-blur md:static md:z-auto md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
               {step > 1 ? (
                 <button
                   type="button"

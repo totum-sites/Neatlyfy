@@ -11,18 +11,19 @@
     -->
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Design system v2 (spec/design-tokens.json): Inter carrega todo o texto
-      humano, Geist Mono so os rotulos tecnicos em caixa-alta. Sao carregados
-      exatamente tres pesos de Inter — 400 ler, 500 interagir, 600 anunciar.
-      O sistema nao tem bold 700, entao pedir 700 aqui so faria o browser
-      sintetizar um peso falso.
+      Fonts are self hosted (@font-face in src/index.css). Inter carries all the
+      human text, Geist Mono only the uppercase technical labels. Exactly three
+      Inter weights are used: 400 to read, 500 to interact, 600 to announce.
+      The system has no bold 700, so asking for it would only make the browser
+      fake one. Only Inter latin is preloaded: every page needs it first.
     -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/src/assets/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <title>Neatlyfy: A cleaner home, without the hassle.</title>
 
@@ -48,39 +49,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-
-    <!--
-      Tawk.to live chat widget — TEMPORARY account, replace before client
-      handoff. This property belongs to Rael, not to the client; chats land in
-      his inbox. Swap both IDs for the client's own property at handoff.
-      Tracked in TODO_CLIENT_HANDOFF.md at the repo root.
-    -->
-    <script type="text/javascript">
-      var Tawk_API = Tawk_API || {};
-      var Tawk_LoadStart = new Date();
-
-      // The launcher defaults to the bottom-right on every breakpoint, which
-      // on a phone put it on top of the primary action: on /request it covered
-      // 46% of the "Continue" button, and elementFromPoint returned the chat
-      // iframe, so taps aimed at the button opened the chat instead. Moving it
-      // to the bottom-left on mobile clears the CTA; desktop keeps the
-      // conventional right-hand position, where nothing overlaps it.
-      Tawk_API.customStyle = {
-        visibility: {
-          desktop: { position: "br", xOffset: 24, yOffset: 24 },
-          mobile: { position: "bl", xOffset: 12, yOffset: 12 },
-        },
-      };
-
-      (function () {
-        var s1 = document.createElement("script");
-        var s0 = document.getElementsByTagName("script")[0];
-        s1.async = true;
-        s1.src = "https://embed.tawk.to/6a94114679e6f6344bbeafda/1k1966vbi";
-        s1.charset = "UTF-8";
-        s1.setAttribute("crossorigin", "*");
-        s0.parentNode.insertBefore(s1, s0);
-      })();
-    </script>
   </body>
 </html>

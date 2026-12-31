@@ -16,6 +16,10 @@ import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
+import Photo from "../components/shared/Photo";
+import Avatar from "../components/shared/Avatar";
+import { windowPhoto, bedroomPhoto } from "../lib/photos";
+import { HOME_HERO_SIZES } from "../lib/heroPhoto";
 import { categories } from "../data/categories";
 import { cleaningServices } from "../data/cleaningServices";
 import { pros } from "../data/pros";
@@ -49,14 +53,6 @@ const LOCAL_BUSINESS_JSON_LD = {
     name: `${market.city}, ${market.state}`,
   },
 };
-
-// Unsplash, keyword "cleaning service" — a pro wiping down a window in
-// gloves. Chosen (and pixel-checked) over source.unsplash.com, which now
-// 503s: every image on this page is a direct images.unsplash.com/<photo-id>
-// URL, verified to resolve before use. See AUTOLOOP_LOG.md.
-const HERO_IMAGE = "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80";
-// Unsplash, keyword "residential cleaner" — a bright, freshly made bedroom.
-const CLEANING_TILE_IMAGE = "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=900&q=80";
 
 const HERO_CHIP_SLUGS = ["cleaning", "plumbing", "electrical", "moving", "painting"];
 
@@ -108,15 +104,18 @@ export default function Home() {
         title="Neatlyfy: Find a pro, not a headache."
         description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami, FL."
         path="/"
-        image={HERO_IMAGE}
+        image={DEFAULT_OG_IMAGE}
       >
         <script type="application/ld+json">{JSON.stringify(LOCAL_BUSINESS_JSON_LD)}</script>
       </Seo>
 
       {/* Hero — composition-map.md "1 · Home" */}
       <section className="relative flex h-[78vh] min-h-[560px] items-end overflow-hidden md:h-[82vh]">
-        <img
-          src={HERO_IMAGE}
+        <Photo
+          photo={windowPhoto}
+          sizes={HOME_HERO_SIZES}
+          portrait
+          priority
           alt="A cleaning professional in yellow gloves wiping down a window"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -230,8 +229,9 @@ export default function Home() {
             to="/categories/cleaning"
             className="group relative mt-8 block h-56 overflow-hidden rounded-lg sm:h-64"
           >
-            <img
-              src={CLEANING_TILE_IMAGE}
+            <Photo
+              photo={bedroomPhoto}
+              sizes="(min-width: 1200px) 1136px, 100vw"
               alt="A bright, freshly cleaned bedroom"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-base group-hover:scale-105"
             />
@@ -327,11 +327,7 @@ export default function Home() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featuredPros.map((pro) => (
               <Card key={pro.id} className="flex flex-col items-center gap-3 text-center">
-                <img
-                  src={pro.avatar}
-                  alt={`${pro.name}, ${pro.business}`}
-                  className="h-avatarMd w-avatarMd rounded-full object-cover"
-                />
+                <Avatar pro={pro} className="h-avatarMd w-avatarMd text-[32px]" />
                 <div>
                   <p className="text-h4 text-neutral-900">{pro.name}</p>
                   <p className="text-small text-neutral-600">{pro.business}</p>

@@ -15,13 +15,8 @@ import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import { categories } from "../data/categories";
 import { market } from "../data/market";
-
-// Unsplash, same gloved-hand-spraying-wood photo already validated for
-// CategoryDetail.jsx's hero — reused here with a grayscale filter per
-// composition-map.md's note that the offer side ("For pros") gets a
-// near-monochrome treatment with the brand green as the only accent, to read visually
-// distinct from the demand side.
-const HERO_IMAGE = "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80";
+import Photo from "../components/shared/Photo";
+import { sprayPhoto } from "../lib/photos";
 
 // $0-to-join and the 48h verification SLA are real (spec/seed-data.json
 // `socialProof.verificationSla`). "5 max quotes per job" is the platform's
@@ -91,10 +86,13 @@ export default function BecomeAPro() {
 
   return (
     <div>
-      {/* Hero */}
+      {/* Hero. Grayscale photo so the pro side reads apart from the customer side,
+          with brand green as the only accent. */}
       <section className="relative flex min-h-[520px] items-end overflow-hidden py-section-md md:min-h-[68vh]">
-        <img
-          src={HERO_IMAGE}
+        <Photo
+          photo={sprayPhoto}
+          sizes="(max-width: 639px) 230vw, 100vw"
+          priority
           alt="A cleaning professional spraying solution on a wood surface"
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />

@@ -9,6 +9,7 @@ import { pros } from "../data/pros";
 import { cleaningServices } from "../data/cleaningServices";
 import * as storage from "../lib/localStorage";
 import { market } from "../data/market";
+import Avatar from "../components/shared/Avatar";
 
 const NEIGHBORHOODS = [...new Set(pros.map((p) => p.neighborhood))].sort();
 
@@ -153,11 +154,7 @@ export default function ProsList() {
                 {filtered.map((pro) => (
                   <Card key={pro.id} className="flex flex-col gap-4">
                     <div className="flex items-start gap-3">
-                      <img
-                        src={pro.avatar}
-                        alt={`${pro.name}, ${pro.business}`}
-                        className="h-avatarMd w-avatarMd shrink-0 rounded-full object-cover"
-                      />
+                      <Avatar pro={pro} className="h-avatarMd w-avatarMd text-[32px]" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <p className="truncate text-h4 text-neutral-900">{pro.name}</p>
