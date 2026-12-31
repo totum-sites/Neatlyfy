@@ -1,30 +1,48 @@
-import { categories } from "../data/categories.js";
+import { areaByZip, isZip } from "../data/areas.js";
 import { cleaningServices } from "../data/cleaningServices.js";
+import { jobQuestions } from "../data/jobQuestions.js";
 import { market } from "../data/market.js";
+import { pros } from "../data/pros.js";
 import { isDateOnly } from "./date.js";
-import { FIELD_VALIDATORS, STEP_FIELDS } from "./requestValidators.js";
+import { STEPS, failingFields } from "./requestValidators.js";
 
 const DRAFT_KEY = "neatlyfy:requestDraft";
 export const TIMING_IDS = ["this-week", "this-month", "specific-date", "flexible"];
 export const MAX_PHOTOS = 6;
 
 export const EMPTY_FORM = {
-  name: "",
-  phone: "",
-  categorySlug: "",
   serviceSlugs: [],
   jobDescription: "",
-  address: "",
+  details: {},
+  zip: "",
   neighborhood: "",
+  address: "",
   accessNotes: "",
   timing: "",
   date: "",
-  notes: "",
+  proSlugs: [],
+  name: "",
+  phone: "",
 };
 
-const TEXT_FIELDS = ["name", "phone", "jobDescription", "address", "accessNotes", "notes"];
+const TEXT_FIELDS = ["name", "phone", "jobDescription", "address", "accessNotes"];
 
-const isActiveCategory = (slug) => categories.some((c) => c.slug === slug && c.status === "active");
+const knownServices = (slugs) => cleaningServices.map((s) => s.slug).filter((slug) => slugs.includes(slug));
+const knownPros = (slugs) =>
+  slugs.filter((slug, i) => pros.some((p) => p.slug === slug) && slugs.indexOf(slug) === i).slice(0, market.quoteCap);
+
+function sanitizeDetails(raw) {
+  const clean = {};
+  for (const { id, options, multiple } of jobQuestions) {
+    if (multiple) {
+      const picked = Array.isArray(raw[id]) ? options.filter((o) => raw[id].includes(o)) : [];
+      if (picked.length) clean[id] = picked;
+    } else if (options.includes(raw[id])) {
+      clean[id] = raw[id];
+    }
+  }
+  return clean;
+}
 
 // Stored data can be stale or hand-edited. Keep only the values the form can
 // hold, and drop the rest.
@@ -34,21 +52,24 @@ export function sanitizeDraft(raw) {
   for (const field of TEXT_FIELDS) {
     if (typeof raw[field] === "string") clean[field] = raw[field];
   }
-  if (isActiveCategory(raw.categorySlug)) clean.categorySlug = raw.categorySlug;
-  if (Array.isArray(raw.serviceSlugs)) {
-    clean.serviceSlugs = cleaningServices.map((s) => s.slug).filter((slug) => raw.serviceSlugs.includes(slug));
-  }
+  if (Array.isArray(raw.serviceSlugs)) clean.serviceSlugs = knownServices(raw.serviceSlugs);
+  if (raw.details && typeof raw.details === "object") clean.details = sanitizeDetails(raw.details);
+  if (isZip(raw.zip)) clean.zip = raw.zip;
   if (market.neighborhoods.includes(raw.neighborhood)) clean.neighborhood = raw.neighborhood;
   if (TIMING_IDS.includes(raw.timing)) clean.timing = raw.timing;
   if (isDateOnly(raw.date)) clean.date = raw.date;
+  if (Array.isArray(raw.proSlugs)) clean.proSlugs = knownPros(raw.proSlugs);
   if (Array.isArray(raw.photos)) {
     clean.photos = raw.photos.filter((p) => typeof p === "string").slice(0, MAX_PHOTOS);
   }
   return clean;
 }
 
+// Query params read once on arrival, then removed from the URL.
+export const ARRIVAL_PARAMS = ["edit", "q", "service", "zip", "pro"];
+
 // What the wizard starts with. Later sources win: old draft, saved request
-// (?edit=1), ?category=, ?q=.
+// (?edit=1), then the link that brought the visitor (?service=a,b ?q= ?zip= ?pro=).
 export function initialDraft({ params, draft, contact, request }) {
   let data = sanitizeDraft(draft);
   if (params.get("edit") === "1") {
@@ -58,18 +79,44 @@ export function initialDraft({ params, draft, contact, request }) {
   }
   const { photos = [], ...fields } = data;
   const form = { ...EMPTY_FORM, ...fields };
-  if (isActiveCategory(params.get("category"))) form.categorySlug = params.get("category");
+
+  const services = knownServices((params.get("service") ?? "").split(","));
+  if (services.length) form.serviceSlugs = services;
   const query = params.get("q")?.trim();
   if (query) form.jobDescription = query;
+  if (isZip(params.get("zip"))) Object.assign(form, zipPatch(params.get("zip")));
+  const linkedPros = knownPros([params.get("pro")]);
+  if (linkedPros.length) form.proSlugs = linkedPros;
   return { form, photos };
+}
+
+// A known ZIP also fills the neighborhood; an unknown one leaves the choice alone.
+export function zipPatch(zip) {
+  const area = areaByZip(zip);
+  return area ? { zip, neighborhood: area.name } : { zip };
 }
 
 // The URL may only point as far as the first step that still has an invalid field.
 export function clampStep(raw, form) {
-  const steps = Object.keys(STEP_FIELDS).map(Number);
+  const steps = STEPS.map((_, i) => i + 1);
   const requested = steps.find((s) => String(s) === raw) ?? 1;
-  const firstInvalid = steps.find((s) => STEP_FIELDS[s].some((field) => FIELD_VALIDATORS[field](form)));
+  const firstInvalid = steps.find((s) => failingFields(s, form).length > 0);
   return Math.min(requested, firstInvalid ?? steps.length);
+}
+
+// Pros who do at least one of the picked services: same neighborhood first, then
+// the ones who cover more of the job, then rating. The sample pros have no
+// calendar, so this never claims anyone is available.
+export function matchPros({ serviceSlugs, neighborhood }) {
+  const covered = (pro) => pro.services.filter((slug) => serviceSlugs.includes(slug)).length;
+  return pros
+    .filter((pro) => serviceSlugs.length === 0 || covered(pro) > 0)
+    .sort(
+      (a, b) =>
+        (b.neighborhood === neighborhood) - (a.neighborhood === neighborhood) ||
+        covered(b) - covered(a) ||
+        b.rating - a.rating
+    );
 }
 
 // sessionStorage can throw (blocked storage, quota), and the wizard works without it.
