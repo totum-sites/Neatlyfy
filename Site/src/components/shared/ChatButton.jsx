@@ -5,7 +5,7 @@ import { openTawkChat, subscribeTawk, isTawkLoading } from "../../lib/tawk";
 // Floating chat launcher. z-sticky plus an earlier place in the DOM than the
 // navbar keeps it under the mobile menu drawer.
 export default function ChatButton() {
-  const loading = useSyncExternalStore(subscribeTawk, isTawkLoading);
+  const loading = useSyncExternalStore(subscribeTawk, isTawkLoading, isTawkLoading);
   const Icon = loading ? LoaderCircle : MessageCircle;
 
   return (

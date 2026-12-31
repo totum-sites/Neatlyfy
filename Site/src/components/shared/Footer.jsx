@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Container from "./Container";
+import { useHydrated } from "../../lib/useHydrated";
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from "./SocialIcons";
 
 // Neatlyfy has no real social accounts yet, so every href is null and the
@@ -15,7 +16,8 @@ const SOCIAL_LINKS = [
 // phases per NEATLYFY-AUTOLOOP-PROMPT.md. Footer bg uses neutral.950, the
 // "one step darker than ink" token measured from the approved mockup.
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // The prerendered HTML carries the build year until the browser takes over.
+  const year = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
 
   return (
     <footer className="bg-neutral-950 text-neutral-0">

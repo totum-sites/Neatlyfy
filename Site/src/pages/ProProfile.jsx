@@ -4,6 +4,7 @@ import { Star, ShieldCheck, Timer, Wallet, MapPin, Calendar, Briefcase, MessageC
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
+import Seo from "../components/shared/Seo";
 import { pros } from "../data/pros";
 import { reviews } from "../data/reviews";
 import { cleaningServices } from "../data/cleaningServices";
@@ -54,6 +55,7 @@ export default function ProProfile() {
   if (!pro) {
     return (
       <Container className="flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
+        <Seo title="Pro not found" description="This address does not match a pro profile on Neatlyfy." noindex />
         <p className="font-mono text-eyebrow uppercase text-neutral-500">404</p>
         <h1 className="mt-3 text-h2 text-neutral-900">Pro not found</h1>
         <p className="mt-3 max-w-prose68 text-body text-neutral-700">
@@ -71,6 +73,12 @@ export default function ProProfile() {
 
   return (
     <div>
+      <Seo
+        title={`${pro.name}, sample profile`}
+        description={`A sample profile in the Neatlyfy prototype. ${pro.name} is fictional and shows what a pro page looks like.`}
+        path={`/pros/${pro.slug}`}
+      />
+
       {/* CoverStrip */}
       <div className="relative h-[140px] overflow-hidden md:h-[22vh] md:min-h-[220px]">
         <Photo

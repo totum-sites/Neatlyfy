@@ -10,6 +10,7 @@ import { cleaningServices } from "../data/cleaningServices";
 import * as storage from "../lib/localStorage";
 import { market } from "../data/market";
 import Avatar from "../components/shared/Avatar";
+import { useHydrated } from "../lib/useHydrated";
 
 const NEIGHBORHOODS = [...new Set(pros.map((p) => p.neighborhood))].sort();
 
@@ -34,7 +35,9 @@ export default function ProsList() {
   const [areaFilter, setAreaFilter] = useState("all");
   const [sort, setSort] = useState("best_match");
 
-  const request = useMemo(() => storage.get("request"), []);
+  // The saved request only exists in the browser, not in the prerendered HTML.
+  const hydrated = useHydrated();
+  const request = useMemo(() => (hydrated ? storage.get("request") : null), [hydrated]);
 
   const filtered = useMemo(() => {
     let list = pros.filter((pro) => {

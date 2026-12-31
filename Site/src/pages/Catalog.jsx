@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, ArrowUpDown } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 import { cleaningServices } from "../data/cleaningServices";
 import { getCleaningServiceIcon } from "../lib/icons";
 import { formatPriceFrom } from "../lib/format";
@@ -40,6 +41,12 @@ export default function Catalog() {
 
   return (
     <div>
+      <Seo
+        title="Cleaning services catalog"
+        description={`All ${cleaningServices.length} cleaning services with starting prices, by billing unit. A prototype with sample data.`}
+        path="/catalog/cleaning"
+      />
+
       <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-500">

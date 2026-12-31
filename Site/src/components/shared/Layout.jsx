@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ErrorBoundary from "./ErrorBoundary";
+import { normalizePath } from "../../lib/routes";
 
 // Routes whose hero sits directly under a floating/transparent navbar
 // (composition-map.md: "Navbar/transparent"). /request opts out of Layout
@@ -10,7 +11,7 @@ const TRANSPARENT_ROUTES = ["/become-a-pro"];
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const transparent = TRANSPARENT_ROUTES.includes(pathname);
+  const transparent = TRANSPARENT_ROUTES.includes(normalizePath(pathname));
 
   return (
     // `relative` anchors the transparent (absolute) navbar here, so it sits

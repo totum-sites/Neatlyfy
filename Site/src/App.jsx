@@ -1,13 +1,14 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { Toaster } from "sonner";
 import Layout from "./components/shared/Layout";
 import ErrorBoundary from "./components/shared/ErrorBoundary";
 import PrototypeBanner from "./components/shared/PrototypeBanner";
 import ChatButton from "./components/shared/ChatButton";
 import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
-import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "./lib/seo";
+import Seo from "./components/shared/Seo";
+import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./lib/seo";
+import { normalizePath } from "./lib/routes";
 
 // Home stays eagerly imported: it's the landing route, and lazy-loading it
 // would add a second round trip before anything paints. Every other page is
@@ -54,70 +55,25 @@ function ScrollToTop() {
   // polyfill, injected widget) and returns a value, every client-side
   // navigation threw "TypeError: x is not a function" from the commit phase
   // and blanked the whole app until a manual reload.
+  // Not on first load: the HTML is readable before the script runs, and the
+  // visitor may already have scrolled.
+  const previous = useRef(pathname);
   useEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }
 
-// Routes that render their own <Seo> (src/components/shared/Seo.jsx) — the 7
-// pages in Fase 6 scope: Home, CategoryDetail, Categories, ProsList, About,
-// Contact, ProDashboard. /login and /client (Sprint 2) also render their own.
-//
-// Why this list exists at all: react-helmet-async 3.0.0 on React 19 only
-// dedupes <title> across multiple simultaneously-mounted <Helmet> instances
-// (confirmed empirically — React 19's native head-hoisting keeps just the
-// last-rendered <title>, but does NOT dedupe plain <meta> tags sharing the
-// same name/property the way classic react-helmet used to). A default
-// site-wide <Helmet> that's always mounted, plus a page-level one on top,
-// produced two <meta name="description">, two og:title, etc. in the live DOM
-// on every one of these 7 pages — exactly the pages this phase most needs to
-// be correct — instead of the page's tags cleanly overriding the default's.
-// Rendering the default Helmet ONLY on routes that don't already have their
-// own guarantees at most one Helmet contributes meta tags per route, so
-// there's never a duplicate. The tradeoff: routes outside both this list and
-// Fase 6 scope (e.g. /request, /pros/:id, /become-a-pro, /catalog/cleaning,
-// the other /pro/* screens) fall back to this default rather than getting
-// dedicated copy — acceptable for now per the phase's explicit "pelo menos
-// estas 7 páginas" scope; a future phase can either add more <Seo> usages or
-// revisit with SSR/prerendering, which sidesteps this limitation entirely.
-const ROUTES_WITH_OWN_SEO = [
-  "/",
-  "/categories",
-  "/categories/cleaning",
-  "/pros",
-  "/about",
-  "/contact",
-  "/pro",
-  "/login",
-  "/client",
-  "/request",
-];
+// Every page renders its own <Seo>, except these ERP screens. Only one Helmet
+// may be mounted per route: React 19 does not merge duplicate <meta> tags.
+const ROUTES_WITH_DEFAULT_SEO = /^\/pro\/(leads|premium|orders(\/[^/]+)?)$/i;
 
 function DefaultSeo() {
-  const { pathname } = useLocation();
-  if (ROUTES_WITH_OWN_SEO.includes(pathname)) return null;
-
-  const title = `${SITE_NAME}: A cleaner home, without the hassle.`;
-  const description =
-    "Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami.";
-
-  return (
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={DEFAULT_OG_IMAGE} />
-      <meta property="og:url" content={SITE_URL} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
-    </Helmet>
-  );
+  const path = normalizePath(useLocation().pathname);
+  if (!ROUTES_WITH_DEFAULT_SEO.test(path)) return null;
+  return <Seo title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} path={path} />;
 }
 
 export default function App() {
@@ -129,7 +85,7 @@ export default function App() {
       <DefaultSeo />
       <PrototypeBanner />
       {/* /request has its own chat button. */}
-      {pathname !== "/request" && <ChatButton />}
+      {normalizePath(pathname) !== "/request" && <ChatButton />}
 
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}

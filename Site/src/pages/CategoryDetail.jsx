@@ -37,9 +37,6 @@ const SERVICE_JSON_LD = {
   },
 };
 
-// Social preview only. The page itself uses the local copy of this photo.
-const OG_IMAGE = "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80";
-
 const TRUST_ROWS = [
   { Icon: ShieldCheck, label: "Background checked & insured" },
   { Icon: Timer, label: "Verified within 48 hours" },
@@ -56,7 +53,6 @@ export default function CategoryDetail() {
         title="Cleaning services in Miami, FL"
         description="14 cleaning services, from window washing to move-out cleans. Every pro is background checked before they ever see your address."
         path="/categories/cleaning"
-        image={OG_IMAGE}
       >
         <script type="application/ld+json">{JSON.stringify(SERVICE_JSON_LD)}</script>
       </Seo>

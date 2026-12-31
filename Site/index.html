@@ -28,22 +28,9 @@
     <title>Neatlyfy: A cleaner home, without the hassle.</title>
 
     <!--
-      NOTE (Fase 6 — SEO + Chat + Social): description and OG/Twitter meta
-      tags used to be hardcoded here, but react-helmet-async doesn't remove
-      or replace tags it didn't create itself — it only APPENDS its own. With
-      a static <meta name="description"> already sitting in this file, every
-      page's <Seo> (src/components/shared/Seo.jsx) ended up producing a
-      second, competing meta tag instead of overriding this one (confirmed:
-      document.querySelector kept returning this stale one, since it's first
-      in DOM order). Fixed by moving ALL of that to a single default <Helmet>
-      rendered once at the top of src/App.jsx — react-helmet-async correctly
-      merges/dedupes nested <Helmet> instances within its own React tree
-      (that's its whole purpose), so the per-page <Seo> on Home, CategoryDetail,
-      Categories, ProsList, About, Contact, and ProDashboard now genuinely
-      overrides the site-wide default instead of duplicating it. <title>
-      alone stays hardcoded above as the pre-hydration fallback — it's a
-      singleton DOM node Helmet mutates in place, not one it appends, so it
-      never had this duplication problem.
+      Title only. Description, canonical and OG/Twitter tags come from each
+      page's <Seo>: the build writes them here for every public page
+      (scripts/prerender.js), replacing this title.
     -->
   </head>
   <body>

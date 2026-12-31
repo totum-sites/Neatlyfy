@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/(request|login|client|pro)", "destination": "/app.html" },
+    { "source": "/pro/(leads|orders|premium)", "destination": "/app.html" },
+    { "source": "/pro/orders/:id", "destination": "/app.html" }
+  ]
 }

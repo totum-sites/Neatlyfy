@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
+import Seo from "../components/shared/Seo";
 
 // Catch-all for unknown URLs, also used by CategorySoon for unknown slugs.
 export default function NotFound() {
   return (
     <section className="border-t border-hairline py-section-lg">
+      <Seo title="Page not found" description="This address does not match a page on Neatlyfy." noindex />
       <Container className="max-w-2xl">
         <p className="font-mono text-eyebrow uppercase text-neutral-500">Error 404</p>
         <h1 className="mt-2 text-h2 text-neutral-900">Page not found.</h1>
