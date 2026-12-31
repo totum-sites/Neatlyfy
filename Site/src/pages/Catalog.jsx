@@ -55,8 +55,8 @@ export default function Catalog() {
           </nav>
           <h1 className="mt-3 text-h2 text-neutral-900">Cleaning services catalog.</h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
-            All 14 cleaning services in one place, with starting prices. Filter by billing unit or sort by price —
-            every number below matches what pros quote from.
+            All 14 cleaning services in one place, with starting prices. Filter by billing unit or sort by price.
+            Every number below matches what pros quote from.
           </p>
         </Container>
       </section>

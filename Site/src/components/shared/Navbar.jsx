@@ -7,9 +7,8 @@ import { DropdownNavigation } from "../ui/dropdown-navigation";
 import { NAV_ITEMS, MOBILE_NAV_SECTIONS } from "../../data/navMenu";
 
 // `transparent` is used on hero pages (e.g. /become-a-pro) where the navbar
-// floats over a photo instead of sitting on a solid bar. Language toggle is
-// visual only for now — copy stays 100% EN until real i18n lands (see
-// NEATLYFY-AUTOLOOP-PROMPT.md defaults).
+// floats over a photo instead of sitting on a solid bar. There is no language
+// toggle: copy is EN only until real i18n lands.
 //
 // Desktop nav is a hover/focus mega-menu (components/ui/dropdown-navigation).
 // "Dashboard" is no longer a top-level link: it's the first entry under
@@ -18,7 +17,6 @@ import { NAV_ITEMS, MOBILE_NAV_SECTIONS } from "../../data/navMenu";
 // directly.
 export default function Navbar({ transparent = false }) {
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState("EN");
 
   const logoSrc = transparent ? "/brand/neatlyfy-logo-inverse.svg" : "/brand/neatlyfy-logo.svg";
   const headerClasses = transparent
@@ -37,19 +35,6 @@ export default function Navbar({ transparent = false }) {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setLang((l) => (l === "EN" ? "ES" : "EN"))}
-            aria-label="Toggle language (visual only, translation not yet available)"
-            className={`hidden rounded-sm px-2 py-1 text-caption sm:inline-flex ${
-              transparent ? "text-neutral-0/80 hover:text-neutral-0" : "text-neutral-600 hover:text-neutral-900"
-            }`}
-          >
-            <span className={lang === "EN" ? "font-semibold" : ""}>EN</span>
-            <span className="mx-1">|</span>
-            <span className={lang === "ES" ? "font-semibold" : ""}>ES</span>
-          </button>
-
           <Button
             as={Link}
             to="/login"

@@ -143,8 +143,8 @@ export default function ProProfile() {
               <h2 className="text-h3 text-neutral-900">Recent work</h2>
               <div className="scroll-row mt-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
                 {RECENT_WORK.map((photo) => (
-                  <div key={photo.caption} className="w-[70%] shrink-0 overflow-hidden rounded-lg sm:w-auto">
-                    <img src={photo.src} alt={photo.alt} className="h-40 w-full object-cover" />
+                  <div key={photo.caption} className="w-[70%] shrink-0 sm:w-auto">
+                    <img src={photo.src} alt={photo.alt} className="h-40 w-full rounded-lg object-cover" />
                     <p className="mt-2 text-caption text-neutral-500">{photo.caption}</p>
                   </div>
                 ))}

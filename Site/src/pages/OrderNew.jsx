@@ -6,6 +6,7 @@ import Card from "../components/shared/Card";
 import Button from "../components/shared/Button";
 import ProNav from "../components/pro/ProNav";
 import { get, set } from "../lib/localStorage";
+import { todayLocalIso } from "../lib/date";
 import { cleaningServices } from "../data/cleaningServices";
 import { market } from "../data/market";
 import { ORDER_STATUSES } from "../lib/erpSeed";
@@ -16,10 +17,6 @@ const STATUS_LABELS = {
   completed: "Completed",
   cancelled: "Cancelled",
 };
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 // Reads `?customer=&service=&neighborhood=` so ProInbox's "Create order" on
 // a won lead can hand off straight into a pre-filled form — no localStorage
@@ -37,7 +34,7 @@ export default function OrderNew() {
     customerName: searchParams.get("customer") || "",
     service: initialService,
     neighborhood: searchParams.get("neighborhood") || market.neighborhoods[0],
-    date: todayIso(),
+    date: todayLocalIso(),
     price: cleaningServices.find((s) => s.slug === initialService)?.priceFrom ?? "",
     status: "scheduled",
     notes: "",

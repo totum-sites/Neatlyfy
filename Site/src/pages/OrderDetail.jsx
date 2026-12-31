@@ -136,7 +136,7 @@ export default function OrderDetail() {
               </div>
               <div className="sm:col-span-2">
                 <dt className="font-mono text-eyebrow uppercase text-neutral-500">Notes</dt>
-                <dd className="mt-1 text-body text-neutral-700">{order.notes || "—"}</dd>
+                <dd className="mt-1 text-body text-neutral-700">{order.notes || "No notes"}</dd>
               </div>
               <div>
                 <dt className="font-mono text-eyebrow uppercase text-neutral-500">Created</dt>

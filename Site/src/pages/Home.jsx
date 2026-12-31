@@ -93,7 +93,8 @@ export default function Home() {
 
   function handleSearch(event) {
     event.preventDefault();
-    navigate("/request");
+    const q = query.trim();
+    navigate(q ? `/request?q=${encodeURIComponent(q)}` : "/request");
   }
 
   const heroChips = HERO_CHIP_SLUGS.map((slug) => categories.find((c) => c.slug === slug)).filter(Boolean);

@@ -57,9 +57,9 @@ export default function ClientDashboard() {
         <Card className="mt-8 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex w-fit items-center rounded-full bg-warning/10 px-3 py-1 text-caption font-semibold text-warning">
-              Awaiting pros
+              Sample request
             </span>
-            <span className="text-small text-neutral-500">Quotes received: 0</span>
+            <span className="text-small text-neutral-500">Prototype: not sent to any pro</span>
           </div>
           <div>
             <h2 className="text-h4 text-neutral-900">{serviceLabel}</h2>
@@ -73,7 +73,7 @@ export default function ClientDashboard() {
               <MessageCircle size={16} />
               Message a specialist
             </Button>
-            <Button as={Link} to="/request?category=cleaning" variant="outline">
+            <Button as={Link} to="/request?edit=1" variant="outline">
               <Pencil size={16} />
               Edit request
             </Button>
