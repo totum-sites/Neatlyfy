@@ -9,7 +9,7 @@ import {
   MapPin,
   ImagePlus,
   X,
-  CheckCircle2,
+  Info,
   MessageCircle,
   User,
   Sparkles,
@@ -247,9 +247,8 @@ export default function RequestWizard() {
 
   function handleSubmit() {
     // Re-check every step, not just this one. Reaching the review screen is
-    // not proof the earlier answers are still valid, and "Your request has
-    // been sent! A specialist will contact you within 2 hours" must never go
-    // out for a category that has no pros behind it.
+    // not proof the earlier answers are still valid, and the confirmation must
+    // never show for a category that has no pros behind it.
     const brokenStep = Object.keys(STEP_FIELDS)
       .map(Number)
       .find((s) => failingFields(s).length > 0);
@@ -367,7 +366,7 @@ export default function RequestWizard() {
               reader user hears nothing when the form advances. */}
           <p aria-live="polite" className="sr-only">
             {submitted
-              ? "Your request has been sent."
+              ? "End of the demo. Your request was not sent."
               : `Step ${step} of ${STEPS.length}: ${STEPS[step - 1].label}`}
           </p>
 
@@ -411,11 +410,12 @@ export default function RequestWizard() {
             {submitted ? (
               <div className="flex flex-col items-center py-8 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <CheckCircle2 size={32} />
+                  <Info size={32} />
                 </div>
-                <h1 className="mt-6 text-h2 text-neutral-900">Your request has been sent!</h1>
+                <h1 className="mt-6 text-h2 text-neutral-900">That&apos;s the end of the demo.</h1>
                 <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-                  A specialist will contact you within 2 hours.
+                  This is a prototype, so your request wasn&apos;t sent and no one will contact you. Your answers are
+                  saved only in this browser.
                 </p>
 
                 <Card className="mt-8 w-full text-left">

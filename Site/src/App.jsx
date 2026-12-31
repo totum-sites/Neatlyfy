@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Toaster } from "sonner";
 import Layout from "./components/shared/Layout";
 import ErrorBoundary from "./components/shared/ErrorBoundary";
+import PrototypeBanner from "./components/shared/PrototypeBanner";
 import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "./lib/seo";
 
@@ -124,6 +125,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <DefaultSeo />
+      <PrototypeBanner />
 
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}

@@ -1,6 +1,6 @@
+# The whole site is a noindex demo (see index.html). Crawling stays allowed on
+# every path so search engines can read that tag and drop the pages.
 User-agent: *
 Allow: /
-Disallow: /pro
-Disallow: /pro/
 
 Sitemap: https://neatlyfy.grupototum.com/sitemap.xml

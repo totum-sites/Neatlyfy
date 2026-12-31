@@ -2,17 +2,13 @@ import { Link } from "react-router-dom";
 import Container from "./Container";
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from "./SocialIcons";
 
-// PLACEHOLDER — Neatlyfy doesn't have real social accounts yet. Same pattern
-// as WHATSAPP_NUMBER_TODO / CONTACT_EMAIL (Contact.jsx, Fase 4): href="#"
-// is an obviously-inert placeholder (never a guessed real handle) so nobody
-// accidentally follows a link to someone else's account. Rael: replace each
-// "#" with the real profile URL once the accounts exist, per Fase 6 scope
-// ("URLs sociais" in AUTOLOOP_REPORT.md pendencies).
+// Neatlyfy has no real social accounts yet, so every href is null and the
+// icons stay hidden. Fill in a real profile URL to make its icon appear.
 const SOCIAL_LINKS = [
-  { label: "Instagram", href: "#", Icon: InstagramIcon },
-  { label: "Facebook", href: "#", Icon: FacebookIcon },
-  { label: "LinkedIn", href: "#", Icon: LinkedInIcon },
-];
+  { label: "Instagram", href: null, Icon: InstagramIcon },
+  { label: "Facebook", href: null, Icon: FacebookIcon },
+  { label: "LinkedIn", href: null, Icon: LinkedInIcon },
+].filter(({ href }) => href);
 
 // Kept intentionally light in Fase 1 — social icons, OG-driven copy, and the
 // Unsplash attribution line (once Fase 2 adds photography) land in later
@@ -31,21 +27,22 @@ export default function Footer() {
             Pro Area
           </Link>
 
-          {/* Social icons — placeholder URLs, see SOCIAL_LINKS comment above */}
-          <div className="mt-5 flex items-center gap-3">
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={`Neatlyfy on ${label} (coming soon)`}
-                target={href === "#" ? undefined : "_blank"}
-                rel={href === "#" ? undefined : "noreferrer"}
-                className="flex h-tap w-tap items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
+          {SOCIAL_LINKS.length > 0 && (
+            <div className="mt-5 flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={`Neatlyfy on ${label}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex h-tap w-tap items-center justify-center rounded-full border border-neutral-800 text-neutral-300 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-0"
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>

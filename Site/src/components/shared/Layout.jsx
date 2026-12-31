@@ -13,7 +13,9 @@ export default function Layout() {
   const transparent = TRANSPARENT_ROUTES.includes(pathname);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    // `relative` anchors the transparent (absolute) navbar here, so it sits
+    // below PrototypeBanner instead of on top of it.
+    <div className="relative flex min-h-screen flex-col">
       <Navbar transparent={transparent} />
       {/* Boundary sits inside the chrome so a crashed page keeps the navbar
           and footer — the user can navigate out instead of hitting a dead end. */}

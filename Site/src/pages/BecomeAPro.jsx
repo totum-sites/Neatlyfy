@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  CheckCircle2,
+  Info,
   UserPlus,
   Inbox,
   ThumbsUp,
@@ -65,6 +65,12 @@ const HOW_IT_WORKS = [
 ];
 
 const INITIAL_FORM = { name: "", category: "cleaning", area: "", years: "", email: "", phone: "" };
+
+// The confirmation is much shorter than the form it replaces, so on a phone it
+// would land above the viewport and the "nothing was sent" notice would be missed.
+function scrollToConfirmation(element) {
+  element?.scrollIntoView({ block: "center" });
+}
 
 // /become-a-pro — composition-map.md "6 · Become a pro". Uses the
 // transparent Navbar variant declared in Layout.jsx. No backend: the
@@ -189,14 +195,14 @@ export default function BecomeAPro() {
       <section id="apply" className="py-section-lg">
         <Container className="max-w-xl">
           {submitted ? (
-            <div className="flex flex-col items-center text-center">
+            <div ref={scrollToConfirmation} className="flex flex-col items-center text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                <CheckCircle2 size={32} />
+                <Info size={32} />
               </div>
-              <h2 className="mt-6 text-h2 text-neutral-900">You&apos;re on the list, {form.name.split(" ")[0]}.</h2>
+              <h2 className="mt-6 text-h2 text-neutral-900">Thanks for trying it, {form.name.split(" ")[0]}.</h2>
               <p className="mt-3 max-w-prose68 text-body text-neutral-700">
-                We&apos;ll review your application and run your background check within 48 hours. Keep an eye on
-                your inbox.
+                This is a prototype, so your application wasn&apos;t sent or saved. No one will review it and no
+                background check will run.
               </p>
               <Button as={Link} to="/" variant="outline" className="mt-6">
                 Back to home

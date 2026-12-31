@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Site-wide noindex: this is a demo with fictional pros and reviews. It is
+      static on purpose, so crawlers see it without running JavaScript.
+      robots.txt must keep allowing the crawl, otherwise this is never read.
+      Remove only when the site stops being a prototype.
+    -->
+    <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
