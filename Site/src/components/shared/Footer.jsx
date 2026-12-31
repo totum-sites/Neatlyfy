@@ -25,6 +25,7 @@ const COLUMNS = [
     links: [
       { to: "/about", label: "About" },
       { to: "/contact", label: "Contact" },
+      { to: "/privacy", label: "Privacy" },
     ],
   },
   {

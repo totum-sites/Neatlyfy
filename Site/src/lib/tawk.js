@@ -9,21 +9,31 @@ const LOAD_TIMEOUT_MS = 20000;
 
 let loading = null;
 let busy = false;
+let noticeOpen = false;
+let noticeAccepted = false;
 const listeners = new Set();
+const notify = () => listeners.forEach((listener) => listener());
 
 function setBusy(value) {
   busy = value;
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
-// For useSyncExternalStore: tells buttons the widget is still loading.
+function setNoticeOpen(value) {
+  noticeOpen = value;
+  notify();
+}
+
+// For useSyncExternalStore: whether the widget is loading and the notice is open.
 export function subscribeTawk(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 export const isTawkLoading = () => busy;
+export const isChatNoticeOpen = () => noticeOpen;
+export const closeChatNotice = () => setNoticeOpen(false);
 
-// Nothing is requested from Tawk until the first call. Our button is the only
+// Nothing is requested from Tawk until the visitor accepts the notice. Our button is the only
 // launcher, so the widget is hidden whenever the chat is not open.
 function loadTawk() {
   return new Promise((resolve, reject) => {
@@ -61,7 +71,16 @@ function loadTawk() {
   });
 }
 
-export async function openTawkChat() {
+// What every chat button calls. The first time in a visit it shows the privacy
+// notice (ChatNotice.jsx) instead of the chat.
+export function openTawkChat() {
+  if (noticeAccepted) startTawkChat();
+  else setNoticeOpen(true);
+}
+
+export async function startTawkChat() {
+  noticeAccepted = true;
+  setNoticeOpen(false);
   if (busy) return;
   if (!loading) loading = loadTawk();
   setBusy(true);
