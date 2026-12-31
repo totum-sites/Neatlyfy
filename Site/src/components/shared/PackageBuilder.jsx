@@ -112,12 +112,12 @@ export default function PackageBuilder() {
           )}
           {selected.length > 0 ? (
             <Button as={Link} to={requestUrl} variant="accent" className="mt-[18px] w-full">
-              Request quotes
+              Request a quote
               <ArrowRight size={17} aria-hidden="true" />
             </Button>
           ) : (
             <Button disabled className="mt-[18px] w-full">
-              Request quotes
+              Request a quote
             </Button>
           )}
           <p className="mt-3.5 flex items-center gap-1.5 text-caption font-normal text-neutral-500">
@@ -131,7 +131,7 @@ export default function PackageBuilder() {
       {selected.length > 0 && (
         <div className="sticky bottom-0 z-10 -mx-gutter mt-4 border-t border-hairline bg-neutral-0/95 px-gutter py-3 pl-[84px] backdrop-blur md:pl-gutter lg:hidden">
           <Button as={Link} to={requestUrl} variant="accent" className="w-full">
-            Request quotes ({selected.length})
+            Request a quote ({selected.length})
             <ArrowRight size={17} aria-hidden="true" />
           </Button>
         </div>

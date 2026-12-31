@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Sparkles,
   User,
-  Users,
 } from "lucide-react";
 import Button from "../components/shared/Button";
 import Seo from "../components/shared/Seo";
@@ -19,7 +18,6 @@ import {
   ContactStep,
   DetailsStep,
   LocationStep,
-  ProsStep,
   ServiceStep,
   Summary,
   TIMING_OPTIONS,
@@ -27,6 +25,7 @@ import {
 } from "../components/request/steps";
 import { cleaningServices } from "../data/cleaningServices";
 import { answeredQuestions } from "../data/jobQuestions";
+import { pros } from "../data/pros";
 import { formatDate } from "../lib/format";
 import * as storage from "../lib/localStorage";
 import {
@@ -35,7 +34,6 @@ import {
   clampStep,
   clearDraft,
   initialDraft,
-  matchPros,
   readDraft,
   writeDraft,
 } from "../lib/requestDraft";
@@ -49,7 +47,6 @@ const STEP_VIEWS = {
   details: { Icon: ListChecks, View: DetailsStep },
   location: { Icon: MapPin, View: LocationStep },
   timing: { Icon: CalendarClock, View: TimingStep },
-  pros: { Icon: Users, View: ProsStep },
   contact: { Icon: User, View: ContactStep },
 };
 
@@ -158,7 +155,7 @@ export default function RequestWizard() {
 
   const serviceNames = cleaningServices.filter((s) => form.serviceSlugs.includes(s.slug)).map((s) => s.name);
   const answers = answeredQuestions(form.serviceSlugs, form.details);
-  const chosenPros = matchPros(form).filter((pro) => form.proSlugs.includes(pro.slug));
+  const preferredPro = pros.find((pro) => pro.slug === form.proSlug);
   const timingLabel =
     form.timing === "specific-date" && form.date
       ? formatDate(form.date)
@@ -187,7 +184,7 @@ export default function RequestWizard() {
       // /pros and /client print this as is.
       timingLabel,
       date: form.date,
-      proSlugs: chosenPros.map((pro) => pro.slug),
+      proSlug: form.proSlug,
       submittedAt: new Date().toISOString(),
     });
     setSentForm(form);
@@ -200,7 +197,6 @@ export default function RequestWizard() {
     details: answers.length > 0 && `${answers.length} ${answers.length === 1 ? "answer" : "answers"}`,
     location: form.neighborhood && [form.neighborhood, form.zip].filter(Boolean).join(", "),
     timing: timingLabel,
-    pros: chosenPros.length > 0 && `${chosenPros.length} selected`,
   };
 
   const summary = [
@@ -214,7 +210,6 @@ export default function RequestWizard() {
     { step: 2, label: "Photos", value: photos.length > 0 && `${photos.length} listed` },
     { step: 3, label: "Where", value: [form.address.trim(), form.neighborhood, form.zip].filter(Boolean).join(", ") },
     { step: 4, label: "When", value: timingLabel },
-    { step: 5, label: "Pros", value: chosenPros.map((pro) => pro.name).join(", ") || "Match me" },
   ].filter(({ value }) => value);
 
   const { View } = STEP_VIEWS[STEPS[step - 1].key];
@@ -319,8 +314,12 @@ export default function RequestWizard() {
                   This is a prototype, so your request wasn&apos;t sent and no one will contact you. Your answers are
                   saved only in this browser.
                 </p>
-                <h2 className="mb-3 mt-8 text-h4">What pros would receive</h2>
-                <Summary rows={summary} />
+                <h2 className="mb-3 mt-8 text-h4">What our team would receive</h2>
+                <Summary rows={[...summary, ...(preferredPro ? [{ label: "Asked for", value: preferredPro.name }] : [])]} />
+                <p className="mt-4 max-w-prose68 text-small text-neutral-600">
+                  Next, we would pick a pro who fits the job and send you their profile and price. Nothing is booked
+                  until you say yes.
+                </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button as={Link} to="/client">
                     See your project
@@ -339,6 +338,7 @@ export default function RequestWizard() {
                 photos={photos}
                 setPhotos={setPhotos}
                 maxPhotos={MAX_PHOTOS}
+                preferredPro={preferredPro}
                 summary={summary}
                 goToStep={goToStep}
               />

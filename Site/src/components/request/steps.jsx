@@ -7,9 +7,6 @@ import {
   Clock,
   ImagePlus,
   Pencil,
-  Search,
-  Star,
-  Users,
   X,
 } from "lucide-react";
 import Avatar from "../shared/Avatar";
@@ -21,11 +18,11 @@ import { questionsFor } from "../../data/jobQuestions";
 import { market } from "../../data/market";
 import { todayLocalIso } from "../../lib/date";
 import { getCleaningServiceIcon } from "../../lib/icons";
-import { matchPros, zipPatch } from "../../lib/requestDraft";
+import { zipPatch } from "../../lib/requestDraft";
 
 // Every step gets the same props from RequestWizard:
 //   form, update(patch), errorOf(field), touch(field)
-// `photos`/`setPhotos` go to Details, `summary`/`goToStep` to Contact.
+// `photos`/`setPhotos` go to Details, `preferredPro`/`summary`/`goToStep` to Contact.
 
 export const TIMING_OPTIONS = [
   { id: "this-week", label: "This week", desc: "I need this handled in the next few days.", Icon: CalendarClock },
@@ -112,7 +109,7 @@ export function DetailsStep({ form, update, photos, setPhotos, maxPhotos }) {
     <div>
       <StepTitle title="A few details">
         {questions.length > 0
-          ? "Better details, closer quotes. Skip anything you're not sure about."
+          ? "Better details, a closer quote. Skip anything you're not sure about."
           : "Add a photo if you have one, or go straight to the next step."}
       </StepTitle>
 
@@ -232,7 +229,7 @@ export function LocationStep({ form, update, errorOf, touch }) {
           placeholder="123 SW 8th St"
           value={form.address}
           onChange={(event) => update({ address: event.target.value })}
-          hint="Pros can quote with the ZIP alone. You can leave the address for later."
+          hint="The ZIP is enough for a quote. You can leave the address for later."
         />
 
         <div>
@@ -257,7 +254,7 @@ export function LocationStep({ form, update, errorOf, touch }) {
 export function TimingStep({ form, update, errorOf, touch }) {
   return (
     <div>
-      <StepTitle title="When do you need it?">Pros use this to check their own calendar.</StepTitle>
+      <StepTitle title="When do you need it?">This helps us find a pro with room in their calendar.</StepTitle>
 
       <fieldset className="mt-7 space-y-3">
         <legend className="sr-only">Timing</legend>
@@ -306,97 +303,6 @@ export function TimingStep({ form, update, errorOf, touch }) {
   );
 }
 
-export function ProsStep({ form, update }) {
-  const matches = matchPros(form);
-  const picked = matches.filter((pro) => form.proSlugs.includes(pro.slug)).map((pro) => pro.slug);
-  const full = picked.length >= market.quoteCap;
-  const setPicked = (slugs) => update({ proSlugs: slugs });
-
-  return (
-    <div>
-      <StepTitle title="Who should quote?">
-        One request, up to {market.quoteCap} quotes. Choose the pros, or skip this and let us match you.
-      </StepTitle>
-
-      {matches.length === 0 ? (
-        <p className="mt-7 flex items-center gap-3 rounded-lg bg-neutral-0 p-5 text-neutral-600">
-          <Search size={20} className="shrink-0 text-brand-700" aria-hidden="true" />
-          No sample pro covers this service yet. Continue and we&apos;ll do the matching.
-        </p>
-      ) : (
-        <>
-          <div className="mt-6 flex min-h-[44px] items-center justify-between gap-3">
-            <p className="text-small text-neutral-600" aria-live="polite">
-              <b className="text-neutral-900">{picked.length}</b> of {market.quoteCap} selected
-            </p>
-            {picked.length > 0 ? (
-              <Button variant="ghost" size="sm" onClick={() => setPicked([])}>
-                Clear
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setPicked(matches.slice(0, market.quoteCap).map((pro) => pro.slug))}
-              >
-                <Users size={16} aria-hidden="true" />
-                Pick the best {Math.min(matches.length, market.quoteCap)} matches
-              </Button>
-            )}
-          </div>
-          <ul className="mt-2 space-y-2.5">
-            {matches.map((pro) => {
-              const on = picked.includes(pro.slug);
-              const near = pro.neighborhood === form.neighborhood;
-              return (
-                <li key={pro.slug}>
-                  <label
-                    className={`relative flex items-center gap-4 rounded-lg border p-3.5 transition-colors duration-fast focus-within:ring-2 focus-within:ring-brand-700 ${
-                      on
-                        ? "cursor-pointer border-brand-700 bg-brand-50"
-                        : full
-                          ? "cursor-not-allowed border-hairline bg-neutral-50"
-                          : "cursor-pointer border-hairline-strong bg-neutral-0 hover:border-brand-700"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      disabled={full && !on}
-                      onChange={() => setPicked(toggle(picked, pro.slug))}
-                      className="absolute inset-0 cursor-pointer opacity-0 disabled:cursor-not-allowed"
-                    />
-                    <Avatar pro={pro} decorative className="h-[52px] w-[52px] text-[18px]" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-bold tracking-[-0.012em]">{pro.name}</span>
-                      <span className="block truncate text-small text-neutral-600">{pro.business}</span>
-                      <span className="mt-0.5 flex items-center gap-1 text-caption text-neutral-600">
-                        <Star size={14} className="shrink-0 fill-[#e1a126] text-[#e1a126]" aria-hidden="true" />
-                        <span className="sr-only">Rated </span>
-                        <b className="text-neutral-900">{pro.rating.toFixed(1)}</b> ({pro.reviewCount}) ·{" "}
-                        <span className={near ? "font-bold text-brand-700" : ""}>{pro.neighborhood}</span>
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-sm border-emphasis ${
-                        on ? "border-brand-700 bg-brand-700 text-neutral-0" : "border-[#82928b] bg-neutral-0"
-                      }`}
-                    >
-                      {on && <Check size={15} />}
-                    </span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-3 text-caption font-normal text-neutral-600">Sample profiles. Ratings are fictional.</p>
-        </>
-      )}
-    </div>
-  );
-}
-
 export function Summary({ rows, goToStep }) {
   return (
     <dl className="divide-y divide-hairline rounded-lg border border-hairline bg-neutral-0 px-4 text-left sm:px-5">
@@ -422,10 +328,10 @@ export function Summary({ rows, goToStep }) {
   );
 }
 
-export function ContactStep({ form, update, errorOf, touch, summary, goToStep }) {
+export function ContactStep({ form, update, errorOf, touch, preferredPro, summary, goToStep }) {
   return (
     <div>
-      <StepTitle title="Last one. Who are the quotes for?">
+      <StepTitle title="Last one. Who is this for?">
         This is a prototype, so nothing you type here is sent.
       </StepTitle>
 
@@ -452,6 +358,20 @@ export function ContactStep({ form, update, errorOf, touch, summary, goToStep })
           error={errorOf("phone")}
         />
       </div>
+
+      {preferredPro && (
+        <div className="mt-7 flex items-center gap-4 rounded-lg border border-hairline-strong bg-neutral-0 p-3.5">
+          <Avatar pro={preferredPro} decorative className="h-[52px] w-[52px] text-[18px]" />
+          <p className="min-w-0 flex-1 text-small text-neutral-600">
+            <b className="block text-body text-neutral-900">You asked for {preferredPro.name}</b>
+            We check with them first. If it doesn&apos;t work out, we suggest someone else.
+          </p>
+          <Button variant="ghost" size="sm" onClick={() => update({ proSlug: "" })}>
+            Remove
+            <span className="sr-only"> {preferredPro.name}</span>
+          </Button>
+        </div>
+      )}
 
       <h2 className="mt-9 text-h4">Your request</h2>
       <div className="mt-3">

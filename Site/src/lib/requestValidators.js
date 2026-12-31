@@ -11,7 +11,7 @@ export const FIELD_VALIDATORS = {
   serviceSlugs: (f) =>
     f.serviceSlugs.length > 0 || f.jobDescription.trim() ? null : "Pick at least one service, or describe the job.",
   zip: (f) => (isZip(f.zip) ? null : "Enter the 5-digit ZIP code of the job."),
-  neighborhood: (f) => (f.neighborhood ? null : "Select the neighborhood so we can match local pros."),
+  neighborhood: (f) => (f.neighborhood ? null : "Select the neighborhood so we can match a local pro."),
   timing: (f) => (f.timing ? null : "Choose when you need the job done."),
   date: (f) =>
     f.timing !== "specific-date" || isDateOnly(f.date) ? null : "Pick the date you have in mind.",
@@ -27,7 +27,6 @@ export const STEPS = [
   { key: "details", label: "Job details", fields: [] },
   { key: "location", label: "Location", fields: ["zip", "neighborhood"] },
   { key: "timing", label: "Timing", fields: ["timing", "date"] },
-  { key: "pros", label: "Pros", fields: [] },
   { key: "contact", label: "Contact", fields: ["name", "phone"] },
 ];
 

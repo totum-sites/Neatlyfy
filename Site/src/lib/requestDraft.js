@@ -20,7 +20,7 @@ export const EMPTY_FORM = {
   accessNotes: "",
   timing: "",
   date: "",
-  proSlugs: [],
+  proSlug: "",
   name: "",
   phone: "",
 };
@@ -28,8 +28,7 @@ export const EMPTY_FORM = {
 const TEXT_FIELDS = ["name", "phone", "jobDescription", "address", "accessNotes"];
 
 const knownServices = (slugs) => cleaningServices.map((s) => s.slug).filter((slug) => slugs.includes(slug));
-const knownPros = (slugs) =>
-  slugs.filter((slug, i) => pros.some((p) => p.slug === slug) && slugs.indexOf(slug) === i).slice(0, market.quoteCap);
+const isPro = (slug) => pros.some((p) => p.slug === slug);
 
 function sanitizeDetails(raw) {
   const clean = {};
@@ -58,7 +57,7 @@ export function sanitizeDraft(raw) {
   if (market.neighborhoods.includes(raw.neighborhood)) clean.neighborhood = raw.neighborhood;
   if (TIMING_IDS.includes(raw.timing)) clean.timing = raw.timing;
   if (isDateOnly(raw.date)) clean.date = raw.date;
-  if (Array.isArray(raw.proSlugs)) clean.proSlugs = knownPros(raw.proSlugs);
+  if (isPro(raw.proSlug)) clean.proSlug = raw.proSlug;
   if (Array.isArray(raw.photos)) {
     clean.photos = raw.photos.filter((p) => typeof p === "string").slice(0, MAX_PHOTOS);
   }
@@ -85,8 +84,8 @@ export function initialDraft({ params, draft, contact, request }) {
   const query = params.get("q")?.trim();
   if (query) form.jobDescription = query;
   if (isZip(params.get("zip"))) Object.assign(form, zipPatch(params.get("zip")));
-  const linkedPros = knownPros([params.get("pro")]);
-  if (linkedPros.length) form.proSlugs = linkedPros;
+  // From a profile page. A preference only: our team makes the match.
+  if (isPro(params.get("pro"))) form.proSlug = params.get("pro");
   return { form, photos };
 }
 
@@ -102,21 +101,6 @@ export function clampStep(raw, form) {
   const requested = steps.find((s) => String(s) === raw) ?? 1;
   const firstInvalid = steps.find((s) => failingFields(s, form).length > 0);
   return Math.min(requested, firstInvalid ?? steps.length);
-}
-
-// Pros who do at least one of the picked services: same neighborhood first, then
-// the ones who cover more of the job, then rating. The sample pros have no
-// calendar, so this never claims anyone is available.
-export function matchPros({ serviceSlugs, neighborhood }) {
-  const covered = (pro) => pro.services.filter((slug) => serviceSlugs.includes(slug)).length;
-  return pros
-    .filter((pro) => serviceSlugs.length === 0 || covered(pro) > 0)
-    .sort(
-      (a, b) =>
-        (b.neighborhood === neighborhood) - (a.neighborhood === neighborhood) ||
-        covered(b) - covered(a) ||
-        b.rating - a.rating
-    );
 }
 
 // sessionStorage can throw (blocked storage, quota), and the wizard works without it.

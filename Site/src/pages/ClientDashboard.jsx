@@ -18,8 +18,8 @@ const PAST_PROJECTS = [
 
 const HOW_IT_WORKS = [
   { Icon: ClipboardList, step: "1", title: "Post your project" },
-  { Icon: Search, step: "2", title: "Get quotes" },
-  { Icon: Handshake, step: "3", title: "Hire the best" },
+  { Icon: Search, step: "2", title: "We find the right pro" },
+  { Icon: Handshake, step: "3", title: "Say yes to the price" },
 ];
 
 // /client — customer area, Thumbtack "My Projects" style. No backend: reads
@@ -84,8 +84,8 @@ export default function ClientDashboard() {
           <div className="flex h-12 w-12 items-center justify-center rounded-md bg-brand-50 text-brand-700">
             <Sparkles size={22} />
           </div>
-          <h2 className="text-h4 text-neutral-900">Get quotes faster</h2>
-          <p className="text-body text-neutral-700">Post your first project and get quotes from top pros.</p>
+          <h2 className="text-h4 text-neutral-900">No projects yet</h2>
+          <p className="text-body text-neutral-700">Tell us the job and we&apos;ll match you with the right pro.</p>
           <Button as={Link} to="/request">
             Post a project
           </Button>

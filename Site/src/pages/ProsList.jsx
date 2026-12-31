@@ -234,7 +234,7 @@ export default function ProsList() {
                   <>
                     <h2 className="text-h4 text-neutral-900">Haven&apos;t posted a job yet?</h2>
                     <p className="mt-2 text-small text-neutral-600">
-                      Tell us what you need and we&apos;ll bring the quotes to you.
+                      Tell us what you need and we&apos;ll match you with the right pro.
                     </p>
                     <Button as={Link} to="/request" className="mt-4 w-full">
                       Describe my job
@@ -242,7 +242,7 @@ export default function ProsList() {
                   </>
                 )}
               </Card>
-              <p className="mt-3 text-caption text-neutral-500">Pros pay to quote. You never do.</p>
+              <p className="mt-3 text-caption text-neutral-500">You never pay to ask.</p>
             </div>
           </aside>
         </Container>

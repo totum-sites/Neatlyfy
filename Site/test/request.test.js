@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FIELD_VALIDATORS as v, STEPS, failingFields } from "../src/lib/requestValidators.js";
-import { EMPTY_FORM, clampStep, initialDraft, matchPros, sanitizeDraft } from "../src/lib/requestDraft.js";
+import { EMPTY_FORM, clampStep, initialDraft, sanitizeDraft } from "../src/lib/requestDraft.js";
 import { answeredQuestions, jobQuestions, questionsFor } from "../src/data/jobQuestions.js";
 import { cleaningServices, serviceGroups } from "../src/data/cleaningServices.js";
 import { areas, areaByZip } from "../src/data/areas.js";
@@ -28,6 +28,11 @@ test("a complete form passes every step", () => {
 test("contact is the last thing asked", () => {
   assert.equal(stepOf("contact"), LAST);
   assert.equal(clampStep(String(LAST), { ...full, name: "", phone: "" }), LAST);
+});
+
+test("the customer is never asked to pick a pro", () => {
+  assert.equal(stepOf("pros"), 0);
+  assert.equal(sanitizeDraft({ proSlug: "nobody" }).proSlug, undefined);
 });
 
 test("name and phone", () => {
@@ -81,7 +86,8 @@ test("draft sanitising", () => {
       neighborhood: "Atlantis",
       timing: "yesterday",
       date: "2026-02-31",
-      proSlugs: ["sofia-reyes", "nobody", "sofia-reyes"],
+      proSlug: "sofia-reyes",
+      proSlugs: ["sofia-reyes"],
       photos: ["a.jpg", {}, "b.jpg"],
       extra: true,
     }),
@@ -89,7 +95,7 @@ test("draft sanitising", () => {
       phone: "305",
       serviceSlugs: ["floor-cleaning"],
       details: { bedrooms: "2", extras: ["Laundry"] },
-      proSlugs: ["sofia-reyes"],
+      proSlug: "sofia-reyes",
       photos: ["a.jpg", "b.jpg"],
     }
   );
@@ -122,8 +128,8 @@ test("links carry services, words, ZIP and pro", () => {
   assert.equal(start("zip=90210", sources).zip, "90210");
   assert.equal(start("zip=90210", sources).neighborhood, "Kendall");
   assert.equal(start("zip=abc", sources).zip, "");
-  assert.deepEqual(start("pro=ana-ferreira", sources).proSlugs, ["ana-ferreira"]);
-  assert.deepEqual(start("pro=nobody", sources).proSlugs, []);
+  assert.equal(start("pro=ana-ferreira", sources).proSlug, "ana-ferreira");
+  assert.equal(start("pro=nobody", sources).proSlug, "");
 });
 
 test("questions follow the picked services", () => {
@@ -155,13 +161,6 @@ test("areas match the market and share no ZIP", () => {
   assert.equal(areaByZip("90210"), null);
   const slugs = cleaningServices.map((s) => s.slug);
   for (const slug of areas.flatMap((a) => a.services)) assert.ok(slugs.includes(slug), slug);
-});
-
-test("matching pros: only who does the job, neighbors first", () => {
-  const list = matchPros({ serviceSlugs: ["residential-cleaning"], neighborhood: "Brickell" });
-  assert.ok(list.length > 0);
-  assert.ok(list.every((p) => p.services.includes("residential-cleaning")));
-  assert.equal(list[0].neighborhood, "Brickell");
 });
 
 test("home search", () => {

@@ -29,7 +29,7 @@ const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Neatlyfy",
-  description: "Real cleaners. Fair prices. No pressure. A marketplace connecting Miami homeowners with background-checked cleaning pros.",
+  description: "Real cleaners. Fair prices. No pressure. Tell us the job and we match you with a background-checked cleaning pro in Miami.",
   url: SITE_URL,
   image: DEFAULT_OG_IMAGE,
   address: {
@@ -54,13 +54,13 @@ const HOW_IT_WORKS = [
   { Icon: ClipboardList, title: "Tell us the job", text: "Choose a service, then describe what you need and when." },
   {
     Icon: UsersRound,
-    title: "Get matched with local pros",
-    text: "Up to five background-checked pros near you can send a quote.",
+    title: "We find the right pro",
+    text: "Our team matches the job with one background-checked pro near you.",
   },
   {
     Icon: BadgeCheck,
-    title: "Compare and hire",
-    text: "Check reviews and credentials, compare quotes and choose who to hire.",
+    title: "Say yes to the price",
+    text: "See the quote and the pro's profile first. Nothing is booked until you agree.",
   },
 ];
 

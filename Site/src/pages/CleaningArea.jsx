@@ -30,7 +30,7 @@ export default function CleaningArea({ area }) {
     <div>
       <Seo
         title={`House cleaning in ${area.name}, Miami`}
-        description={`Compare quotes for cleaning in ${area.name}: ${services.map((s) => s.name.toLowerCase()).join(", ")}. ${area.homes}`}
+        description={`Cleaning in ${area.name}, matched to the right local pro: ${services.map((s) => s.name.toLowerCase()).join(", ")}. ${area.homes}`}
         path={`/categories/cleaning/${area.slug}`}
       />
 
@@ -38,12 +38,12 @@ export default function CleaningArea({ area }) {
         crumbs={CRUMBS}
         current={area.name}
         title={`Cleaning in ${area.name}`}
-        text={`${area.homes} Tell us the job once and compare up to five quotes.`}
+        text={`${area.homes} Tell us the job and we match you with a local pro.`}
         photo={servicePhotos[area.services.find((slug) => servicePhotos[slug])]}
         alt=""
       >
         <Button as={Link} to={requestUrl}>
-          Get quotes in {area.name}
+          Get a quote in {area.name}
           <ArrowRight size={17} aria-hidden="true" />
         </Button>
       </CategoryHero>
@@ -90,7 +90,7 @@ export default function CleaningArea({ area }) {
 
           <aside className="h-fit rounded-[18px] bg-brand-50 p-6">
             <Lightbulb size={24} className="text-brand-700" aria-hidden="true" />
-            <h2 className="mt-3 text-h4">Before you ask for quotes</h2>
+            <h2 className="mt-3 text-h4">Before you ask for a quote</h2>
             <p className="mt-2 text-[#315045]">{area.tip}</p>
             <p className="mt-4 border-t border-[#c4dfd6] pt-4 text-small text-[#315045]">
               Main ZIP codes: {area.zips.join(", ")}
@@ -107,7 +107,7 @@ export default function CleaningArea({ area }) {
         />
       )}
 
-      <CtaBanner title={`Need a hand in ${area.name}?`} text="It is free to ask, and you choose who to hire.">
+      <CtaBanner title={`Need a hand in ${area.name}?`} text="It is free to ask, and you see the price before you say yes.">
         <Button as={Link} to={requestUrl} variant="accent">
           Post a job
           <ArrowRight size={17} aria-hidden="true" />

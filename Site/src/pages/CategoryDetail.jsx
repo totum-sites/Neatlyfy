@@ -58,7 +58,7 @@ export default function CategoryDetail() {
         crumbs={CRUMBS}
         current="Cleaning"
         title="Cleaning services"
-        text="From window washing to move-out cleans. Compare quotes from background-checked pros in Miami."
+        text="From window washing to move-out cleans. Tell us the job and we match you with a background-checked pro in Miami."
         photo={servicePhotos["residential-cleaning"]}
         alt="A bright, freshly cleaned living room"
       >

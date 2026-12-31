@@ -204,7 +204,7 @@ export default function Catalog() {
 
       <CtaBanner
         title="Not sure which service you need?"
-        text="Describe the job in your own words and we'll match you with pros who cover it."
+        text="Describe the job in your own words and we'll match you with a pro who covers it."
       >
         <Button as={Link} to="/request" variant="accent" size="lg" className="w-full shrink-0 md:w-auto">
           Describe my job
