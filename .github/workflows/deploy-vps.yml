@@ -5,6 +5,10 @@ name: Deploy VPS
 on:
   push:
     branches: [main, deploy-vps]
+    # So publica quando o site ou este workflow muda (documentacao nao publica)
+    paths:
+      - 'Site/**'
+      - '.github/workflows/deploy-vps.yml'
   workflow_dispatch:
 
 permissions:
