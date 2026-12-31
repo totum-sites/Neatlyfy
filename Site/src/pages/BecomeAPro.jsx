@@ -20,14 +20,14 @@ import Seo from "../components/shared/Seo";
 import { sprayPhoto } from "../lib/photos";
 
 // $0-to-join and the 48h verification SLA are real (spec/seed-data.json
-// `socialProof.verificationSla`). "5 max quotes per job" is the platform's
-// structural quoteCap (spec/seed-data.json `market.quoteCap`) — a real rule,
-// not a results metric, so it's safe to publish. A weekly-leads number is
+// `socialProof.verificationSla`). "1 pro per job" is how the
+// concierge model works (our team makes the match), a rule and not a results
+// metric, so it's safe to publish. A weekly-leads number is
 // intentionally absent: CI-01 blocks it until real usage data exists (see
 // composition-map.md "6 · Become a pro" delta table).
 const STATS = [
   { value: "$0", label: "to join", note: "No subscription, no monthly fee." },
-  { value: `${market.quoteCap}`, label: "max quotes per job", note: "We cap it so you're never buried in leads." },
+  { value: "1", label: "pro per job", note: "We offer each job to one pro at a time." },
   { value: "48h", label: "to get verified", note: "Background check and license review." },
 ];
 
@@ -35,7 +35,7 @@ const BENEFITS = [
   {
     Icon: DollarSign,
     title: "Only pay for leads you choose to answer",
-    text: "Browse every job that matches your trade and area. Skip what doesn't fit. You're never charged for those.",
+    text: "We send you jobs that match your trade and area. Skip what doesn't fit. You're never charged for those.",
   },
   {
     Icon: ShieldCheck,

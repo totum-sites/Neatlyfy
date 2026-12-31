@@ -6,5 +6,4 @@ export const market = {
   city: "Miami",
   state: "FL",
   neighborhoods: ["Coral Gables", "Coconut Grove", "Little Havana", "Hialeah", "Kendall", "Brickell", "Wynwood"],
-  quoteCap: 5,
 };

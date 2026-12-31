@@ -39,6 +39,8 @@ Minha recomendação é a 4. Ela resolve hoje e melhora sozinha conforme a base 
 
 ### Q3 · O botão "Get quotes from all 9" é a alavanca de receita e a bomba-relógio
 
+> **Decidido por Israel em 31/12/2026:** o MVP começa como **concierge**. O cliente descreve o serviço, a equipe escolhe um profissional e manda um orçamento. O teto de 5 orçamentos saiu do site. Ainda em aberto: o que o profissional paga nesse modelo. Hoje o site diz pay-per-lead.
+
 Um clique dispara 9 leads pagos simultâneos. Do lado da plataforma é o momento de maior faturamento por interação. Do lado do pro é receber contato de alguém que disparou pra todo mundo e provavelmente não vai responder.
 
 É exatamente o mecanismo que gera a reclamação número um contra o Thumbtack. Copiar sem trava é copiar o defeito junto.

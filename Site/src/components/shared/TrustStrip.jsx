@@ -6,7 +6,7 @@ import Container from "./Container";
 const ITEMS = [
   { Icon: ShieldCheck, label: "Background-checked pros" },
   { Icon: Clock3, label: "Verified within 48 hours" },
-  { Icon: Wallet, label: "Free to request quotes" },
+  { Icon: Wallet, label: "Free to request a quote" },
 ];
 
 export default function TrustStrip() {

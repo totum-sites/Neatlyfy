@@ -223,7 +223,8 @@ export default function ProProfile() {
             <div className="lg:sticky lg:top-[108px]">
               <Card>
                 <p className="text-eyebrow uppercase text-brand-700">Free to ask</p>
-                <h2 className="mt-2 text-h4 text-neutral-900">Tell {firstName} about your job</h2>
+                <h2 className="mt-2 text-h4 text-neutral-900">Want {firstName} for the job?</h2>
+                <p className="mt-2 text-small text-neutral-600">Tell us about it and we&apos;ll check with {firstName} first.</p>
 
                 <Button as={Link} to={`/request?pro=${pro.slug}`} className="mt-5 w-full">
                   Request a quote

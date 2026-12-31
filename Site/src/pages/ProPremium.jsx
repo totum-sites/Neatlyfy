@@ -7,8 +7,8 @@ import Button from "../components/shared/Button";
 // Benefits are grounded in the pay-per-lead model already established by
 // spec/seed-data.json `leadPricing` / BecomeAPro.jsx — Premium discounts and
 // re-ranks within that model, it does not replace it with a flat "unlimited
-// leads" claim (which would contradict the "pros pay to quote" copy used
-// site-wide).
+// leads" claim (which would contradict the pay-per-lead copy on
+// BecomeAPro.jsx).
 const BENEFITS = [
   { icon: TrendingUp, title: "Priority placement", desc: "Show up higher in search results for your service area." },
   {
@@ -19,11 +19,6 @@ const BENEFITS = [
   { icon: ShieldCheck, title: "Premium badge", desc: "A visible badge on your profile and in search results." },
   { icon: Eye, title: "See who viewed you", desc: "Know which customers looked at your profile before requesting a quote." },
   { icon: Headphones, title: "Priority support", desc: "Faster response times when you need help with an order or a lead." },
-  {
-    icon: Check,
-    title: "Same request cap, better odds",
-    desc: "Customers still get quotes from up to 5 pros. Premium is about being one of them, first.",
-  },
 ];
 
 const PLAN_FEATURES = [

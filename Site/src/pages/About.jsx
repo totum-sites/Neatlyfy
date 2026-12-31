@@ -19,9 +19,9 @@ import { windowPhoto } from "../lib/photos";
 
 const HOW_IT_WORKS = [
   { Icon: ClipboardList, step: "1", title: "Tell us the job", text: "Pick a category, add a few details about what you need done and when." },
-  { Icon: Users, step: "2", title: "We match local pros", text: "Up to five background-checked pros in your area can send you a quote." },
-  { Icon: MessageSquare, step: "3", title: "Compare and choose", text: "Read profiles, reviews, and pricing side by side. No pressure, no obligation." },
-  { Icon: CheckCircle2, step: "4", title: "Get it done", text: "Book the pro who fits. You only ever pay them, never Neatlyfy." },
+  { Icon: Users, step: "2", title: "We find the right pro", text: "Our team matches the job with one background-checked pro in your area." },
+  { Icon: MessageSquare, step: "3", title: "You see the price first", text: "Read the pro's profile and the full quote. No pressure, no obligation." },
+  { Icon: CheckCircle2, step: "4", title: "Get it done", text: "Say yes and pick a time. You only ever pay them, never Neatlyfy." },
 ];
 
 const VALUES = [
@@ -43,19 +43,19 @@ const VALUES = [
   {
     Icon: Handshake,
     title: "Fair to both sides",
-    text: "A quote cap keeps pros from getting buried in leads, so they can actually respond to the ones they take.",
+    text: "Each job goes to one pro at a time, so nobody races to the lowest price just to win it.",
   },
 ];
 
 // Real, publishable numbers only — see spec/seed-data.json `socialProof`
 // (CI-01: any aggregate without a real value is blocked and must not
-// render). `verificationSla` and `market.quoteCap` are structural facts
+// render). `verificationSla` and one pro per job are structural facts
 // about how the platform works, not results metrics, so they're safe to
 // show even before Neatlyfy has real usage data.
 const HONEST_FACTS = [
   { value: "48h", label: "to verify a pro", note: "Background check and license review before anyone goes live." },
-  { value: `${market.quoteCap}`, label: "max quotes per job", note: "So pros can actually reply instead of drowning in leads." },
-  { value: "$0", label: "cost to ask for a quote", note: "Customers never pay to post a job or compare pros." },
+  { value: "1", label: "pro matched to each job", note: "Our team picks who fits, so you don't sort through a pile of quotes." },
+  { value: "$0", label: "cost to ask for a quote", note: "Customers never pay to post a job." },
 ];
 
 // /about — composition-map.md doesn't design this screen; built from the
@@ -67,7 +67,7 @@ export default function About() {
     <div>
       <Seo
         title="About Neatlyfy"
-        description="We're building Neatlyfy to make hiring trusted service pros simple: background-checked pros, capped quotes, and no cost to ask."
+        description="We're building Neatlyfy to make hiring trusted service pros simple: background-checked pros, one good match per job, and no cost to ask."
         path="/about"
       />
 
@@ -106,8 +106,8 @@ export default function About() {
               to know what a fair price actually looks like.
             </p>
             <p>
-              Neatlyfy exists to fix that. We background check every pro before they can quote a job, we cap how
-              many pros can respond to any one request so nobody gets buried, and we never charge the person posting
+              Neatlyfy exists to fix that. We background check every pro before they can quote a job, we match
+              each request with one pro who fits instead of a pile of quotes, and we never charge the person posting
               the job. It&apos;s early (we&apos;re a small, Miami-based platform, not a national brand yet), but the
               rules above are built into the product from day one, not bolted on later.
             </p>
