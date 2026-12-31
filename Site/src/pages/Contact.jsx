@@ -7,17 +7,11 @@ import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
 import { market } from "../data/market";
 
-// PLACEHOLDER — Rael fills in the real business WhatsApp number before this
-// ships. Digits only after the country code, e.g. wa.me/14155551234. Kept as
-// an obviously-fake number (all X's after the "1") so nobody accidentally
-// messages a real account, per NEATLYFY-AUTOLOOP-PROMPT.md Fase 4 scope.
-const WHATSAPP_NUMBER_TODO = "1XXXXXXXXXX";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER_TODO}`;
-
-// Placeholder inbox — same pattern as the WhatsApp number above: a
-// plausible, non-secret address on the product's own domain, not a real
-// monitored inbox yet. Rael swaps this for the real one at launch.
-const CONTACT_EMAIL = "hello@neatlyfy.com";
+// No real WhatsApp number or monitored inbox yet, so both stay null and their
+// links stay hidden. WhatsApp: digits only, country code first, for example
+// "14155551234". Tracked in TODO_CLIENT_HANDOFF.md at the repo root.
+const WHATSAPP_NUMBER = null;
+const CONTACT_EMAIL = null;
 
 const INITIAL_FORM = { name: "", email: "", message: "" };
 
@@ -132,35 +126,39 @@ export default function Contact() {
           {/* Contact info */}
           <div className="lg:col-span-5">
             <Card className="flex flex-col gap-5">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <MessageCircle size={20} />
-                </div>
-                <div>
-                  <p className="text-body font-semibold text-neutral-900">Chat on WhatsApp</p>
-                  <p className="text-small text-neutral-500">Fastest way to reach us</p>
-                </div>
-              </a>
+              {WHATSAPP_NUMBER && (
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                    <MessageCircle size={20} />
+                  </div>
+                  <div>
+                    <p className="text-body font-semibold text-neutral-900">Chat on WhatsApp</p>
+                    <p className="text-small text-neutral-500">Fastest way to reach us</p>
+                  </div>
+                </a>
+              )}
 
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <Mail size={20} />
-                </div>
-                <div>
-                  <p className="text-body font-semibold text-neutral-900">{CONTACT_EMAIL}</p>
-                  <p className="text-small text-neutral-500">General questions</p>
-                </div>
-              </a>
+              {CONTACT_EMAIL && (
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-3 rounded-lg border border-hairline p-4 transition-colors duration-fast hover:border-brand-400 hover:bg-brand-50"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <p className="text-body font-semibold text-neutral-900">{CONTACT_EMAIL}</p>
+                    <p className="text-small text-neutral-500">General questions</p>
+                  </div>
+                </a>
+              )}
 
-              <div className="flex items-center gap-3 border-t border-hairline pt-5">
+              <div className="flex items-center gap-3">
                 <MapPin size={18} className="shrink-0 text-neutral-500" />
                 <p className="text-body text-neutral-700">
                   {market.city}, {market.state}

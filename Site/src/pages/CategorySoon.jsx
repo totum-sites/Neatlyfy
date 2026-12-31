@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight, Mail, CheckCircle2, Sparkles } from "lucide-react";
+import { ChevronRight, Mail, Info, Sparkles } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import { categories } from "../data/categories";
@@ -54,8 +54,8 @@ export default function CategorySoon() {
 
           {submitted ? (
             <div className="mt-8 flex items-center gap-3 rounded-lg border border-brand-200 bg-brand-50 px-5 py-4 text-body text-brand-900">
-              <CheckCircle2 size={20} className="shrink-0 text-brand-700" />
-              <span>Thanks, we'll reach out here once {name.toLowerCase()} opens up.</span>
+              <Info size={20} className="shrink-0 text-brand-700" />
+              <span>This is a prototype, so your email wasn't sent or saved. You won't get a notification.</span>
             </div>
           ) : (
             <form
