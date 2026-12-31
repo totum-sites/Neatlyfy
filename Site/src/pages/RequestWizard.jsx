@@ -54,7 +54,7 @@ const STEP_VIEWS = {
 // focus, so they get an inline message instead.
 const FIELD_FOCUS_ID = {
   zip: "zip",
-  neighborhood: "neighborhood",
+  city: "city",
   date: "request-date",
   name: "contact-name",
   phone: "contact-phone",
@@ -177,7 +177,7 @@ export default function RequestWizard() {
       jobDescription: form.jobDescription.trim(),
       details: form.details,
       zip: form.zip,
-      neighborhood: form.neighborhood,
+      city: form.city,
       address: form.address.trim(),
       accessNotes: form.accessNotes,
       timing: form.timing,
@@ -195,7 +195,7 @@ export default function RequestWizard() {
   const railValues = {
     service: serviceNames.length > 1 ? `${serviceNames.length} services` : serviceNames[0] || (form.jobDescription.trim() && "Described"),
     details: answers.length > 0 && `${answers.length} ${answers.length === 1 ? "answer" : "answers"}`,
-    location: form.neighborhood && [form.neighborhood, form.zip].filter(Boolean).join(", "),
+    location: form.city && [form.city, form.zip].filter(Boolean).join(", "),
     timing: timingLabel,
   };
 
@@ -208,7 +208,7 @@ export default function RequestWizard() {
       value: answers.map(({ label, value }) => `${label}: ${value}`).join(" · "),
     },
     { step: 2, label: "Photos", value: photos.length > 0 && `${photos.length} listed` },
-    { step: 3, label: "Where", value: [form.address.trim(), form.neighborhood, form.zip].filter(Boolean).join(", ") },
+    { step: 3, label: "Where", value: [form.address.trim(), form.city, form.zip].filter(Boolean).join(", ") },
     { step: 4, label: "When", value: timingLabel },
   ].filter(({ value }) => value);
 

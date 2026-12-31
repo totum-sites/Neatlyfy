@@ -5,15 +5,14 @@
 // exists — see src/data/reviews.js and spec/seed-data.json `socialProof`).
 // Four have an illustrative portrait (lib/photos.js `proPhotos`), the rest show
 // initials.
-// Neighborhoods are drawn from spec/seed-data.json `market.neighborhoods` so
-// they stay consistent with the rest of the Miami seed data.
+// Cities come from data/market.js.
 export const pros = [
   {
     id: 1,
     slug: "sofia-reyes",
     name: "Sofia Reyes",
     business: "Reyes Home Care",
-    neighborhood: "Kendall",
+    city: "San Jose",
     yearsExperience: 5,
     services: ["residential-cleaning", "floor-cleaning", "short-term-rental"],
     rating: 5.0,
@@ -21,7 +20,7 @@ export const pros = [
     jobsDone: 340,
     memberSince: 2021,
     credentials: ["background_checked", "insured"],
-    bio: "Runs a team of three across Kendall and Coral Gables. Deep cleans, move-outs, and weekly service. Same crew every visit.",
+    bio: "Runs a team of three across San Jose and Santa Clara. Deep cleans, move-outs, and weekly service. Same crew every visit.",
     mock: true,
   },
   {
@@ -29,7 +28,7 @@ export const pros = [
     slug: "marcus-bell",
     name: "Marcus Bell",
     business: "Bell Bright Cleaning",
-    neighborhood: "Coral Gables",
+    city: "Palo Alto",
     yearsExperience: 8,
     services: ["window-cleaning", "gutter-cleaning", "pressure-washing"],
     rating: 4.9,
@@ -37,7 +36,7 @@ export const pros = [
     jobsDone: 152,
     memberSince: 2020,
     credentials: ["background_checked", "insured"],
-    bio: "Exterior specialist covering Coral Gables and the surrounding blocks. Windows, gutters, and pressure washing with fully insured crews.",
+    bio: "Exterior specialist covering Palo Alto and nearby. Windows, gutters, and pressure washing with fully insured crews.",
     mock: true,
   },
   {
@@ -45,7 +44,7 @@ export const pros = [
     slug: "ana-ferreira",
     name: "Ana Ferreira",
     business: "Ferreira Clean Co.",
-    neighborhood: "Brickell",
+    city: "San Francisco",
     yearsExperience: 6,
     services: ["commercial-cleaning", "floor-cleaning", "residential-cleaning"],
     rating: 4.8,
@@ -53,7 +52,7 @@ export const pros = [
     jobsDone: 110,
     memberSince: 2022,
     credentials: ["background_checked", "insured"],
-    bio: "Janitorial contracts for offices and retail in Brickell, plus residential floor care on the side. Flexible after-hours scheduling.",
+    bio: "Janitorial contracts for offices and retail in San Francisco, plus residential floor care on the side. Flexible after-hours scheduling.",
     mock: true,
   },
   {
@@ -61,7 +60,7 @@ export const pros = [
     slug: "devon-walsh",
     name: "Devon Walsh",
     business: "Walsh Solar & Roof Care",
-    neighborhood: "Coconut Grove",
+    city: "Walnut Creek",
     yearsExperience: 4,
     services: ["solar-panel-cleaning", "gutter-cleaning", "pressure-washing"],
     rating: 4.9,
@@ -69,7 +68,7 @@ export const pros = [
     jobsDone: 68,
     memberSince: 2023,
     credentials: ["background_checked", "licensed"],
-    bio: "Rooftop specialist in Coconut Grove. Solar panel cleaning to keep your array at full output, plus gutters while the ladder is already out.",
+    bio: "Rooftop specialist in Walnut Creek. Solar panel cleaning to keep your array at full output, plus gutters while the ladder is already out.",
     mock: true,
   },
   {
@@ -77,7 +76,7 @@ export const pros = [
     slug: "priya-nair",
     name: "Priya Nair",
     business: "Nair Property Services",
-    neighborhood: "Wynwood",
+    city: "Berkeley",
     yearsExperience: 3,
     services: ["short-term-rental", "residential-cleaning", "junk-removal"],
     rating: 4.7,
@@ -85,7 +84,7 @@ export const pros = [
     jobsDone: 55,
     memberSince: 2023,
     credentials: ["background_checked", "insured"],
-    bio: "Same-day turnovers for Airbnb hosts in Wynwood and the surrounding arts district. Photo-ready in hours, not days.",
+    bio: "Same-day turnovers for Airbnb hosts in Berkeley and Oakland. Photo-ready in hours, not days.",
     mock: true,
   },
   {
@@ -93,7 +92,7 @@ export const pros = [
     slug: "carlos-medina",
     name: "Carlos Medina",
     business: "Medina Restoration",
-    neighborhood: "Little Havana",
+    city: "Oakland",
     yearsExperience: 10,
     services: ["water-damage-cleanup", "basement-cleaning", "attic-cleaning"],
     rating: 4.9,
@@ -101,7 +100,7 @@ export const pros = [
     jobsDone: 203,
     memberSince: 2019,
     credentials: ["background_checked", "licensed", "insured"],
-    bio: "24/7 emergency response for water damage across Little Havana. Also handles basement and attic cleanouts before mold becomes a problem.",
+    bio: "24/7 emergency response for water damage across Oakland. Also handles basement and attic cleanouts before mold becomes a problem.",
     mock: true,
   },
   {
@@ -109,7 +108,7 @@ export const pros = [
     slug: "tasha-owens",
     name: "Tasha Owens",
     business: "Owens Clear Spaces",
-    neighborhood: "Hialeah",
+    city: "Fremont",
     yearsExperience: 5,
     services: ["garage-cleaning", "junk-removal", "attic-cleaning"],
     rating: 4.8,
@@ -117,7 +116,7 @@ export const pros = [
     jobsDone: 90,
     memberSince: 2021,
     credentials: ["background_checked", "insured"],
-    bio: "From cluttered to organized in one visit. Garages, attics, and junk hauls across Hialeah, priced flat before the truck shows up.",
+    bio: "From cluttered to organized in one visit. Garages, attics, and junk hauls across Fremont, priced flat before the truck shows up.",
     mock: true,
   },
   {
@@ -125,7 +124,7 @@ export const pros = [
     slug: "ben-okafor",
     name: "Ben Okafor",
     business: "Okafor Facilities Group",
-    neighborhood: "Kendall",
+    city: "San Jose",
     yearsExperience: 9,
     services: ["management", "commercial-cleaning", "floor-cleaning"],
     rating: 4.9,
@@ -133,7 +132,7 @@ export const pros = [
     jobsDone: 61,
     memberSince: 2020,
     credentials: ["background_checked", "licensed", "insured"],
-    bio: "Ongoing cleaning contracts for property managers across Kendall. One point of contact, one invoice, crews sized to the building.",
+    bio: "Ongoing cleaning contracts for property managers across San Jose. One point of contact, one invoice, crews sized to the building.",
     mock: true,
   },
 ];

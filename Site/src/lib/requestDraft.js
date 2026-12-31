@@ -1,4 +1,4 @@
-import { areaByZip, isZip } from "../data/areas.js";
+import { areaByZip, areas, isZip } from "../data/areas.js";
 import { cleaningServices } from "../data/cleaningServices.js";
 import { jobQuestions } from "../data/jobQuestions.js";
 import { market } from "../data/market.js";
@@ -15,7 +15,7 @@ export const EMPTY_FORM = {
   jobDescription: "",
   details: {},
   zip: "",
-  neighborhood: "",
+  city: "",
   address: "",
   accessNotes: "",
   timing: "",
@@ -54,7 +54,7 @@ export function sanitizeDraft(raw) {
   if (Array.isArray(raw.serviceSlugs)) clean.serviceSlugs = knownServices(raw.serviceSlugs);
   if (raw.details && typeof raw.details === "object") clean.details = sanitizeDetails(raw.details);
   if (isZip(raw.zip)) clean.zip = raw.zip;
-  if (market.neighborhoods.includes(raw.neighborhood)) clean.neighborhood = raw.neighborhood;
+  if (market.cities.includes(raw.city)) clean.city = raw.city;
   if (TIMING_IDS.includes(raw.timing)) clean.timing = raw.timing;
   if (isDateOnly(raw.date)) clean.date = raw.date;
   if (isPro(raw.proSlug)) clean.proSlug = raw.proSlug;
@@ -65,10 +65,10 @@ export function sanitizeDraft(raw) {
 }
 
 // Query params read once on arrival, then removed from the URL.
-export const ARRIVAL_PARAMS = ["edit", "q", "service", "zip", "pro"];
+export const ARRIVAL_PARAMS = ["edit", "q", "service", "city", "zip", "pro"];
 
 // What the wizard starts with. Later sources win: old draft, saved request
-// (?edit=1), then the link that brought the visitor (?service=a,b ?q= ?zip= ?pro=).
+// (?edit=1), then the link that brought the visitor (?service=a,b ?q= ?city= ?zip= ?pro=).
 export function initialDraft({ params, draft, contact, request }) {
   let data = sanitizeDraft(draft);
   if (params.get("edit") === "1") {
@@ -83,16 +83,19 @@ export function initialDraft({ params, draft, contact, request }) {
   if (services.length) form.serviceSlugs = services;
   const query = params.get("q")?.trim();
   if (query) form.jobDescription = query;
+  // From a city page. A ZIP already typed stays only if it belongs to that city.
+  const area = areas.find(({ slug }) => slug === params.get("city"));
+  if (area) Object.assign(form, { city: area.name, zip: area.zips.includes(form.zip) ? form.zip : "" });
   if (isZip(params.get("zip"))) Object.assign(form, zipPatch(params.get("zip")));
   // From a profile page. A preference only: our team makes the match.
   if (isPro(params.get("pro"))) form.proSlug = params.get("pro");
   return { form, photos };
 }
 
-// A known ZIP also fills the neighborhood; an unknown one leaves the choice alone.
+// A known ZIP also fills the city; an unknown one leaves the choice alone.
 export function zipPatch(zip) {
   const area = areaByZip(zip);
-  return area ? { zip, neighborhood: area.name } : { zip };
+  return area ? { zip, city: area.name } : { zip };
 }
 
 // The URL may only point as far as the first step that still has an invalid field.

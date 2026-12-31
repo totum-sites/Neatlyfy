@@ -14,7 +14,7 @@ export function CategoriesMenu({ onNavigate }) {
       <div className="relative rounded-[15px] bg-[#e6f8f1] p-4 md:p-6">
         <p className={`flex items-center gap-2.5 ${EYEBROW}`}>
           <span className="h-2 w-2 rounded-full bg-[#00ab77]" aria-hidden="true" />
-          Available in Miami
+          Available in the Bay Area
         </p>
         <Link to="/categories/cleaning" onClick={onNavigate} className="block hover:text-brand-700">
           <Photo

@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-1 border-t border-hairline pb-24 pt-6 text-caption font-normal text-neutral-500 md:mt-10 md:flex-row md:justify-between md:pb-8">
-          <p>&copy; {year} Neatlyfy · Miami, FL</p>
+          <p>&copy; {year} Neatlyfy · San Francisco Bay Area</p>
           <p>Prototype · Sample profiles and reviews. Forms don&apos;t send data.</p>
         </div>
       </Container>

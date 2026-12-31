@@ -5,6 +5,7 @@ import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
+import { market } from "../data/market";
 import { pros } from "../data/pros";
 import { reviews } from "../data/reviews";
 import { cleaningServices } from "../data/cleaningServices";
@@ -107,7 +108,7 @@ export default function ProProfile() {
               )}
             </div>
             <p className="mt-1 text-body text-neutral-600">
-              {pro.business} · {pro.neighborhood}, FL
+              {pro.business} · {pro.city}, {market.state}
             </p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 divide-x divide-hairline text-small text-neutral-700 sm:justify-start">
               <span className="flex items-center gap-1 pl-0">
@@ -242,7 +243,7 @@ export default function ProProfile() {
                 <div className="mt-5 space-y-2 border-t border-hairline pt-5 text-small text-neutral-600">
                   <p className="flex items-center gap-2">
                     <MapPin size={14} className="shrink-0" />
-                    Serves {pro.neighborhood} and nearby
+                    Serves {pro.city} and nearby
                   </p>
                   <p className="flex items-center gap-2">
                     <Briefcase size={14} className="shrink-0" />

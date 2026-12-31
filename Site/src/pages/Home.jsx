@@ -19,9 +19,9 @@ import { searchTarget } from "../lib/search";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../lib/seo";
 
 // Schema.org LocalBusiness: every field maps to a fact already established
-// elsewhere in the app (name/description mirror index.html, address/areaServed
-// mirror data/market.js). No aggregateRating, telephone, or sameAs: Neatlyfy
-// has no real reviews yet (CI-01) and no real phone or social accounts yet
+// elsewhere in the app (name/description mirror index.html, areaServed mirrors
+// data/market.js). No address, aggregateRating, telephone, or sameAs: Neatlyfy
+// has no real reviews yet (CI-01) and no real address, phone or social accounts yet
 // (Footer.jsx's social links are still "#" placeholders). Publishing those
 // in structured data would be worse than omitting them, since search engines
 // treat JSON-LD as a factual claim, not decorative copy.
@@ -29,19 +29,10 @@ const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Neatlyfy",
-  description: "Real cleaners. Fair prices. No pressure. Tell us the job and we match you with a background-checked cleaning pro in Miami.",
+  description: "Real cleaners. Fair prices. No pressure. Tell us the job and we match you with a background-checked cleaning pro in the Bay Area.",
   url: SITE_URL,
   image: DEFAULT_OG_IMAGE,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: market.city,
-    addressRegion: market.state,
-    addressCountry: "US",
-  },
-  areaServed: {
-    "@type": "City",
-    name: `${market.city}, ${market.state}`,
-  },
+  areaServed: market.cities.map((city) => ({ "@type": "City", name: `${city}, ${market.state}` })),
 };
 
 const POPULAR = [
@@ -78,7 +69,7 @@ export default function Home() {
     <div>
       <Seo
         title="Neatlyfy: Find a pro, not a headache."
-        description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in Miami, FL."
+        description="Real cleaners. Fair prices. No pressure. Residential, office and post-construction cleaning in the Bay Area."
         path="/"
       >
         <script type="application/ld+json">{JSON.stringify(LOCAL_BUSINESS_JSON_LD)}</script>
@@ -99,7 +90,7 @@ export default function Home() {
         <div className="relative mx-auto w-full max-w-container px-4 pb-5 pt-[200px] sm:px-10 sm:py-10 lg:px-[calc(clamp(20px,calc(9vw-30px),100px)-28px)]">
           <p className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.1em] sm:text-[12px]">
             <span className="h-2 w-2 rounded-full bg-[#53efb5] ring-4 ring-[#52e4ab]/15" aria-hidden="true" />
-            Now serving {market.city}, {market.state}
+            Now serving the {market.region}
           </p>
           <h1 className="mt-4 text-[clamp(2.125rem,11vw,3.5rem)] font-bold leading-[1.01] tracking-[-0.062em] sm:mt-6 sm:text-[clamp(3.25rem,5.65vw,5.375rem)]">
             Find a pro,
@@ -223,7 +214,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <ProStrip pros={pros.slice(0, 4)} title="Meet Miami’s cleaning pros" />
+      <ProStrip pros={pros.slice(0, 4)} title="Meet Bay Area cleaning pros" />
 
       <CtaBanner title="Are you a cleaning pro?" text="Set your service area and weekly budget. No monthly fee.">
         <Button as={Link} to="/become-a-pro" variant="accent">

@@ -34,7 +34,7 @@ export default function CategorySoon() {
     <div>
       <Seo
         title={`${name} is not live yet`}
-        description={`${name} is planned for Neatlyfy in Miami. Cleaning is the only category taking requests today.`}
+        description={`${name} is planned for Neatlyfy in the Bay Area. Cleaning is the only category taking requests today.`}
         path={`/categories/${category.slug}`}
       />
 

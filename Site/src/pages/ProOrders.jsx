@@ -84,7 +84,7 @@ export default function ProOrders() {
                   <div className="min-w-0">
                     <p className="text-h4 text-neutral-900">{order.customerName}</p>
                     <p className="mt-1 text-small text-neutral-600">
-                      {serviceName(order.service)} · {order.neighborhood}
+                      {serviceName(order.service)} · {order.city}
                     </p>
                   </div>
                   <StatusBadge status={order.status} />

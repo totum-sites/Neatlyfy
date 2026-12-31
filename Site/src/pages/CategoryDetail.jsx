@@ -31,10 +31,7 @@ const SERVICE_JSON_LD = {
     name: "Neatlyfy",
     url: SITE_URL,
   },
-  areaServed: {
-    "@type": "City",
-    name: `${market.city}, ${market.state}`,
-  },
+  areaServed: market.cities.map((city) => ({ "@type": "City", name: `${city}, ${market.state}` })),
 };
 
 const CRUMBS = [
@@ -47,7 +44,7 @@ export default function CategoryDetail() {
   return (
     <div>
       <Seo
-        title="Cleaning services in Miami, FL"
+        title="Cleaning services in the Bay Area"
         description="14 cleaning services, from window washing to move-out cleans. Every pro is background checked before they ever see your address."
         path="/categories/cleaning"
       >
@@ -58,7 +55,7 @@ export default function CategoryDetail() {
         crumbs={CRUMBS}
         current="Cleaning"
         title="Cleaning services"
-        text="From window washing to move-out cleans. Tell us the job and we match you with a background-checked pro in Miami."
+        text="From window washing to move-out cleans. Tell us the job and we match you with a background-checked pro in the Bay Area."
         photo={servicePhotos["residential-cleaning"]}
         alt="A bright, freshly cleaned living room"
       >
@@ -82,7 +79,7 @@ export default function CategoryDetail() {
       <section>
         <Container>
           <div className="border-t border-hairline py-section-md">
-            <h2 className="text-h2">Cleaning by neighborhood</h2>
+            <h2 className="text-h2">Cleaning by city</h2>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {areas.map((area) => (
                 <li key={area.slug}>
@@ -100,7 +97,7 @@ export default function CategoryDetail() {
         </Container>
       </section>
 
-      <ProStrip pros={pros.slice(0, 4)} title="Meet Miami’s cleaning pros" divider />
+      <ProStrip pros={pros.slice(0, 4)} title="Meet Bay Area cleaning pros" divider />
     </div>
   );
 }

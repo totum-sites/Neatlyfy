@@ -1,9 +1,9 @@
-// Mirrors spec/seed-data.json `market` — the single source for the city
-// Neatlyfy currently serves and its neighborhood list. Shared by
-// RequestWizard.jsx (customer address) and BecomeAPro.jsx (pro service
-// area) so both forms offer the same set instead of drifting apart.
+// The region Neatlyfy starts in and the cities people can pick. Shared by the
+// request form, the pro application and the pro area, so every list is the same.
+// data/areas.js has one entry per city. spec/seed-data.json still describes the
+// first version of the prototype, set in Miami.
 export const market = {
-  city: "Miami",
-  state: "FL",
-  neighborhoods: ["Coral Gables", "Coconut Grove", "Little Havana", "Hialeah", "Kendall", "Brickell", "Wynwood"],
+  region: "Bay Area",
+  state: "CA",
+  cities: ["San Francisco", "Oakland", "Berkeley", "San Jose", "Palo Alto", "Fremont", "Walnut Creek"],
 };

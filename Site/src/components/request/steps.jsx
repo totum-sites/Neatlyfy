@@ -46,7 +46,7 @@ export function ServiceStep({ form, update, errorOf }) {
   return (
     <div>
       <StepTitle title="What do you need done?">
-        Pick everything you want quoted. Cleaning is the only category open in Miami today.{" "}
+        Pick everything you want quoted. Cleaning is the only category open in the Bay Area today.{" "}
         <Link to="/categories" className="font-bold text-brand-700 hover:underline">
           See what&apos;s next
         </Link>
@@ -173,11 +173,11 @@ export function DetailsStep({ form, update, photos, setPhotos, maxPhotos }) {
 
 export function LocationStep({ form, update, errorOf, touch }) {
   const unknownZip = isZip(form.zip) && !areaByZip(form.zip);
-  const neighborhoodError = errorOf("neighborhood");
+  const cityError = errorOf("city");
 
   return (
     <div>
-      <StepTitle title="Where's the job?">Start with the ZIP code. We fill in the neighborhood.</StepTitle>
+      <StepTitle title="Where's the job?">Start with the ZIP code. We fill in the city.</StepTitle>
 
       <div className="mt-7 space-y-6">
         <div className="grid items-start gap-6 sm:grid-cols-[160px_1fr] sm:gap-4">
@@ -187,34 +187,34 @@ export function LocationStep({ form, update, errorOf, touch }) {
             inputMode="numeric"
             autoComplete="postal-code"
             maxLength={5}
-            placeholder="33131"
+            placeholder="94110"
             value={form.zip}
             onChange={(event) => update(zipPatch(event.target.value.replace(/\D/g, "")))}
             onBlur={() => form.zip && touch("zip")}
             error={errorOf("zip")}
           />
           <div>
-            <label htmlFor="neighborhood" className={LABEL}>
-              Neighborhood
+            <label htmlFor="city" className={LABEL}>
+              City
             </label>
             <select
-              id="neighborhood"
-              value={form.neighborhood}
-              onChange={(event) => update({ neighborhood: event.target.value })}
-              aria-invalid={neighborhoodError ? true : undefined}
-              aria-describedby={neighborhoodError ? "neighborhood-error" : undefined}
-              className={`mt-2 h-[50px] ${INPUT} ${inputState(neighborhoodError)}`}
+              id="city"
+              value={form.city}
+              onChange={(event) => update({ city: event.target.value })}
+              aria-invalid={cityError ? true : undefined}
+              aria-describedby={cityError ? "city-error" : undefined}
+              className={`mt-2 h-[50px] ${INPUT} ${inputState(cityError)}`}
             >
-              <option value="">Select a neighborhood</option>
-              {market.neighborhoods.map((n) => (
+              <option value="">Select a city</option>
+              {market.cities.map((n) => (
                 <option key={n}>{n}</option>
               ))}
             </select>
-            <FieldError id="neighborhood-error" message={neighborhoodError} />
+            <FieldError id="city-error" message={cityError} />
           </div>
         </div>
         <p aria-live="polite" className={unknownZip ? "text-small text-warning" : "sr-only"}>
-          {unknownZip && "This ZIP is outside our Miami list. Pick the closest neighborhood."}
+          {unknownZip && "This ZIP is outside our Bay Area list. Pick the closest city."}
         </p>
 
         <TextField
@@ -226,7 +226,7 @@ export function LocationStep({ form, update, errorOf, touch }) {
             </>
           }
           autoComplete="street-address"
-          placeholder="123 SW 8th St"
+          placeholder="123 Main St"
           value={form.address}
           onChange={(event) => update({ address: event.target.value })}
           hint="The ZIP is enough for a quote. You can leave the address for later."
@@ -351,7 +351,7 @@ export function ContactStep({ form, update, errorOf, touch, preferredPro, summar
           label="Phone number"
           type="tel"
           autoComplete="tel"
-          placeholder="(305) 555 0123"
+          placeholder="(415) 555 0123"
           value={form.phone}
           onChange={(event) => update({ phone: event.target.value })}
           onBlur={() => form.phone && touch("phone")}

@@ -32,7 +32,7 @@ export default function Categories() {
     <div>
       <Seo
         title="Browse service categories"
-        description="Cleaning is live today in Miami, FL. 15 more categories, from plumbing to pet care, are planned."
+        description="Cleaning is live today in the Bay Area. 15 more categories, from plumbing to pet care, are planned."
         path="/categories"
       />
 

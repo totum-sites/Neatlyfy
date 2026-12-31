@@ -11,12 +11,12 @@ import { searchTarget } from "../src/lib/search.js";
 const full = {
   ...EMPTY_FORM,
   serviceSlugs: ["residential-cleaning"],
-  zip: "33131",
-  neighborhood: "Brickell",
+  zip: "94110",
+  city: "San Francisco",
   timing: "specific-date",
   date: "2027-01-15",
   name: "Jane",
-  phone: "(305) 555 0123",
+  phone: "(415) 555 0123",
 };
 const stepOf = (key) => STEPS.findIndex((s) => s.key === key) + 1;
 const LAST = STEPS.length;
@@ -38,7 +38,7 @@ test("the customer is never asked to pick a pro", () => {
 test("name and phone", () => {
   assert.equal(v.name({ name: "   " }), "Enter your name.");
   assert.match(v.phone({ phone: "305 555" }), /10 digits/);
-  assert.equal(v.phone({ phone: "+1 (305) 555-0123" }), null);
+  assert.equal(v.phone({ phone: "+1 (415) 555-0123" }), null);
 });
 
 test("a service or a description is enough to start", () => {
@@ -48,10 +48,10 @@ test("a service or a description is enough to start", () => {
   assert.equal(v.serviceSlugs({ ...EMPTY_FORM, serviceSlugs: ["floor-cleaning"] }), null);
 });
 
-test("ZIP and neighborhood", () => {
+test("ZIP and city", () => {
   for (const zip of ["", "331", "3313a", "331311"]) assert.match(v.zip({ zip }), /5-digit/, zip);
-  assert.equal(v.zip({ zip: "33131" }), null);
-  assert.match(v.neighborhood({ neighborhood: "" }), /neighborhood/);
+  assert.equal(v.zip({ zip: "94110" }), null);
+  assert.match(v.city({ city: "" }), /city/);
 });
 
 test("timing and date", () => {
@@ -83,7 +83,7 @@ test("draft sanitising", () => {
       serviceSlugs: ["floor-cleaning", "nope", 3],
       details: { bedrooms: "2", bathrooms: "99", extras: ["Laundry", "Gold plating"], pets: ["Dog"], nope: "x" },
       zip: "331",
-      neighborhood: "Atlantis",
+      city: "Atlantis",
       timing: "yesterday",
       date: "2026-02-31",
       proSlug: "sofia-reyes",
@@ -116,7 +116,7 @@ test("edit=1 prefers saved records over the draft", () => {
 });
 
 test("links carry services, words, ZIP and pro", () => {
-  const sources = { draft: { jobDescription: "old", serviceSlugs: ["floor-cleaning"], neighborhood: "Kendall" } };
+  const sources = { draft: { jobDescription: "old", serviceSlugs: ["floor-cleaning"], city: "San Jose" } };
   assert.equal(start("q=deep+clean", sources).jobDescription, "deep clean");
   assert.equal(start("q=++", sources).jobDescription, "old");
   assert.deepEqual(start("service=window-cleaning,nope,gutter-cleaning", sources).serviceSlugs, [
@@ -124,10 +124,14 @@ test("links carry services, words, ZIP and pro", () => {
     "gutter-cleaning",
   ]);
   assert.deepEqual(start("service=nope", sources).serviceSlugs, ["floor-cleaning"]);
-  assert.equal(start("zip=33131", sources).neighborhood, "Brickell");
+  assert.equal(start("zip=94110", sources).city, "San Francisco");
   assert.equal(start("zip=90210", sources).zip, "90210");
-  assert.equal(start("zip=90210", sources).neighborhood, "Kendall");
+  assert.equal(start("zip=90210", sources).city, "San Jose");
   assert.equal(start("zip=abc", sources).zip, "");
+  assert.equal(start("city=oakland", sources).city, "Oakland");
+  assert.equal(start("city=nowhere", sources).city, "San Jose");
+  assert.equal(start("city=oakland", { draft: { zip: "94110" } }).zip, "");
+  assert.equal(start("city=oakland", { draft: { zip: "94612" } }).zip, "94612");
   assert.equal(start("pro=ana-ferreira", sources).proSlug, "ana-ferreira");
   assert.equal(start("pro=nobody", sources).proSlug, "");
 });
@@ -154,10 +158,10 @@ test("every service has a group and at least one question", () => {
 });
 
 test("areas match the market and share no ZIP", () => {
-  assert.deepEqual(areas.map((a) => a.name).sort(), [...market.neighborhoods].sort());
+  assert.deepEqual(areas.map((a) => a.name).sort(), [...market.cities].sort());
   const zips = areas.flatMap((a) => a.zips);
   assert.equal(new Set(zips).size, zips.length);
-  assert.equal(areaByZip("33133").name, "Coconut Grove");
+  assert.equal(areaByZip("94596").name, "Walnut Creek");
   assert.equal(areaByZip("90210"), null);
   const slugs = cleaningServices.map((s) => s.slug);
   for (const slug of areas.flatMap((a) => a.services)) assert.ok(slugs.includes(slug), slug);
@@ -165,7 +169,7 @@ test("areas match the market and share no ZIP", () => {
 
 test("home search", () => {
   assert.equal(searchTarget("", ""), "/request");
-  assert.equal(searchTarget("window cleaning", "33131"), "/request?service=window-cleaning&zip=33131");
+  assert.equal(searchTarget("window cleaning", "94110"), "/request?service=window-cleaning&zip=94110");
   assert.equal(searchTarget(" deep clean ", "331"), "/request?q=deep+clean");
   assert.equal(searchTarget("Plumbing leak", ""), "/categories/plumbing");
 });

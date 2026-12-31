@@ -10,7 +10,7 @@ import { cleaningServices } from "../data/cleaningServices";
 import { market } from "../data/market";
 import { ORDER_STATUSES, STATUS_LABELS } from "../lib/erpSeed";
 
-// Reads `?customer=&service=&neighborhood=` so ProInbox's "Create order" on
+// Reads `?customer=&service=&city=` so ProInbox's "Create order" on
 // a won lead can hand off straight into a pre-filled form — no localStorage
 // coupling needed for that, the URL is the interface.
 export default function OrderNew() {
@@ -25,7 +25,7 @@ export default function OrderNew() {
   const [form, setForm] = useState({
     customerName: searchParams.get("customer") || "",
     service: initialService,
-    neighborhood: searchParams.get("neighborhood") || market.neighborhoods[0],
+    city: searchParams.get("city") || market.cities[0],
     date: todayLocalIso(),
     price: cleaningServices.find((s) => s.slug === initialService)?.priceFrom ?? "",
     status: "scheduled",
@@ -60,7 +60,7 @@ export default function OrderNew() {
       id: `OS-${Date.now()}`,
       customerName: form.customerName.trim(),
       service: form.service,
-      neighborhood: form.neighborhood,
+      city: form.city,
       date: form.date,
       price: Number(form.price),
       status: form.status,
@@ -106,13 +106,13 @@ export default function OrderNew() {
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-small font-bold">Neighborhood</span>
+            <span className="text-small font-bold">City</span>
             <select
-              value={form.neighborhood}
-              onChange={(e) => update("neighborhood", e.target.value)}
+              value={form.city}
+              onChange={(e) => update("city", e.target.value)}
               className="h-tap rounded-md border border-hairline-strong bg-neutral-0 px-3 text-body focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
-              {market.neighborhoods.map((n) => (
+              {market.cities.map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>

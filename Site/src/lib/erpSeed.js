@@ -6,12 +6,15 @@ import { toLocalIsoDate } from "./date.js";
 // slug "sofia-reyes") — the canonical cleaning pro also referenced in
 // spec/seed-data.json. Leads and orders below request only the services she
 // actually lists (residential-cleaning, floor-cleaning, short-term-rental)
-// and neighborhoods from src/data/market.js, so the demo reads as one
+// and cities from src/data/market.js, so the demo reads as one
 // coherent small business instead of random noise.
 //
 // Seeded once per browser (`neatlyfy:seeded` flag): after the first call the
 // user's own creates/edits/deletes are never silently overwritten by a
-// re-seed on a later page load.
+// re-seed on a later page load. Raising SEED_VERSION replaces the sample data in
+// every browser, edits included: "2" moved it from Miami to the Bay Area.
+
+const SEED_VERSION = "2";
 
 export const LEAD_STATUSES = ["new", "contacted", "won", "lost"];
 export const ORDER_STATUSES = ["scheduled", "in_progress", "completed", "cancelled"];
@@ -46,7 +49,7 @@ const SEED_LEADS = [
     id: "lead-1",
     customerName: "Jamie Ortiz",
     service: "residential-cleaning",
-    neighborhood: "Coral Gables",
+    city: "Palo Alto",
     message: "Looking for biweekly cleaning for a 2-bedroom apartment.",
     status: "new",
     receivedAt: daysAgoIso(1),
@@ -55,7 +58,7 @@ const SEED_LEADS = [
     id: "lead-2",
     customerName: "Robert Klein",
     service: "floor-cleaning",
-    neighborhood: "Coconut Grove",
+    city: "Walnut Creek",
     message: "Hardwood floors need a deep clean before we list the house.",
     status: "new",
     receivedAt: daysAgoIso(2),
@@ -64,7 +67,7 @@ const SEED_LEADS = [
     id: "lead-3",
     customerName: "Wendy Suarez",
     service: "floor-cleaning",
-    neighborhood: "Kendall",
+    city: "San Jose",
     message: "Tile floors in a small office, once a month.",
     status: "contacted",
     receivedAt: daysAgoIso(5),
@@ -73,7 +76,7 @@ const SEED_LEADS = [
     id: "lead-4",
     customerName: "Marcus Lee",
     service: "short-term-rental",
-    neighborhood: "Wynwood",
+    city: "Berkeley",
     message: "Need turnover cleaning between every guest for a 2-bed Airbnb.",
     status: "won",
     receivedAt: daysAgoIso(9),
@@ -82,7 +85,7 @@ const SEED_LEADS = [
     id: "lead-5",
     customerName: "Diane Cho",
     service: "residential-cleaning",
-    neighborhood: "Brickell",
+    city: "San Francisco",
     message: "One-time deep clean before a move-out inspection.",
     status: "lost",
     receivedAt: daysAgoIso(14),
@@ -97,7 +100,7 @@ const SEED_ORDERS = [
     id: "OS-1001",
     customerName: "Marcus Lee",
     service: "short-term-rental",
-    neighborhood: "Wynwood",
+    city: "Berkeley",
     date: daysAgoDateOnly(-3),
     price: 260,
     status: "scheduled",
@@ -108,7 +111,7 @@ const SEED_ORDERS = [
     id: "OS-1002",
     customerName: "Priya Fontaine",
     service: "residential-cleaning",
-    neighborhood: "Kendall",
+    city: "San Jose",
     date: daysAgoDateOnly(2),
     price: 180,
     status: "completed",
@@ -119,7 +122,7 @@ const SEED_ORDERS = [
     id: "OS-1003",
     customerName: "Helena Brooks",
     service: "floor-cleaning",
-    neighborhood: "Coral Gables",
+    city: "Palo Alto",
     date: daysAgoDateOnly(0),
     price: 150,
     status: "in_progress",
@@ -129,8 +132,8 @@ const SEED_ORDERS = [
 ];
 
 export function ensureSeeded() {
-  if (get("seeded") === "1") return;
+  if (get("seeded") === SEED_VERSION) return;
   set("leads", SEED_LEADS);
   set("orders", SEED_ORDERS);
-  set("seeded", "1");
+  set("seeded", SEED_VERSION);
 }

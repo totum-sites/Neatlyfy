@@ -101,8 +101,8 @@ export default function OrderDetail() {
                 <dd className="mt-0.5 font-bold">{serviceName(order.service)}</dd>
               </div>
               <div>
-                <dt className="text-small text-neutral-600">Neighborhood</dt>
-                <dd className="mt-0.5 font-bold">{order.neighborhood}</dd>
+                <dt className="text-small text-neutral-600">City</dt>
+                <dd className="mt-0.5 font-bold">{order.city}</dd>
               </div>
               <div>
                 <dt className="text-small text-neutral-600">Date</dt>
@@ -173,13 +173,13 @@ export default function OrderDetail() {
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-small font-bold">Neighborhood</span>
+                <span className="text-small font-bold">City</span>
                 <select
-                  value={form.neighborhood}
-                  onChange={(e) => update("neighborhood", e.target.value)}
+                  value={form.city}
+                  onChange={(e) => update("city", e.target.value)}
                   className="h-tap rounded-md border border-hairline-strong bg-neutral-0 px-3 text-body focus:outline-none focus:ring-2 focus:ring-brand-700"
                 >
-                  {market.neighborhoods.map((n) => (
+                  {market.cities.map((n) => (
                     <option key={n} value={n}>
                       {n}
                     </option>
