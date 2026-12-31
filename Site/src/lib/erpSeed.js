@@ -1,4 +1,5 @@
 import { get, set } from "./localStorage";
+import { toLocalIsoDate } from "./date.js";
 
 // Fase 5 — ERP visual demo data. There is no auth in this MVP, so every
 // /pro/* page simulates a single logged-in pro: Sofia Reyes (src/data/pros.js,
@@ -15,14 +16,18 @@ import { get, set } from "./localStorage";
 export const LEAD_STATUSES = ["new", "contacted", "won", "lost"];
 export const ORDER_STATUSES = ["scheduled", "in_progress", "completed", "cancelled"];
 
-function daysAgoIso(days) {
+function daysAgo(days) {
   const d = new Date();
   d.setDate(d.getDate() - days);
-  return d.toISOString();
+  return d;
+}
+
+function daysAgoIso(days) {
+  return daysAgo(days).toISOString();
 }
 
 function daysAgoDateOnly(days) {
-  return daysAgoIso(days).slice(0, 10);
+  return toLocalIsoDate(daysAgo(days));
 }
 
 const SEED_LEADS = [

@@ -5,6 +5,7 @@ import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import { categories } from "../data/categories";
 import { getCategoryIcon } from "../lib/icons";
+import NotFound from "./NotFound";
 
 // /categories/:slug — every category besides "cleaning" renders this shared
 // "coming soon" template. No fake pro counts or ratings, ever (CI-01). The
@@ -13,9 +14,6 @@ import { getCategoryIcon } from "../lib/icons";
 export default function CategorySoon() {
   const { slug } = useParams();
   const category = categories.find((c) => c.slug === slug);
-  const name = category ? category.name : "This category";
-  const Icon = getCategoryIcon(category?.icon);
-
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -24,6 +22,12 @@ export default function CategorySoon() {
     if (!email.trim()) return;
     setSubmitted(true);
   }
+
+  // Checked after the hooks so they run in the same order on every render.
+  if (!category) return <NotFound />;
+
+  const { name } = category;
+  const Icon = getCategoryIcon(category.icon);
 
   return (
     <div>

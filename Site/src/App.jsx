@@ -33,6 +33,7 @@ const OrderDetail = lazy(() => import("./pages/OrderDetail"));
 const ProPremium = lazy(() => import("./pages/ProPremium"));
 const Login = lazy(() => import("./pages/Login"));
 const ClientDashboard = lazy(() => import("./pages/ClientDashboard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Shown while a route chunk is in flight. Deliberately minimal and neutral:
 // on a fast connection it flashes for a few frames, so anything heavier
@@ -179,6 +180,7 @@ export default function App() {
               <Route path="/pro/orders/new" element={<OrderNew />} />
               <Route path="/pro/orders/:id" element={<OrderDetail />} />
               <Route path="/pro/premium" element={<ProPremium />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </Suspense>

@@ -1,7 +1,7 @@
 name: CI
 
-# Minimal gate: every PR and every push to main must lint and build.
-# There is no test suite yet — when one lands, add a `npm test` step here.
+# Minimal gate: every PR and every push to main must lint, test and build.
+# Tests use Node's built-in runner and live in Site/test.
 on:
   pull_request:
   push:
@@ -29,6 +29,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Test
+        run: npm test
 
       - name: Build
         run: npm run build

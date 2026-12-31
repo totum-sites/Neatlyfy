@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Check,
   CalendarClock,
@@ -27,6 +27,10 @@ import { getCategoryIcon, getCleaningServiceIcon } from "../lib/icons";
 import * as storage from "../lib/localStorage";
 import { openTawkChat } from "../lib/tawk";
 import { market } from "../data/market";
+import { formatDate } from "../lib/format";
+import { todayLocalIso } from "../lib/date";
+import { FIELD_VALIDATORS, STEP_FIELDS } from "../lib/requestValidators";
+import { MAX_PHOTOS, clampStep, clearDraft, initialDraft, readDraft, writeDraft } from "../lib/requestDraft";
 
 // This wizard is demand-side only (no backend), so "location" just needs to
 // feed an honest summary on /client; it never geocodes or validates a real
@@ -63,44 +67,6 @@ const STEPS = [
 // until the frameloop runs, so anything that stalls rAF leaves the step
 // invisible — and the global prefers-reduced-motion rule in index.css only
 // reaches CSS animations. Remounting on `key={step}` is what replays it.
-
-// Strips everything but digits so "+1 (305) 000-0000" and "3050000000" count
-// the same way when checking for a real phone number.
-const digitsOnly = (value) => value.replace(/\D/g, "");
-
-// One validator per field, each returning either null or the sentence shown to
-// the user. Previously the wizard only computed a boolean per step and used it
-// to disable "Continue", which left anyone with a half-typed phone number
-// staring at a dead button with nothing explaining why: no message, no
-// aria-invalid, no border change. These messages say what to do, not what went
-// wrong.
-const FIELD_VALIDATORS = {
-  name: (f) => (f.name.trim() ? null : "Enter your name so a specialist knows who to ask for."),
-  phone: (f) =>
-    digitsOnly(f.phone).length >= 10 ? null : "Enter a phone number with at least 10 digits.",
-  categorySlug: (f) => {
-    const category = categories.find((c) => c.slug === f.categorySlug);
-    if (!category) return "Pick the category that matches your job.";
-    // Second line of defence. The tiles for these are disabled, but a
-    // hand-typed ?category= must not open a request we cannot fulfil.
-    if (category.status !== "active") return `${category.name} isn't available in Miami yet.`;
-    return null;
-  },
-  address: (f) => (f.address.trim().length > 2 ? null : "Enter the street address for the job."),
-  neighborhood: (f) => (f.neighborhood ? null : "Select the neighborhood so we can match local pros."),
-  timing: (f) => (f.timing ? null : "Choose when you need the job done."),
-  date: (f) =>
-    f.timing !== "specific-date" || f.date ? null : "Pick the date you have in mind.",
-};
-
-const STEP_FIELDS = {
-  1: ["name", "phone"],
-  2: ["categorySlug"],
-  3: [], // servico e descricao sao opcionais: nao travam o avanco
-  4: ["address", "neighborhood"],
-  5: ["timing", "date"],
-  6: [],
-};
 
 // Where to send focus when a field fails. Steps 2 and 5 are choice grids with
 // no single input to focus, so they get an inline message instead.
@@ -143,37 +109,56 @@ function FieldError({ id, message }) {
 // eram uma tela so, pular evitava uma pergunta redundante; separados, pular
 // deixaria o passo sem conteudo.
 export default function RequestWizard() {
-  const [searchParams] = useSearchParams();
-  // Only an active category can be preset. A hand-typed ?category=plumbing
-  // must fall through to the picker rather than silently arming the wizard
-  // with a service Neatlyfy cannot deliver.
-  const presetCategory = categories.find(
-    (c) => c.slug === searchParams.get("category") && c.status === "active"
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Read once on arrival. ?category= only PRE-SELECTS: the grid stays visible so
+  // the choice can still be changed, and an inactive category is ignored.
+  const [initial] = useState(() =>
+    initialDraft({
+      params: searchParams,
+      draft: readDraft(),
+      contact: storage.get("contact"),
+      request: storage.get("request"),
+    })
   );
-  // O preset agora so PRE-SELECIONA a categoria; nao esconde mais a grade.
-  // Enquanto escolher a area e detalhar o trabalho eram o mesmo passo, esconder
-  // a grade para quem chegava de /categories/cleaning evitava uma pergunta
-  // redundante. Separados, esconder a grade deixaria o passo 2 sem conteudo
-  // nenhum — e tirava a chance de corrigir a categoria sem voltar para tras.
-
-  const [step, setStep] = useState(1);
-  const [direction, setDirection] = useState(1);
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState(initial.form);
+  const [photos, setPhotos] = useState(initial.photos);
   const [touched, setTouched] = useState({});
-  const [form, setForm] = useState(() => ({
-    name: "",
-    phone: "",
-    categorySlug: presetCategory?.slug || "",
-    serviceSlugs: [],
-    jobDescription: "",
-    address: "",
-    neighborhood: "",
-    accessNotes: "",
-    timing: "",
-    date: "",
-    notes: "",
-  }));
-  const [photos, setPhotos] = useState([]);
+  const [sentForm, setSentForm] = useState(null);
+
+  // The step lives in ?step= so the browser's Back and Forward move through it.
+  const step = searchParams.get("edit") === "1" ? 1 : clampStep(searchParams.get("step"), form);
+  // The confirmation has its own history entry, so Back returns to the review.
+  const submitted = location.state?.submitted === true && sentForm === form;
+
+  const [nav, setNav] = useState({ step, direction: 1 });
+  if (nav.step !== step) setNav({ step, direction: step > nav.step ? 1 : -1 });
+  const { direction } = nav;
+
+  function goToStep(target, options) {
+    const next = new URLSearchParams(searchParams);
+    next.set("step", String(target));
+    setSearchParams(next, options);
+  }
+
+  // ?edit= and ?q= are used up on arrival, so a reload keeps later edits instead
+  // of applying them again. A step the form can't reach yet is corrected too.
+  useEffect(() => {
+    const next = new URLSearchParams(searchParams);
+    if (next.get("edit") === "1") next.delete("step");
+    next.delete("edit");
+    next.delete("q");
+    if (next.has("step")) next.set("step", String(step));
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true, state: location.state });
+    }
+  }, [searchParams, setSearchParams, location.state, step]);
+
+  useEffect(() => {
+    if (submitted) clearDraft();
+    else writeDraft({ ...form, photos });
+  }, [form, photos, submitted]);
 
   const stepRef = useRef(null);
   const skipFocus = useRef(true);
@@ -233,16 +218,14 @@ export default function RequestWizard() {
       // wizard before finishing.
       storage.set("contact", { name: form.name.trim(), phone: form.phone.trim() });
     }
-    if (step < STEPS.length) {
-      setDirection(1);
-      setStep(step + 1);
-    }
+    if (step < STEPS.length) goToStep(step + 1, { state: { previousStep: step } });
   }
   function goBack() {
-    if (step > 1) {
-      setDirection(-1);
-      setStep(step - 1);
-    }
+    if (step <= 1) return;
+    // Pop the entry when the one below is the previous step, so Back and
+    // Continue don't pile up duplicates. A deep link has nothing below it.
+    if (location.state?.previousStep === step - 1) navigate(-1);
+    else goToStep(step - 1, { replace: true });
   }
 
   function handleSubmit() {
@@ -257,8 +240,7 @@ export default function RequestWizard() {
         ...t,
         ...Object.fromEntries(STEP_FIELDS[brokenStep].map((field) => [field, true])),
       }));
-      setDirection(-1);
-      setStep(brokenStep);
+      goToStep(brokenStep, { replace: true });
       return;
     }
 
@@ -276,23 +258,27 @@ export default function RequestWizard() {
       neighborhood: form.neighborhood,
       accessNotes: form.accessNotes,
       timing: form.timing,
-      timingLabel: timing?.label,
+      // /pros and /client print this as is.
+      timingLabel: form.timing === "specific-date" ? formatDate(form.date) : timing?.label,
       date: form.date,
       notes: form.notes,
       submittedAt: new Date().toISOString(),
     });
-    setSubmitted(true);
+    setSentForm(form);
+    goToStep(STEPS.length, { state: { submitted: true } });
   }
 
   function handlePhotoChange(event) {
     const files = Array.from(event.target.files || []);
-    setPhotos((prev) => [...prev, ...files.map((f) => f.name)].slice(0, 6));
+    setPhotos((prev) => [...prev, ...files.map((f) => f.name)].slice(0, MAX_PHOTOS));
     event.target.value = "";
   }
 
   const category = categories.find((c) => c.slug === form.categorySlug);
   const selectedServices = cleaningServices.filter((s) => form.serviceSlugs.includes(s.slug));
   const timing = TIMING_OPTIONS.find((t) => t.id === form.timing);
+
+  const serviceList = selectedServices.map((s) => s.name).join(", ");
 
   const railValues = {
     contact: form.name || null,
@@ -303,7 +289,7 @@ export default function RequestWizard() {
         ? "Described"
         : null,
     location: form.neighborhood ? `${form.neighborhood}, FL` : null,
-    timing: timing ? `${timing.label}${form.timing === "specific-date" && form.date ? ` · ${form.date}` : ""}` : null,
+    timing: form.timing === "specific-date" && form.date ? formatDate(form.date) : (timing?.label ?? null),
     review: null,
   };
 
@@ -315,7 +301,7 @@ export default function RequestWizard() {
     <div className="flex min-h-screen flex-col md:flex-row">
       <Seo
         title="Request a service"
-        description="Tell us what you need done and a Neatlyfy specialist will get back to you."
+        description="Try the Neatlyfy request flow. This is a prototype, nothing is sent."
         path="/request"
         noindex
       />
@@ -428,6 +414,12 @@ export default function RequestWizard() {
                       <dt className="text-neutral-500">Service</dt>
                       <dd className="text-right font-medium text-neutral-900">{railValues.service}</dd>
                     </div>
+                    {serviceList && (
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-neutral-500">Services</dt>
+                        <dd className="text-right font-medium text-neutral-900">{serviceList}</dd>
+                      </div>
+                    )}
                     <div className="flex justify-between gap-4">
                       <dt className="text-neutral-500">Location</dt>
                       <dd className="text-right font-medium text-neutral-900">{railValues.location}</dd>
@@ -462,7 +454,7 @@ export default function RequestWizard() {
                   <div>
                     <h1 className="text-h2 text-neutral-900">Let&apos;s start with you.</h1>
                     <p className="mt-2 text-body text-neutral-700">
-                      So a specialist can reach out about your request.
+                      This is a prototype, so nothing you type here is sent.
                     </p>
 
                     <div className="mt-6 space-y-5">
@@ -772,7 +764,7 @@ export default function RequestWizard() {
                           <input
                             id="request-date"
                             type="date"
-                            min={new Date().toISOString().slice(0, 10)}
+                            min={todayLocalIso()}
                             value={form.date}
                             onChange={(event) => update({ date: event.target.value })}
                             onBlur={() => markTouched("date")}
@@ -795,7 +787,7 @@ export default function RequestWizard() {
                   <div>
                     <h1 className="text-h2 text-neutral-900">Review your request</h1>
                     <p className="mt-2 text-body text-neutral-700">
-                      Double check the details below. Pros will see exactly this.
+                      Double check the details below.
                     </p>
 
                     <Card className="mt-6">
@@ -809,7 +801,7 @@ export default function RequestWizard() {
                         <div className="flex items-start justify-between gap-4 py-3">
                           <dt className="text-small text-neutral-500">Service</dt>
                           <dd className="text-right text-small font-medium text-neutral-900">
-                            {[railValues.service, railValues.scope].filter(Boolean).join(" · ") || "Not set"}
+                            {[railValues.service, serviceList || railValues.scope].filter(Boolean).join(" · ") || "Not set"}
                           </dd>
                         </div>
                         <div className="flex items-start justify-between gap-4 py-3">
@@ -868,6 +860,9 @@ export default function RequestWizard() {
                           className="sr-only"
                         />
                       </label>
+                      <p className="mt-2 text-caption text-neutral-600">
+                        Prototype: photos aren&apos;t uploaded, only the file names are listed here.
+                      </p>
                       {photos.length > 0 && (
                         <ul className="mt-3 flex flex-wrap gap-2">
                           {photos.map((name, i) => (
@@ -917,7 +912,7 @@ export default function RequestWizard() {
                 </Button>
               ) : (
                 <Button onClick={handleSubmit} className="w-auto">
-                  Send to our team
+                  Finish demo
                 </Button>
               )}
             </div>

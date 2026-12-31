@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, Mail, MapPin, Clock, CheckCircle2, Map as MapIcon } from "lucide-react";
+import { MessageCircle, Mail, MapPin, CheckCircle2, Map as MapIcon } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
@@ -36,7 +36,7 @@ export default function Contact() {
     <div>
       <Seo
         title="Contact Neatlyfy"
-        description={`Question about a job, a pro application, or product feedback? Reach the Neatlyfy team in ${market.city}, ${market.state}.`}
+        description={`Contact page for Neatlyfy in ${market.city}, ${market.state}. This is a prototype, so messages aren't delivered yet.`}
         path="/contact"
       />
 
@@ -45,8 +45,8 @@ export default function Contact() {
           <p className="font-mono text-eyebrow uppercase text-neutral-500">Get in touch</p>
           <h1 className="mt-2 text-h2 text-neutral-900">We&apos;d like to hear from you.</h1>
           <p className="mt-2 max-w-prose68 text-body text-neutral-700">
-            Question about a job, a pro application, or just feedback on the product? Send it over. We&apos;re a
-            small team in {market.city}, {market.state} and read every message.
+            Question about a job, a pro application, or just feedback on the product? This form is part
+            of the prototype, so messages aren&apos;t delivered yet.
           </p>
         </Container>
       </section>
@@ -163,10 +163,6 @@ export default function Contact() {
                 <p className="text-body text-neutral-700">
                   {market.city}, {market.state}
                 </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Clock size={18} className="shrink-0 text-neutral-500" />
-                <p className="text-body text-neutral-700">Mon–Fri, 9am–6pm ET</p>
               </div>
             </Card>
 

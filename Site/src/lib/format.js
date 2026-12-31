@@ -1,3 +1,5 @@
+import { parseDate } from "./date.js";
+
 // Shared currency formatting — Intl.NumberFormat('en-US', ...) per
 // NEATLYFY-AUTOLOOP-PROMPT.md section 7 ("Moeda"). Used anywhere a
 // cleaningServices/pros `priceFrom` needs to render as a dollar amount.
@@ -43,8 +45,8 @@ export function formatCurrency(amount) {
 // lead `receivedAt` and order `date`/`createdAt`.
 const dateFormatter = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" });
 export function formatDate(value) {
-  if (!value) return "—";
-  const d = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (!value) return "Not set";
+  const d = parseDate(value);
+  if (Number.isNaN(d.getTime())) return "Not set";
   return dateFormatter.format(d);
 }

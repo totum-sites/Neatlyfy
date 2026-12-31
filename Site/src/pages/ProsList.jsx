@@ -218,7 +218,7 @@ export default function ProsList() {
                         <dt className="text-neutral-500">Service</dt>
                         <dd className="text-right font-medium text-neutral-900">
                           {request.categoryName}
-                          {request.serviceName ? ` · ${request.serviceName}` : ""}
+                          {request.serviceNames?.length ? ` · ${request.serviceNames.join(", ")}` : ""}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
@@ -230,7 +230,7 @@ export default function ProsList() {
                         <dd className="text-right font-medium text-neutral-900">{request.timingLabel}</dd>
                       </div>
                     </dl>
-                    <Button as={Link} to="/request" variant="outline" className="mt-5 w-full">
+                    <Button as={Link} to="/request?edit=1" variant="outline" className="mt-5 w-full">
                       Edit request
                     </Button>
                   </>

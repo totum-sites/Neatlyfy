@@ -8,6 +8,7 @@ import ProNav from "../components/pro/ProNav";
 import StatusBadge from "../components/pro/StatusBadge";
 import { get } from "../lib/localStorage";
 import { formatCurrency, formatDate } from "../lib/format";
+import { parseDate } from "../lib/date";
 import { cleaningServices } from "../data/cleaningServices";
 import { ORDER_STATUSES } from "../lib/erpSeed";
 
@@ -28,7 +29,7 @@ export default function ProOrders() {
 
   const visible = (filter === "all" ? orders : orders.filter((o) => o.status === filter))
     .slice()
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+    .sort((a, b) => parseDate(b.date) - parseDate(a.date));
 
   return (
     <Container className="py-section-md">

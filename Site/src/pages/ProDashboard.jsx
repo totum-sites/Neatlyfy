@@ -10,6 +10,8 @@ import ProNav from "../components/pro/ProNav";
 import StatCard from "../components/pro/StatCard";
 import { get } from "../lib/localStorage";
 import { formatCurrency, formatDate } from "../lib/format";
+import { parseDate } from "../lib/date";
+import { upcomingOrders } from "../lib/orders";
 import { cleaningServices } from "../data/cleaningServices";
 import { pros } from "../data/pros";
 
@@ -47,7 +49,7 @@ function buildMonthlySeries(orders) {
       return { label: monthFormatter.format(d), ...SYNTHETIC_MONTHS[idx] };
     }
     const inMonth = orders.filter((o) => {
-      const od = new Date(o.date);
+      const od = parseDate(o.date);
       return od.getFullYear() === d.getFullYear() && od.getMonth() === d.getMonth();
     });
     const revenue = inMonth
@@ -77,7 +79,7 @@ export default function ProDashboard() {
     const revenueThisMonth = orders
       .filter((o) => o.status === "completed")
       .filter((o) => {
-        const od = new Date(o.date);
+        const od = parseDate(o.date);
         return od.getFullYear() === now.getFullYear() && od.getMonth() === now.getMonth();
       })
       .reduce((sum, o) => sum + Number(o.price || 0), 0);
@@ -90,10 +92,7 @@ export default function ProDashboard() {
     .slice()
     .sort((a, b) => new Date(b.receivedAt) - new Date(a.receivedAt))
     .slice(0, 3);
-  const upcomingOrders = orders
-    .slice()
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-    .slice(0, 3);
+  const upcoming = upcomingOrders(orders).slice(0, 3);
 
   return (
     <Container className="py-section-md">
@@ -230,11 +229,11 @@ export default function ProDashboard() {
               View all <ArrowRight size={14} />
             </Link>
           </div>
-          {upcomingOrders.length === 0 ? (
-            <p className="mt-4 text-small text-neutral-600">No orders yet.</p>
+          {upcoming.length === 0 ? (
+            <p className="mt-4 text-small text-neutral-600">No upcoming orders.</p>
           ) : (
             <ul className="mt-4 divide-y divide-hairline">
-              {upcomingOrders.map((order) => (
+              {upcoming.map((order) => (
                 <li key={order.id} className="flex items-center justify-between gap-3 py-3 text-small">
                   <span className="min-w-0 truncate text-neutral-900">
                     {order.customerName} · {serviceName(order.service)}
