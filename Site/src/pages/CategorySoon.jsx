@@ -77,7 +77,7 @@ export default function CategorySoon() {
               <label htmlFor="notify-email" className="sr-only">
                 Email address
               </label>
-              <div className="flex h-tap shrink-0 items-center sm:flex-1 gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4">
+              <div className="flex h-tap shrink-0 items-center sm:flex-1 gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4 focus-within:ring-2 focus-within:ring-brand-700">
                 <Mail size={18} className="shrink-0 text-neutral-500" />
                 <input
                   id="notify-email"

@@ -54,7 +54,7 @@ export default function Categories() {
               </p>
             </div>
 
-            <div className="flex h-tap w-full items-center gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4 md:w-72">
+            <div className="flex h-tap w-full items-center gap-2 rounded-md border border-hairline-strong bg-neutral-0 px-4 focus-within:ring-2 focus-within:ring-brand-700 md:w-72">
               <Search size={18} className="shrink-0 text-neutral-500" />
               <label htmlFor="category-search" className="sr-only">
                 Search a service

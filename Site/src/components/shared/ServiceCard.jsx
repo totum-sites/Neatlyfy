@@ -12,7 +12,7 @@ export default function ServiceCard({ service }) {
       <span className="relative block overflow-hidden rounded-lg">
         <Photo
           photo={servicePhotos[service.slug]}
-          sizes="(min-width: 1200px) 294px, 45vw"
+          sizes="(min-width: 1200px) 294px, 43vw"
           alt=""
           className="aspect-square w-full object-cover transition-transform duration-slow group-hover:scale-105 sm:aspect-[1.35]"
         />
