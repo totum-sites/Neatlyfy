@@ -60,6 +60,17 @@
   unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
+/* Typeface of the 2026-12 mockups. Only /login uses it so far, so
+   the other pages never download it. Weight range is real: 600 and 700 are safe. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url('./assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
 /* Arial resized to Inter's metrics, so text does not move when Inter arrives. */
 @font-face {
   font-family: 'Inter Fallback';
@@ -164,6 +175,18 @@
   }
   .menu-panel-in {
     animation: menu-panel-in theme('transitionDuration.fast') theme('transitionTimingFunction.standard');
+  }
+  /* Login entrance: blocks settle out of a blur. No delay, for the same reason
+     there is no fill mode: the stagger comes from each block's own duration. */
+  @keyframes settle-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(8px);
+    }
+  }
+  .settle-in {
+    animation: settle-in var(--settle, 500ms) cubic-bezier(0.22, 1, 0.36, 1);
   }
   .wizard-step-forward {
     animation: wizard-step-in-forward 280ms cubic-bezier(0.4, 0, 0.2, 1);

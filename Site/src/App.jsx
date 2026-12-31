@@ -84,8 +84,8 @@ export default function App() {
       <ScrollToTop />
       <DefaultSeo />
       <PrototypeBanner />
-      {/* /request has its own chat button. */}
-      {normalizePath(pathname) !== "/request" && <ChatButton />}
+      {/* /request and /login have their own chat button. */}
+      {!["/request", "/login"].includes(normalizePath(pathname)) && <ChatButton />}
 
       {/* Global toast host for the ERP pages' create/edit/delete confirmations
           (Fase 5). Mounted once here so any page can just call toast(...). */}
