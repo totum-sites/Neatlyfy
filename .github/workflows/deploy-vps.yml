@@ -9,6 +9,7 @@ on:
     paths:
       - 'Site/**'
       - '.github/workflows/deploy-vps.yml'
+      - '.github/scripts/**'
   workflow_dispatch:
 
 permissions:
@@ -17,11 +18,16 @@ permissions:
 
 concurrency:
   group: deploy-vps-${{ github.ref }}
-  cancel-in-progress: true
+  # Sem cancelar: parar entre as duas etapas deixaria a versao nova fora do ar.
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://neatlyfy.grupototum.com
 
 jobs:
   build-push:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -41,41 +47,63 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - name: Achar a versao no ar
+        id: prev
+        run: |
+          image="${{ steps.img.outputs.name }}:${{ steps.img.outputs.tag }}"
+          if docker buildx imagetools inspect "$image" > /dev/null; then echo "image=$image" >> "$GITHUB_OUTPUT"; fi
+
+      # Etapa 1: a versao no ar, mais os arquivos da nova. Explicacao no Site/Dockerfile.
+      - name: Montar a ponte
+        if: steps.prev.outputs.image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Site
+          target: bridge
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          build-args: PREV=${{ steps.prev.outputs.image }}
+          tags: ${{ steps.img.outputs.name }}:bridge-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Publicar a ponte e esperar
+        if: steps.prev.outputs.image
+        env:
+          HOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then echo "Secrets do Coolify ausentes, sem etapa 1"; exit 0; fi
+          entry=$(docker run --rm --entrypoint cat "${{ steps.img.outputs.name }}:bridge-$GITHUB_SHA" /etc/nginx/next-assets.txt | grep '^index-.*\.js$')
+          .github/scripts/coolify-deploy.sh "bridge-$GITHUB_SHA"
+          .github/scripts/wait-for-asset.sh "$SITE_URL/assets/$entry"
+
+      # Etapa 2: a versao nova, mais os arquivos da anterior.
+      - name: Montar a versao nova
+        uses: docker/build-push-action@v6
         with:
           context: ./Site
           platforms: linux/amd64
           push: true
+          provenance: false
+          build-args: ${{ steps.prev.outputs.image && format('PREV={0}', steps.prev.outputs.image) || '' }}
           tags: |
             ${{ steps.img.outputs.name }}:${{ steps.img.outputs.tag }}
             ${{ steps.img.outputs.name }}:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Fixar a versao no Coolify
+      - name: Publicar a versao nova
         env:
           HOOK: ${{ secrets.COOLIFY_WEBHOOK }}
           TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: |
-          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then echo "Secrets do Coolify ausentes"; exit 0; fi
-          BASE="${HOOK%%/api/*}"
-          UUID=$(printf '%s' "$HOOK" | sed -n 's/.*uuid=\([a-z0-9]*\).*/\1/p')
-          if [ -z "$UUID" ]; then echo "UUID do app nao encontrado no webhook"; exit 1; fi
-          curl -fsS -m 60 -o /dev/null -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-            -d "{\"docker_registry_image_tag\":\"sha-$GITHUB_SHA\"}" "$BASE/api/v1/applications/$UUID"
+        run: .github/scripts/coolify-deploy.sh "sha-$GITHUB_SHA"
 
-      - name: Avisar o Coolify
-        env:
-          HOOK: ${{ secrets.COOLIFY_WEBHOOK }}
-          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: |
-          if [ -z "$HOOK" ]; then echo "COOLIFY_WEBHOOK nao configurado, so a imagem foi publicada"; exit 0; fi
-          curl -fsS -m 60 -X POST -H "Authorization: Bearer $TOKEN" "$HOOK"
-
-      - name: Limpar imagens antigas (fica com as 3 mais novas)
+      - name: Limpar imagens antigas (ficam as 6 mais novas, 2 por deploy)
         uses: actions/delete-package-versions@v5
         continue-on-error: true
         with:
           package-name: ${{ steps.img.outputs.pkg }}
           package-type: container
-          min-versions-to-keep: 3
+          min-versions-to-keep: 6
