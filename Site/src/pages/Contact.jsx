@@ -1,11 +1,13 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, Mail, MapPin, CheckCircle2, Map as MapIcon } from "lucide-react";
 import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
+import { FieldError, INPUT, LABEL, TextField, inputState } from "../components/request/fields";
 import { market } from "../data/market";
+import { CONTACT_VALIDATORS } from "../lib/requestValidators";
+import { useValidatedForm } from "../lib/useValidatedForm";
 
 // No real WhatsApp number or monitored inbox yet, so both stay null and their
 // links stay hidden. WhatsApp: digits only, country code first, for example
@@ -20,17 +22,13 @@ const INITIAL_FORM = { name: "", email: "", message: "" };
 // anywhere. Map: see MAPS_EMBED_TODO block below — decision documented in
 // AUTOLOOP_LOG.md Fase 4.
 export default function Contact() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(false);
-
-  const update = (patch) => setForm((f) => ({ ...f, ...patch }));
-  const valid = form.name.trim().length > 1 && /\S+@\S+\.\S+/.test(form.email) && form.message.trim().length > 4;
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (!valid) return;
-    setSubmitted(true);
-  }
+  const { form, errorOf, field, submitted, handleSubmit, reset } = useValidatedForm({
+    initial: INITIAL_FORM,
+    validators: CONTACT_VALIDATORS,
+    idPrefix: "contact",
+  });
+  const messageError = errorOf("message");
+  const { error: _error, ...messageField } = field("message");
 
   return (
     <div>
@@ -65,58 +63,39 @@ export default function Contact() {
                   Your message is noted. We don&apos;t have a live inbox wired up in this preview, so nothing was
                   actually sent, but this is exactly what a visitor would see once it is.
                 </p>
-                <Button variant="outline" className="mt-2" onClick={() => { setForm(INITIAL_FORM); setSubmitted(false); }}>
+                <Button variant="outline" className="mt-2" onClick={reset}>
                   Send another message
                 </Button>
               </Card>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label htmlFor="contact-name" className="text-small font-medium text-neutral-700">
-                    Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(event) => update({ name: event.target.value })}
-                    placeholder="Jane Rivera"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <TextField label="Name" autoComplete="name" placeholder="Jane Rivera" required {...field("name")} />
+                <TextField
+                  label="Email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="jane@example.com"
+                  required
+                  {...field("email")}
+                />
 
                 <div>
-                  <label htmlFor="contact-email" className="text-small font-medium text-neutral-700">
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(event) => update({ email: event.target.value })}
-                    placeholder="jane@example.com"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="text-small font-medium text-neutral-700">
+                  <label htmlFor="contact-message" className={LABEL}>
                     Message
                   </label>
                   <textarea
-                    id="contact-message"
                     required
                     rows={5}
-                    value={form.message}
-                    onChange={(event) => update({ message: event.target.value })}
                     placeholder="How can we help?"
-                    className="mt-2 w-full rounded-lg border border-hairline-strong bg-neutral-0 p-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    aria-invalid={messageError ? true : undefined}
+                    aria-describedby={messageError ? "contact-message-error" : undefined}
+                    className={`mt-2 py-3 ${INPUT} ${inputState(messageError)}`}
+                    {...messageField}
                   />
+                  <FieldError id="contact-message-error" message={messageError} />
                 </div>
 
-                <Button type="submit" size="lg" disabled={!valid} className="w-full sm:w-auto">
+                <Button type="submit" size="lg" className="w-full sm:w-auto">
                   Send message
                 </Button>
               </form>

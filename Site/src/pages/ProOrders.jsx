@@ -67,7 +67,7 @@ export default function ProOrders() {
                       <StatusBadge status={order.status} />
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <Link to={`/pro/orders/${order.id}`} className="font-bold text-brand-700 hover:underline">
+                      <Link to={`/pro/orders/${order.id}`} className="-my-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-end font-bold text-brand-700 hover:underline">
                         View<span className="sr-only"> order for {order.customerName}</span>
                       </Link>
                     </td>

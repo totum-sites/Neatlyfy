@@ -39,7 +39,7 @@ export default function Categories() {
       <section className="py-section-md">
         <Container>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-600">
-            <Link to="/" className="hover:text-neutral-900">
+            <Link to="/" className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-neutral-900">
               Home
             </Link>
             <ChevronRight size={14} />
@@ -76,7 +76,7 @@ export default function Categories() {
               "soon" tab is a disabled pill with a SOON badge instead of a
               link, since there's nowhere real to send it yet. */}
           <div className="scroll-row scroll-row-fade mt-6">
-            <span className="inline-flex h-10 shrink-0 items-center rounded-md border border-brand-400 bg-brand-50 px-4 text-small font-semibold text-brand-700">
+            <span className="inline-flex h-[44px] shrink-0 items-center rounded-md border border-brand-400 bg-brand-50 px-4 text-small font-semibold text-brand-700">
               All
             </span>
             {categories.map((cat) =>
@@ -84,7 +84,7 @@ export default function Categories() {
                 <Link
                   key={cat.slug}
                   to={`/categories/${cat.slug}`}
-                  className="inline-flex h-10 shrink-0 items-center rounded-md border border-hairline-strong px-4 text-small font-medium text-neutral-700 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-900"
+                  className="inline-flex h-[44px] shrink-0 items-center rounded-md border border-hairline-strong px-4 text-small font-medium text-neutral-700 transition-colors duration-fast hover:border-brand-400 hover:text-neutral-900"
                 >
                   {cat.name}
                 </Link>
@@ -92,7 +92,7 @@ export default function Categories() {
                 <span
                   key={cat.slug}
                   aria-disabled="true"
-                  className="inline-flex h-10 shrink-0 cursor-default items-center gap-1.5 rounded-md border border-hairline bg-neutral-50 px-4 text-small font-medium text-neutral-400"
+                  className="inline-flex h-[44px] shrink-0 cursor-default items-center gap-1.5 rounded-md border border-hairline bg-neutral-50 px-4 text-small font-medium text-neutral-400"
                 >
                   {cat.name}
                   <span className="rounded-sm bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">

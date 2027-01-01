@@ -39,6 +39,7 @@ import {
   writeDraft,
 } from "../lib/requestDraft";
 import { FIELD_VALIDATORS, STEPS, failingFields } from "../lib/requestValidators";
+import { CONSENT_VERSION } from "../lib/consent";
 import { openTawkChat } from "../lib/tawk";
 
 const LAST_STEP = STEPS.length;
@@ -59,6 +60,7 @@ const FIELD_FOCUS_ID = {
   date: "request-date",
   name: "contact-name",
   phone: "contact-phone",
+  agreeTerms: "agree-terms",
 };
 
 // /request. No Navbar/Footer (see App.jsx). Local state only: on submit the
@@ -69,18 +71,18 @@ export default function RequestWizard() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const [initial] = useState(() =>
-    initialDraft({
-      params: searchParams,
-      draft: readDraft(),
-      contact: storage.get("contact"),
-      request: storage.get("request"),
-    })
-  );
+  const [initial] = useState(() => {
+    const draft = readDraft();
+    const request = storage.get("request");
+    // Reloading the confirmation: history keeps `submitted`, and the draft was
+    // erased on submit. A draft means the form was edited again after that.
+    const sent = location.state?.submitted === true && !draft && Boolean(request);
+    return { ...initialDraft({ params: searchParams, draft, contact: storage.get("contact"), request, sent }), sent };
+  });
   const [form, setForm] = useState(initial.form);
   const [photos, setPhotos] = useState(initial.photos);
   const [touched, setTouched] = useState({});
-  const [sentForm, setSentForm] = useState(null);
+  const [sentForm, setSentForm] = useState(initial.sent ? initial.form : null);
 
   // The step lives in ?step= so the browser's Back and Forward move through it.
   // A link that already names the service starts at the details.
@@ -186,7 +188,10 @@ export default function RequestWizard() {
       timingLabel,
       date: form.date,
       proSlug: form.proSlug,
+      photos,
       submittedAt: new Date().toISOString(),
+      // Proof of what was accepted: one field per box, plus the wording version.
+      consent: { version: CONSENT_VERSION, terms: form.agreeTerms, texts: form.agreeTexts },
     });
     setSentForm(form);
     goToStep(LAST_STEP, { state: { submitted: true } });
@@ -262,7 +267,7 @@ export default function RequestWizard() {
         </div>
       </aside>
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main id="main" tabIndex={-1} className="focus:outline-none flex min-w-0 flex-1 flex-col">
         <div className="flex min-h-[64px] items-center justify-between gap-3 px-5 md:justify-end md:px-10 md:pt-6">
           <Link to="/" className="inline-flex min-h-[44px] items-center md:hidden">
             <img src="/brand/neatlyfy-logo.svg" alt="Neatlyfy home" className="h-7 w-auto" />

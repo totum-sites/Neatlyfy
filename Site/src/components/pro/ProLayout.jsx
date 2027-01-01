@@ -115,7 +115,7 @@ export default function ProLayout() {
                   <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
                 )}
               </Link>
-              <Link to={`/pros/${currentPro.slug}`} aria-label="Your public profile" className="rounded-full">
+              <Link to={`/pros/${currentPro.slug}`} aria-label="Your public profile" className="flex h-[44px] w-[44px] items-center justify-center rounded-full">
                 <Avatar pro={currentPro} decorative className="h-10 w-10" />
               </Link>
             </div>
@@ -140,7 +140,7 @@ export default function ProLayout() {
           </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-[1450px] flex-1 px-4 pb-24 pt-6 md:px-[3.6%] md:pb-12 md:pt-9">
+        <main id="main" tabIndex={-1} className="focus:outline-none mx-auto w-full max-w-[1450px] flex-1 px-4 pb-24 pt-6 md:px-[3.6%] md:pb-12 md:pt-9">
           <ErrorBoundary resetKey={pathname}>
             <Outlet />
           </ErrorBoundary>

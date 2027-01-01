@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Info,
@@ -17,7 +16,10 @@ import { categories } from "../data/categories";
 import { market } from "../data/market";
 import Photo from "../components/shared/Photo";
 import Seo from "../components/shared/Seo";
+import { ConsentBox, FieldError, INPUT, LABEL, Optional, PolicyLink, TextField, inputState } from "../components/request/fields";
 import { sprayPhoto } from "../lib/photos";
+import { PRO_VALIDATORS } from "../lib/requestValidators";
+import { useValidatedForm } from "../lib/useValidatedForm";
 
 // $0-to-join and the 48h verification SLA are real (spec/seed-data.json
 // `socialProof.verificationSla`). "1 pro per job" is how the
@@ -60,7 +62,7 @@ const HOW_IT_WORKS = [
   { Icon: ThumbsUp, step: "3", title: "Choose which leads to answer", text: "Review the job, then decide. You only spend credit on the ones you want." },
 ];
 
-const INITIAL_FORM = { name: "", category: "cleaning", area: "", years: "", email: "", phone: "" };
+const INITIAL_FORM = { name: "", category: "cleaning", area: "", years: "", email: "", phone: "", agreeTerms: false };
 
 // The confirmation is much shorter than the form it replaces, so on a phone it
 // would land above the viewport and the "nothing was sent" notice would be missed.
@@ -73,17 +75,12 @@ function scrollToConfirmation(element) {
 // application form ends in an honest inline confirmation, nothing is sent
 // anywhere.
 export default function BecomeAPro() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(false);
-
-  const update = (patch) => setForm((f) => ({ ...f, ...patch }));
-  const valid = form.name.trim().length > 1 && Boolean(form.category) && Boolean(form.area);
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (!valid) return;
-    setSubmitted(true);
-  }
+  const { form, update, errorOf, field, submitted, handleSubmit } = useValidatedForm({
+    initial: INITIAL_FORM,
+    validators: PRO_VALIDATORS,
+    idPrefix: "pro",
+  });
+  const areaError = errorOf("area");
 
   return (
     <div>
@@ -117,7 +114,7 @@ export default function BecomeAPro() {
               <Button as="a" href="#apply" size="lg" variant="accent" className="w-full sm:w-auto">
                 Create your profile
               </Button>
-              <a href="#pricing" className="text-body font-semibold text-neutral-0 underline-offset-4 hover:underline">
+              <a href="#pricing" className="inline-flex min-h-[44px] items-center text-body font-semibold text-neutral-0 underline-offset-4 hover:underline">
                 See how pricing works
               </a>
             </div>
@@ -218,32 +215,18 @@ export default function BecomeAPro() {
               <h2 className="text-h2 text-neutral-900">Create your profile.</h2>
               <p className="mt-2 text-body text-neutral-700">Takes about two minutes. No payment required to apply.</p>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-                <div>
-                  <label htmlFor="pro-name" className="text-small font-medium text-neutral-700">
-                    Full name
-                  </label>
-                  <input
-                    id="pro-name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(event) => update({ name: event.target.value })}
-                    placeholder="Jane Rivera"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
+              <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+                <TextField label="Full name" autoComplete="name" placeholder="Jane Rivera" required {...field("name")} />
 
                 <div>
-                  <label htmlFor="pro-category" className="text-small font-medium text-neutral-700">
+                  <label htmlFor="pro-category" className={LABEL}>
                     What&apos;s your trade?
                   </label>
                   <select
                     id="pro-category"
-                    required
                     value={form.category}
                     onChange={(event) => update({ category: event.target.value })}
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    className={`mt-2 h-[50px] ${INPUT} ${inputState(false)}`}
                   >
                     {categories.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -255,7 +238,7 @@ export default function BecomeAPro() {
                 </div>
 
                 <div>
-                  <label htmlFor="pro-area" className="text-small font-medium text-neutral-700">
+                  <label htmlFor="pro-area" className={LABEL}>
                     Service area
                   </label>
                   <select
@@ -263,7 +246,9 @@ export default function BecomeAPro() {
                     required
                     value={form.area}
                     onChange={(event) => update({ area: event.target.value })}
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                    aria-invalid={areaError ? true : undefined}
+                    aria-describedby={areaError ? "pro-area-error" : undefined}
+                    className={`mt-2 h-[50px] ${INPUT} ${inputState(areaError)}`}
                   >
                     <option value="">Select a city</option>
                     {market.cities.map((n) => (
@@ -272,54 +257,55 @@ export default function BecomeAPro() {
                       </option>
                     ))}
                   </select>
+                  <FieldError id="pro-area-error" message={areaError} />
                 </div>
 
-                <div>
-                  <label htmlFor="pro-years" className="text-small font-medium text-neutral-700">
-                    Years of experience <span className="text-neutral-500">(optional)</span>
-                  </label>
-                  <input
-                    id="pro-years"
-                    type="number"
-                    min="0"
-                    max="60"
-                    value={form.years}
-                    onChange={(event) => update({ years: event.target.value })}
-                    placeholder="5"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
+                <TextField
+                  label={
+                    <>
+                      Years of experience
+                      <Optional />
+                    </>
+                  }
+                  type="number"
+                  min="0"
+                  max="60"
+                  placeholder="5"
+                  {...field("years")}
+                />
+                <TextField
+                  label={
+                    <>
+                      Email
+                      <Optional />
+                    </>
+                  }
+                  type="email"
+                  autoComplete="email"
+                  placeholder="jane@example.com"
+                  {...field("email")}
+                />
+                <TextField
+                  label="Phone number"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="(415) 555 0123"
+                  required
+                  {...field("phone")}
+                />
 
-                <div>
-                  <label htmlFor="pro-email" className="text-small font-medium text-neutral-700">
-                    Email <span className="text-neutral-500">(optional)</span>
-                  </label>
-                  <input
-                    id="pro-email"
-                    type="email"
-                    value={form.email}
-                    onChange={(event) => update({ email: event.target.value })}
-                    placeholder="jane@example.com"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
+                <ConsentBox
+                  id="pro-agreeTerms"
+                  checked={form.agreeTerms}
+                  onChange={(agreeTerms) => update({ agreeTerms })}
+                  error={errorOf("agreeTerms")}
+                >
+                  I agree to the <PolicyLink to="/terms">Terms of Service</PolicyLink> and have read the{" "}
+                  <PolicyLink to="/privacy">Privacy Policy</PolicyLink>. Neatlyfy may call or email me about my
+                  application.
+                </ConsentBox>
 
-                <div>
-                  <label htmlFor="pro-phone" className="text-small font-medium text-neutral-700">
-                    Phone number <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    id="pro-phone"
-                    type="tel"
-                    required
-                    value={form.phone}
-                    onChange={(event) => update({ phone: event.target.value })}
-                    placeholder="+1 (415) 000-0000"
-                    className="mt-2 h-tap w-full rounded-md border border-hairline-strong bg-neutral-0 px-4 text-body text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-700"
-                  />
-                </div>
-
-                <Button type="submit" size="lg" disabled={!valid} className="w-full">
+                <Button type="submit" size="lg" className="w-full">
                   Submit application
                 </Button>
               </form>

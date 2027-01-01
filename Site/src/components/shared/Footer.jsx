@@ -26,6 +26,7 @@ const COLUMNS = [
       { to: "/about", label: "About" },
       { to: "/contact", label: "Contact" },
       { to: "/privacy", label: "Privacy" },
+      { to: "/terms", label: "Terms" },
     ],
   },
   {
@@ -76,7 +77,7 @@ export default function Footer() {
                   <li key={to}>
                     <Link
                       to={to}
-                      className="inline-flex min-h-[36px] items-center text-caption font-normal text-neutral-600 hover:text-brand-700 hover:underline md:text-[15px]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center text-caption font-normal text-neutral-600 hover:text-brand-700 hover:underline md:text-[15px]"
                     >
                       {label}
                     </Link>

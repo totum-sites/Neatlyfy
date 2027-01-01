@@ -160,7 +160,7 @@ export default function Home() {
               <Link
                 key={slug}
                 to={`/request?service=${slug}`}
-                className="inline-flex min-h-[36px] items-center rounded-full border border-neutral-0/35 bg-neutral-0/10 px-3.5 text-[13px] hover:bg-neutral-0/20"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-neutral-0/35 bg-neutral-0/10 px-3.5 text-[13px] hover:bg-neutral-0/20"
               >
                 {label}
               </Link>

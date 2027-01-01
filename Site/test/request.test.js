@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FIELD_VALIDATORS as v, STEPS, failingFields } from "../src/lib/requestValidators.js";
-import { EMPTY_FORM, clampStep, initialDraft, sanitizeDraft } from "../src/lib/requestDraft.js";
+import { CONTACT_VALIDATORS, FIELD_VALIDATORS as v, PRO_VALIDATORS, STEPS, failingFields } from "../src/lib/requestValidators.js";
+import { EMPTY_FORM, clampStep, initialDraft, otherCityOfZip, sanitizeDraft } from "../src/lib/requestDraft.js";
 import { answeredQuestions, jobQuestions, questionsFor } from "../src/data/jobQuestions.js";
 import { cleaningServices, serviceGroups } from "../src/data/cleaningServices.js";
 import { areas, areaByZip, isZipToCheck, placeLabel } from "../src/data/areas.js";
@@ -17,6 +17,7 @@ const full = {
   date: "2027-01-15",
   name: "Jane",
   phone: "(415) 555 0123",
+  agreeTerms: true,
 };
 const stepOf = (key) => STEPS.findIndex((s) => s.key === key) + 1;
 const LAST = STEPS.length;
@@ -52,6 +53,47 @@ test("ZIP and city", () => {
   for (const zip of ["", "331", "3313a", "331311"]) assert.match(v.zip({ zip }), /5-digit/, zip);
   assert.equal(v.zip({ zip: "94110" }), null);
   assert.match(v.city({ city: "" }), /city/);
+});
+
+test("a ZIP from another city only warns", () => {
+  assert.equal(otherCityOfZip({ zip: "94110", city: "Oakland" }), "San Francisco");
+  for (const form of [
+    { zip: "94110", city: "San Francisco" },
+    { zip: "94110", city: "" },
+    { zip: "33131", city: "Oakland" },
+    { zip: "941", city: "Oakland" },
+  ]) {
+    assert.equal(otherCityOfZip(form), null, JSON.stringify(form));
+  }
+  assert.deepEqual(failingFields(stepOf("location"), { ...full, city: "Oakland" }), []);
+});
+
+test("the terms box is required and never restored", () => {
+  assert.deepEqual(failingFields(LAST, { ...full, agreeTerms: false }), ["agreeTerms"]);
+  assert.equal(sanitizeDraft({ agreeTerms: true, agreeTexts: true }).agreeTerms, undefined);
+});
+
+test("a reloaded confirmation gets the saved request back", () => {
+  const { form, photos } = initialDraft({
+    params: new URLSearchParams("step=5"),
+    draft: null,
+    contact: { name: full.name, phone: full.phone },
+    request: { ...full, photos: ["a.jpg"] },
+    sent: true,
+  });
+  assert.deepEqual(form, { ...full, agreeTerms: false });
+  assert.deepEqual(photos, ["a.jpg"]);
+});
+
+test("pro application and contact forms", () => {
+  const pro = { name: "Jane", area: "Oakland", years: "", email: "", phone: "4155550123", agreeTerms: true };
+  const failing = (validators, form) => Object.keys(validators).filter((name) => validators[name](form));
+  assert.deepEqual(failing(PRO_VALIDATORS, pro), []);
+  assert.deepEqual(failing(PRO_VALIDATORS, { ...pro, phone: "123" }), ["phone"]);
+  assert.deepEqual(failing(PRO_VALIDATORS, { ...pro, email: "jane@", years: "99" }), ["years", "email"]);
+  const contact = { name: "", email: "", message: "" };
+  assert.deepEqual(failing(CONTACT_VALIDATORS, contact), ["name", "email", "message"]);
+  assert.deepEqual(failing(CONTACT_VALIDATORS, { name: "J", email: "j@x.co", message: "Hello" }), []);
 });
 
 test("timing and date", () => {
