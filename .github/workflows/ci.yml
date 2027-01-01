@@ -43,3 +43,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: .github/scripts/test-deploy-overlap.sh
+
+  # Troca de container atras do Traefik, com visitas sem parar.
+  proxy-swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/test-proxy-swap.sh
