@@ -78,3 +78,12 @@ export const isZip = (value) => /^\d{5}$/.test(value);
 export function areaByZip(zip) {
   return areas.find((area) => area.zips.includes(zip)) ?? null;
 }
+
+// A ZIP outside the lists above is still accepted: the team checks case by case
+// if a pro can go there. The label says so, or it would read as the city itself.
+export const isZipToCheck = (zip) => isZip(zip) && !areaByZip(zip);
+
+export function placeLabel(city, zip) {
+  if (city && isZipToCheck(zip)) return `${zip}, near ${city} (ZIP to check)`;
+  return [city, zip].filter(Boolean).join(", ");
+}

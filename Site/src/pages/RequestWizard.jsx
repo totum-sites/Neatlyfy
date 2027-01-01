@@ -23,6 +23,7 @@ import {
   TIMING_OPTIONS,
   TimingStep,
 } from "../components/request/steps";
+import { isZipToCheck, placeLabel } from "../data/areas";
 import { cleaningServices } from "../data/cleaningServices";
 import { answeredQuestions } from "../data/jobQuestions";
 import { pros } from "../data/pros";
@@ -195,7 +196,7 @@ export default function RequestWizard() {
   const railValues = {
     service: serviceNames.length > 1 ? `${serviceNames.length} services` : serviceNames[0] || (form.jobDescription.trim() && "Described"),
     details: answers.length > 0 && `${answers.length} ${answers.length === 1 ? "answer" : "answers"}`,
-    location: form.city && [form.city, form.zip].filter(Boolean).join(", "),
+    location: form.city && placeLabel(form.city, form.zip),
     timing: timingLabel,
   };
 
@@ -208,7 +209,7 @@ export default function RequestWizard() {
       value: answers.map(({ label, value }) => `${label}: ${value}`).join(" · "),
     },
     { step: 2, label: "Photos", value: photos.length > 0 && `${photos.length} listed` },
-    { step: 3, label: "Where", value: [form.address.trim(), form.city, form.zip].filter(Boolean).join(", ") },
+    { step: 3, label: "Where", value: [form.address.trim(), placeLabel(form.city, form.zip)].filter(Boolean).join(", ") },
     { step: 4, label: "When", value: timingLabel },
   ].filter(({ value }) => value);
 
@@ -317,8 +318,10 @@ export default function RequestWizard() {
                 <h2 className="mb-3 mt-8 text-h4">What our team would receive</h2>
                 <Summary rows={[...summary, ...(preferredPro ? [{ label: "Asked for", value: preferredPro.name }] : [])]} />
                 <p className="mt-4 max-w-prose68 text-small text-neutral-600">
-                  Next, we would pick a pro who fits the job and send you their profile and price. Nothing is booked
-                  until you say yes.
+                  {isZipToCheck(form.zip)
+                    ? "Next, we would check if a pro can go to your ZIP code and let you know either way. If one can, we would send you their profile and price."
+                    : "Next, we would pick a pro who fits the job and send you their profile and price."}{" "}
+                  Nothing is booked until you say yes.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button as={Link} to="/client">

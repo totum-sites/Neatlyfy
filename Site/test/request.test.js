@@ -4,7 +4,7 @@ import { FIELD_VALIDATORS as v, STEPS, failingFields } from "../src/lib/requestV
 import { EMPTY_FORM, clampStep, initialDraft, sanitizeDraft } from "../src/lib/requestDraft.js";
 import { answeredQuestions, jobQuestions, questionsFor } from "../src/data/jobQuestions.js";
 import { cleaningServices, serviceGroups } from "../src/data/cleaningServices.js";
-import { areas, areaByZip } from "../src/data/areas.js";
+import { areas, areaByZip, isZipToCheck, placeLabel } from "../src/data/areas.js";
 import { market } from "../src/data/market.js";
 import { searchTarget } from "../src/lib/search.js";
 
@@ -165,6 +165,17 @@ test("areas match the market and share no ZIP", () => {
   assert.equal(areaByZip("90210"), null);
   const slugs = cleaningServices.map((s) => s.slug);
   for (const slug of areas.flatMap((a) => a.services)) assert.ok(slugs.includes(slug), slug);
+});
+
+test("a ZIP outside the list is accepted and marked for the team to check", () => {
+  const form = { zip: "94014", city: "San Francisco" };
+  assert.equal(failingFields(3, form).length, 0);
+  assert.equal(isZipToCheck("94014"), true);
+  assert.equal(isZipToCheck("94110"), false);
+  assert.equal(isZipToCheck("940"), false);
+  assert.equal(placeLabel("San Francisco", "94014"), "94014, near San Francisco (ZIP to check)");
+  assert.equal(placeLabel("San Francisco", "94110"), "San Francisco, 94110");
+  assert.equal(placeLabel("Oakland", ""), "Oakland");
 });
 
 test("home search", () => {

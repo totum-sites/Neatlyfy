@@ -4,6 +4,7 @@ import Container from "../components/shared/Container";
 import Button from "../components/shared/Button";
 import Card from "../components/shared/Card";
 import Seo from "../components/shared/Seo";
+import { placeLabel } from "../data/areas";
 import * as storage from "../lib/localStorage";
 import { openTawkChat } from "../lib/tawk";
 
@@ -32,7 +33,7 @@ export default function ClientDashboard() {
   const serviceLabel = request?.serviceNames?.length
     ? request.serviceNames.join(", ")
     : request?.categoryName || "Cleaning service";
-  const locationLabel = [request?.address, request?.city].filter(Boolean).join(", ");
+  const locationLabel = [request?.address, placeLabel(request?.city, request?.zip)].filter(Boolean).join(", ");
 
   return (
     <Container className="py-section-md">

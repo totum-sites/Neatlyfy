@@ -12,7 +12,7 @@ import {
 import Avatar from "../shared/Avatar";
 import Button from "../shared/Button";
 import { ChoiceGroup, FieldError, INPUT, LABEL, Optional, TextField, inputState } from "./fields";
-import { areaByZip, isZip } from "../../data/areas";
+import { isZipToCheck } from "../../data/areas";
 import { cleaningServices } from "../../data/cleaningServices";
 import { questionsFor } from "../../data/jobQuestions";
 import { market } from "../../data/market";
@@ -172,7 +172,7 @@ export function DetailsStep({ form, update, photos, setPhotos, maxPhotos }) {
 }
 
 export function LocationStep({ form, update, errorOf, touch }) {
-  const unknownZip = isZip(form.zip) && !areaByZip(form.zip);
+  const unknownZip = isZipToCheck(form.zip);
   const cityError = errorOf("city");
 
   return (
@@ -214,7 +214,7 @@ export function LocationStep({ form, update, errorOf, touch }) {
           </div>
         </div>
         <p aria-live="polite" className={unknownZip ? "text-small text-warning" : "sr-only"}>
-          {unknownZip && "This ZIP is outside our Bay Area list. Pick the closest city."}
+          {unknownZip && "This ZIP isn't on our list yet. Pick the closest city and we'll check if a pro can go there."}
         </p>
 
         <TextField
