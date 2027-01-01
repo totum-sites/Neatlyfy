@@ -57,7 +57,7 @@ export default function CategoryDetail() {
         title="Cleaning services"
         text="From window washing to move-out cleans. Tell us the job and we match you with a background-checked pro in the Bay Area."
         photo={servicePhotos["residential-cleaning"]}
-        alt="A bright, freshly cleaned living room"
+        alt="A bright, freshly cleaned kitchen"
       >
         <Button as={Link} to="/request">
           Post a cleaning job

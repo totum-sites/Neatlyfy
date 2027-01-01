@@ -28,12 +28,13 @@ export const heroPhoto = {
   portrait: photo("hero-portrait", [480, 760], 760 / 809),
 };
 
-// By cleaning service slug.
+// By cleaning service slug. The mockup's residential, window and commercial
+// photos show palms and a Miami skyline, so the Bay Area site uses neutral ones.
 export const servicePhotos = {
-  "residential-cleaning": photo("service-residential", [320, 619], 1),
-  "window-cleaning": photo("service-windows", [320, 619], 1),
+  "residential-cleaning": kitchenPhoto,
+  "window-cleaning": windowPhoto,
   "floor-cleaning": photo("service-floors", [320, 619], 1),
-  "commercial-cleaning": photo("service-commercial", [320, 619], 1),
+  "commercial-cleaning": officePhoto,
 };
 
 // Portraits for the sample pros, by pro slug. The people are fictional like the
