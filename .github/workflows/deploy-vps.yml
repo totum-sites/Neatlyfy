@@ -75,7 +75,11 @@ jobs:
           TOKEN: ${{ secrets.COOLIFY_TOKEN }}
         run: |
           if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then echo "Secrets do Coolify ausentes, sem etapa 1"; exit 0; fi
-          entry=$(docker run --rm --entrypoint cat "${{ steps.img.outputs.name }}:bridge-$GITHUB_SHA" /etc/nginx/next-assets.txt | grep '^index-.*\.js$')
+          # Arquivos que a versao no ar ainda nao tem. Sem nenhum, a ponte seria uma troca a toa.
+          new=$(docker run --rm --entrypoint sh "${{ steps.img.outputs.name }}:bridge-$GITHUB_SHA" \
+            -c 'touch /etc/nginx/own-assets.txt; grep -vxFf /etc/nginx/own-assets.txt /etc/nginx/next-assets.txt || true')
+          if [ -z "$new" ]; then echo "Nenhum arquivo novo, sem etapa 1"; exit 0; fi
+          entry=$(head -n 1 <<<"$new")
           .github/scripts/coolify-deploy.sh "bridge-$GITHUB_SHA"
           .github/scripts/wait-for-asset.sh "$SITE_URL/assets/$entry"
 
