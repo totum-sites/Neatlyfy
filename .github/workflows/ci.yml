@@ -35,3 +35,11 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # Monta as imagens e confere o nginx e a troca de versao sem 404.
+  deploy-overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/test-deploy-overlap.sh
