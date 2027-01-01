@@ -153,7 +153,7 @@ axe-core rodado nas 22 rotas, em 1440x900 e em 390x844, com as regras WCAG 2.0, 
 - Página e tela: /become-a-pro, 1440 e 390.
 - Passos: preencher nome "Test Agent", escolher a cidade, telefone "123", clicar em "Submit application".
 - Aconteceu: a candidatura foi aceita e apareceu "Thanks for trying it, Test." Esperado: a mesma regra do /request, pelo menos 10 dígitos, com mensagem explicando.
-- Evidência: shots locais em /workspace/qa-neatlyfy/shots/: 07-become-a-pro-telefone-curto.png
+- Evidência: /workspace/qa-neatlyfy/opt/07-become-a-pro-telefone-curto.png
 - Sugestão: em Site/src/pages/BecomeAPro.jsx:79, incluir a contagem de dígitos do telefone usando digitsOnly de Site/src/lib/requestValidators.js:6, e mostrar a mensagem ao lado do campo (linhas 308-320).
 
 ### M-03. Faltam cabeçalhos de segurança
@@ -195,7 +195,7 @@ axe-core rodado nas 22 rotas, em 1440x900 e em 390x844, com as regras WCAG 2.0, 
 - Severidade: baixa.
 - Página: /request depois de "Finish demo", 1440 e 390.
 - Aconteceu: a página volta ao passo 1 vazio. O pedido continua salvo e aparece em /client. Esperado: manter a confirmação ou levar a /client.
-- Evidência: docs/qa/2026-12-31-shots/06-request-confirmacao-reload.png
+- Evidência: /workspace/qa-neatlyfy/opt/06-request-confirmacao-reload.png
 - Sugestão: em Site/src/pages/RequestWizard.jsx:89, guardar a confirmação em sessionStorage ou usar um parâmetro na URL.
 
 ### B-03. Alvos de toque abaixo de 44 px
@@ -268,7 +268,7 @@ Nenhum desses impede hoje completar o pedido pelo domínio principal.
 
 ## 13. Evidências
 
-Prints principais em docs/qa/2026-12-31-shots/:
+Prints principais, guardados só no ambiente de teste em /workspace/qa-neatlyfy/opt/ (não enviados ao repositório, porque o acesso de escrita disponível só grava arquivos de texto):
 
 - 01-home-desktop.png, 02-home-mobile.png
 - 03-request-erros-contato.png
