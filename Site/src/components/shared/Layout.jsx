@@ -12,7 +12,7 @@ export default function Layout() {
       <Navbar />
       {/* Boundary sits inside the chrome so a crashed page keeps the navbar
           and footer: the user can navigate out instead of hitting a dead end. */}
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="focus:outline-none flex-1">
         <ErrorBoundary resetKey={pathname}>
           <Outlet />
         </ErrorBoundary>

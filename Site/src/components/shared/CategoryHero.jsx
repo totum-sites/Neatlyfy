@@ -21,7 +21,7 @@ export default function CategoryHero({ crumbs, current, title, text, photo, alt,
         >
           {crumbs.map(({ to, label }) => (
             <Fragment key={to}>
-              <Link to={to} className="inline-flex min-h-[24px] items-center font-bold hover:text-brand-700">
+              <Link to={to} className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold hover:text-brand-700">
                 {label}
               </Link>
               <ChevronRight size={14} aria-hidden="true" />

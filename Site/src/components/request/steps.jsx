@@ -11,14 +11,24 @@ import {
 } from "lucide-react";
 import Avatar from "../shared/Avatar";
 import Button from "../shared/Button";
-import { ChoiceGroup, FieldError, INPUT, LABEL, Optional, TextField, inputState } from "./fields";
+import {
+  ChoiceGroup,
+  ConsentBox,
+  FieldError,
+  INPUT,
+  LABEL,
+  Optional,
+  PolicyLink,
+  TextField,
+  inputState,
+} from "./fields";
 import { isZipToCheck } from "../../data/areas";
 import { cleaningServices } from "../../data/cleaningServices";
 import { questionsFor } from "../../data/jobQuestions";
 import { market } from "../../data/market";
 import { todayLocalIso } from "../../lib/date";
 import { getCleaningServiceIcon } from "../../lib/icons";
-import { zipPatch } from "../../lib/requestDraft";
+import { otherCityOfZip, zipPatch } from "../../lib/requestDraft";
 
 // Every step gets the same props from RequestWizard:
 //   form, update(patch), errorOf(field), touch(field)
@@ -47,7 +57,7 @@ export function ServiceStep({ form, update, errorOf }) {
     <div>
       <StepTitle title="What do you need done?">
         Pick everything you want quoted. Cleaning is the only category open in the Bay Area today.{" "}
-        <Link to="/categories" className="font-bold text-brand-700 hover:underline">
+        <Link to="/categories" className="py-3 font-bold text-brand-700 hover:underline">
           See what&apos;s next
         </Link>
       </StepTitle>
@@ -157,7 +167,7 @@ export function DetailsStep({ form, update, photos, setPhotos, maxPhotos }) {
                     type="button"
                     aria-label={`Remove ${name}`}
                     onClick={() => setPhotos((prev) => prev.filter((_, idx) => idx !== i))}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center text-neutral-600 hover:text-neutral-900"
+                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center text-neutral-600 hover:text-neutral-900"
                   >
                     <X size={14} aria-hidden="true" />
                   </button>
@@ -174,6 +184,7 @@ export function DetailsStep({ form, update, photos, setPhotos, maxPhotos }) {
 export function LocationStep({ form, update, errorOf, touch }) {
   const unknownZip = isZipToCheck(form.zip);
   const cityError = errorOf("city");
+  const zipCity = otherCityOfZip(form);
 
   return (
     <div>
@@ -211,6 +222,9 @@ export function LocationStep({ form, update, errorOf, touch }) {
               ))}
             </select>
             <FieldError id="city-error" message={cityError} />
+            <p aria-live="polite" className={zipCity ? "mt-2 text-small text-warning" : "sr-only"}>
+              {zipCity && `ZIP ${form.zip} is usually in ${zipCity}. Check the ZIP or the city.`}
+            </p>
           </div>
         </div>
         <p aria-live="polite" className={unknownZip ? "text-small text-warning" : "sr-only"}>
@@ -316,7 +330,7 @@ export function Summary({ rows, goToStep }) {
                 type="button"
                 aria-label={`Edit ${label.toLowerCase()}`}
                 onClick={() => goToStep(step)}
-                className="flex h-[40px] w-[40px] items-center justify-center rounded-md text-brand-700 hover:bg-brand-50"
+                className="flex h-[44px] w-[44px] items-center justify-center rounded-md text-brand-700 hover:bg-brand-50"
               >
                 <Pencil size={16} aria-hidden="true" />
               </button>
@@ -376,6 +390,24 @@ export function ContactStep({ form, update, errorOf, touch, preferredPro, summar
       <h2 className="mt-9 text-h4">Your request</h2>
       <div className="mt-3">
         <Summary rows={summary} goToStep={goToStep} />
+      </div>
+
+      <div className="mt-7 space-y-4">
+        <ConsentBox
+          id="agree-terms"
+          checked={form.agreeTerms}
+          onChange={(agreeTerms) => update({ agreeTerms })}
+          error={errorOf("agreeTerms")}
+        >
+          I agree to the <PolicyLink to="/terms">Terms of Service</PolicyLink> and have read the{" "}
+          <PolicyLink to="/privacy">Privacy Policy</PolicyLink>. Neatlyfy may call me at the number above about this
+          request and share the request details with a pro who may do the job.
+        </ConsentBox>
+        <ConsentBox id="agree-texts" checked={form.agreeTexts} onChange={(agreeTexts) => update({ agreeTexts })}>
+          <b className="text-neutral-900">Optional.</b> Text me updates about this request, by SMS or WhatsApp. Messages
+          may be automated and their number varies. Message and data rates may apply. Reply STOP to opt out or HELP for
+          help. Texts are not required to use Neatlyfy.
+        </ConsentBox>
       </div>
     </div>
   );

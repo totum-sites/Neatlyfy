@@ -18,6 +18,26 @@ export const FIELD_VALIDATORS = {
   name: (f) => (f.name.trim() ? null : "Enter your name."),
   phone: (f) =>
     digitsOnly(f.phone).length >= 10 ? null : "Enter a phone number with at least 10 digits.",
+  agreeTerms: (f) => (f.agreeTerms ? null : "Please check this box to send your request."),
+};
+
+const isEmail = (value) => /^\S+@\S+\.\S+$/.test(value.trim());
+
+// /become-a-pro and /contact. Fields in the order they appear on the page.
+export const PRO_VALIDATORS = {
+  name: FIELD_VALIDATORS.name,
+  area: (f) => (f.area ? null : "Select the city you work in."),
+  years: (f) =>
+    f.years === "" || (Number(f.years) >= 0 && Number(f.years) <= 60) ? null : "Enter a number from 0 to 60.",
+  email: (f) => (!f.email.trim() || isEmail(f.email) ? null : "Enter a full email, like jane@example.com."),
+  phone: FIELD_VALIDATORS.phone,
+  agreeTerms: (f) => (f.agreeTerms ? null : "Please check this box to send your application."),
+};
+
+export const CONTACT_VALIDATORS = {
+  name: FIELD_VALIDATORS.name,
+  email: (f) => (isEmail(f.email) ? null : "Enter a full email, like jane@example.com."),
+  message: (f) => (f.message.trim().length > 4 ? null : "Write a short message."),
 };
 
 // The order of the form. Contact comes last on purpose: people first see what
@@ -27,7 +47,7 @@ export const STEPS = [
   { key: "details", label: "Job details", fields: [] },
   { key: "location", label: "Location", fields: ["zip", "city"] },
   { key: "timing", label: "Timing", fields: ["timing", "date"] },
-  { key: "contact", label: "Contact", fields: ["name", "phone"] },
+  { key: "contact", label: "Contact", fields: ["name", "phone", "agreeTerms"] },
 ];
 
 export const failingFields = (step, form) => STEPS[step - 1].fields.filter((field) => FIELD_VALIDATORS[field](form));

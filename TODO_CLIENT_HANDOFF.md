@@ -28,6 +28,16 @@ cliente. Cada uma precisa ser trocada antes do handoff.
       `https://neatlyfy.grupototum.com`. Se o cliente for para domínio próprio,
       os três mudam juntos.
 
-- [ ] **Página de privacidade**: `Site/src/pages/Privacy.jsx`. Hoje descreve só o protótipo e diz
-      que a Totum é a responsável. Trocar pela política completa, revisada por advogado, antes de o
-      site receber pedidos reais. Atualizar também se entrar formulário, pixel ou ferramenta nova.
+- [ ] **Termos e privacidade**: `Site/src/pages/Terms.jsx` e `Site/src/pages/Privacy.jsx`. Hoje
+      descrevem só o protótipo e dizem que a Totum é a responsável. Trocar pelos textos completos,
+      revisados por advogado, antes de o site receber pedidos reais. Faltam no rascunho: razão
+      social, endereço, telefone, e-mail de privacidade e prazos de guarda. Atualizar também se
+      entrar formulário, pixel ou ferramenta nova.
+
+- [ ] **Registro do aceite**: as caixas de `/request` e `/become-a-pro` já existem, e o pedido guarda
+      no navegador as caixas marcadas, a data e a versão do texto (`Site/src/lib/consent.js`). Quando
+      houver backend, gravar isso no servidor para os dois formulários. Mudou o texto, muda a versão.
+
+- [ ] **CSP completa**: `Site/nginx.conf`. Hoje a política não limita scripts. Antes de ter formulário
+      real, incluir `script-src` e `connect-src` liberando `static.cloudflareinsights.com` e os
+      domínios do tawk.to, e testar com o chat aberto.

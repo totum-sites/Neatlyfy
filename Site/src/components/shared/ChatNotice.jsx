@@ -30,8 +30,9 @@ export default function ChatNotice() {
         Before you chat
       </h2>
       <p id="chat-notice-text" className="mt-2 text-body text-neutral-700">
-        Our chat runs on tawk.to, which stores the conversation and may use cookies. Please don&apos;t share card
-        numbers, passwords or door codes.{" "}
+        Our chat runs on tawk.to, another company. It receives and stores what you write and technical details about
+        your visit, and may use cookies. By choosing Start chat, you agree to this. Please don&apos;t share card numbers,
+        passwords or door codes.{" "}
         {/* New tab, so a half-filled request stays open. */}
         <a
           href="/privacy"

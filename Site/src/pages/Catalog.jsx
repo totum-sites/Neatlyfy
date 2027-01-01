@@ -51,11 +51,11 @@ export default function Catalog() {
       <section className="border-b border-hairline bg-neutral-0 py-section-sm">
         <Container>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-small text-neutral-500">
-            <Link to="/" className="hover:text-neutral-900">
+            <Link to="/" className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-neutral-900">
               Home
             </Link>
             <ChevronRight size={14} />
-            <Link to="/categories/cleaning" className="hover:text-neutral-900">
+            <Link to="/categories/cleaning" className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-neutral-900">
               Cleaning
             </Link>
             <ChevronRight size={14} />
@@ -78,7 +78,7 @@ export default function Catalog() {
                 key={f.id}
                 type="button"
                 onClick={() => setUnitFilter(f.id)}
-                className={`inline-flex h-10 shrink-0 items-center rounded-md border px-4 text-small font-medium transition-colors duration-fast ${
+                className={`inline-flex h-[44px] shrink-0 items-center rounded-md border px-4 text-small font-medium transition-colors duration-fast ${
                   unitFilter === f.id
                     ? "border-brand-400 bg-brand-50 text-brand-700"
                     : "border-hairline-strong text-neutral-700 hover:border-brand-400"
@@ -95,7 +95,7 @@ export default function Catalog() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-[44px] rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="default">Featured</option>
               <option value="price_asc">Price: low to high</option>

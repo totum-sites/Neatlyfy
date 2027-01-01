@@ -8,6 +8,7 @@ import ChatButton from "./components/shared/ChatButton";
 import ChatNotice from "./components/shared/ChatNotice";
 import ChunkErrorBoundary from "./components/shared/ChunkErrorBoundary";
 import Seo from "./components/shared/Seo";
+import SkipLink from "./components/shared/SkipLink";
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./lib/seo";
 import { normalizePath } from "./lib/routes";
 import { areas } from "./data/areas";
@@ -28,6 +29,7 @@ const BecomeAPro = lazy(() => import("./pages/BecomeAPro"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
 const Catalog = lazy(() => import("./pages/Catalog"));
 const ProLayout = lazy(() => import("./components/pro/ProLayout"));
 const ProDashboard = lazy(() => import("./pages/ProDashboard"));
@@ -84,6 +86,7 @@ export default function App() {
 
   return (
     <>
+      <SkipLink />
       <ScrollToTop />
       <DefaultSeo />
       <PrototypeBanner />
@@ -145,6 +148,7 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="/catalog/cleaning" element={<Catalog />} />
               <Route path="/client" element={<ClientDashboard />} />
               <Route path="*" element={<NotFound />} />

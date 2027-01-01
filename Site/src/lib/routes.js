@@ -15,6 +15,7 @@ export const PUBLIC_ROUTES = [
   "/about",
   "/contact",
   "/privacy",
+  "/terms",
 ];
 
 // Screens that are not prerendered. nginx.conf and vercel.json repeat this list.

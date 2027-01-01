@@ -49,7 +49,7 @@ export default function ClientDashboard() {
           <p className="text-eyebrow uppercase text-brand-700">My projects</p>
           <h1 className="mt-1 text-h2 text-neutral-900">Hi, {firstName}</h1>
         </div>
-        <Link to="/" className="text-small font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
+        <Link to="/" className="inline-flex min-h-[44px] items-center text-small font-semibold text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-brand-400 hover:text-brand-700">
           Sign out
         </Link>
       </div>
@@ -131,7 +131,7 @@ export default function ClientDashboard() {
         </div>
         <Link
           to="/about"
-          className="mt-4 inline-flex items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-1 text-small font-semibold text-neutral-900 hover:text-brand-700 hover:underline"
         >
           Learn more
         </Link>

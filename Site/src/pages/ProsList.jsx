@@ -83,7 +83,7 @@ export default function ProsList() {
             <select
               value={serviceFilter}
               onChange={(event) => setServiceFilter(event.target.value)}
-              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-[44px] rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All services</option>
               {cleaningServices.map((s) => (
@@ -99,7 +99,7 @@ export default function ProsList() {
             <select
               value={areaFilter}
               onChange={(event) => setAreaFilter(event.target.value)}
-              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-[44px] rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="all">All areas</option>
               {CITIES.map((n) => (
@@ -126,7 +126,7 @@ export default function ProsList() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-10 rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+              className="h-[44px] rounded-md border border-hairline-strong bg-neutral-0 px-3 text-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
             >
               <option value="best_match">Best match</option>
               <option value="top_rated">Top rated</option>

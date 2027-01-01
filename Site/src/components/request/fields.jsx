@@ -49,6 +49,42 @@ export function TextField({ id, label, error, hint, className = "", ...props }) 
   );
 }
 
+// Consent box. Starts empty, and its links open in a new tab so the form is not lost.
+export function ConsentBox({ id, checked, onChange, error, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className="flex min-h-[44px] cursor-pointer items-start gap-3 text-small text-neutral-700">
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          // On phones /request has a fixed bar that would cover the text and the error.
+          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer scroll-mb-64 accent-brand-700 md:scroll-mb-0"
+        />
+        <span>{children}</span>
+      </label>
+      <FieldError id={`${id}-error`} message={error} />
+    </div>
+  );
+}
+
+export function PolicyLink({ to, children }) {
+  return (
+    <a
+      href={to}
+      target="_blank"
+      rel="noreferrer"
+      className="font-semibold text-brand-700 underline underline-offset-4"
+    >
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 // Radio or checkbox group drawn as buttons. Native inputs, so arrow keys, Space
 // and screen readers work without extra code.
 export function ChoiceGroup({ name, label, options, value, multiple = false, onChange }) {

@@ -23,6 +23,9 @@ export const EMPTY_FORM = {
   proSlug: "",
   name: "",
   phone: "",
+  // Never restored from storage: each request needs its own yes.
+  agreeTerms: false,
+  agreeTexts: false,
 };
 
 const TEXT_FIELDS = ["name", "phone", "jobDescription", "address", "accessNotes"];
@@ -68,10 +71,11 @@ export function sanitizeDraft(raw) {
 export const ARRIVAL_PARAMS = ["edit", "q", "service", "city", "zip", "pro"];
 
 // What the wizard starts with. Later sources win: old draft, saved request
-// (?edit=1), then the link that brought the visitor (?service=a,b ?q= ?city= ?zip= ?pro=).
-export function initialDraft({ params, draft, contact, request }) {
+// (?edit=1, or `sent` when the confirmation is reloaded), then the link that
+// brought the visitor (?service=a,b ?q= ?city= ?zip= ?pro=).
+export function initialDraft({ params, draft, contact, request, sent = false }) {
   let data = sanitizeDraft(draft);
-  if (params.get("edit") === "1") {
+  if (sent || params.get("edit") === "1") {
     const saved = sanitizeDraft(request);
     // A full saved request replaces the draft; contact alone only tops it up.
     data = { ...(request ? {} : data), ...saved, ...sanitizeDraft(contact) };
@@ -96,6 +100,13 @@ export function initialDraft({ params, draft, contact, request }) {
 export function zipPatch(zip) {
   const area = areaByZip(zip);
   return area ? { zip, city: area.name } : { zip };
+}
+
+// The city a known ZIP belongs to, when it is not the one picked. Only a warning:
+// the ZIP lists are not official (see data/areas.js).
+export function otherCityOfZip({ zip, city }) {
+  const area = areaByZip(zip);
+  return area && city && area.name !== city ? area.name : null;
 }
 
 // The URL may only point as far as the first step that still has an invalid field.
